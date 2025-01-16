@@ -9,7 +9,7 @@
     </parent>
     <groupId>fr.mediametrie.panel.transverse</groupId>
     <artifactId>pivot-panel</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.0-SNAPSHOT</version>
     <packaging>war</packaging>
     <name>pivot-panel</name>
     <description>pivot-panel</description>
