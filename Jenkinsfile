@@ -1,5 +1,5 @@
 library 'jenkins-pipelines'
 batchDeliveryPipeline(
-    versionJdk: 'AdoptiumJDK-17',
+    versionJdk: 'AdoptiumJDK-21',
     skipQualityGate: true
 )
