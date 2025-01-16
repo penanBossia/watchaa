@@ -18,7 +18,7 @@ public class FileTranslatorService implements FileTranslatorUseCase {
         // appeler rdm pour dictionnaire
         // appeler le controle
         this.router.routeData(pivotObject);
-
+        // return
         return pivotObject;
     }
 }
