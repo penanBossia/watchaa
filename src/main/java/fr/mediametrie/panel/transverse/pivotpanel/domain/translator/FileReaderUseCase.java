@@ -1,5 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.domain.translator;
 
-public interface FileReaderInputPort {
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
+
+public interface FileReaderUseCase {
     PivotObject translateFile(String filePath);
 }

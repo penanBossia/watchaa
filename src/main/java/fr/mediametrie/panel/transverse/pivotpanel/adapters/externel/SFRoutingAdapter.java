@@ -1,7 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.adapters.externel;
 
 import fr.mediametrie.panel.transverse.pivotpanel.domain.router.RouterOutputPort;
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.PivotObject;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 

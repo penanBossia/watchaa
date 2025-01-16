@@ -1,4 +1,4 @@
-package fr.mediametrie.panel.transverse.pivotpanel.domain.translator;
+package fr.mediametrie.panel.transverse.pivotpanel.domain.model;
 
 import lombok.Builder;
 import lombok.Data;
@@ -20,7 +20,7 @@ public class PivotObject {
     private List<Modalite> modalites;
 
     public boolean isForGpan() {
-        return false;
+        return true;
     }
 
     public boolean isForSf() {

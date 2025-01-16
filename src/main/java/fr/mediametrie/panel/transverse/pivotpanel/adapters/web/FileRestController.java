@@ -1,7 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.adapters.web;
 
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.FileTranslatorInputPort;
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.PivotObject;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.FileTranslatorUseCase;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,10 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/files")
 public class FileRestController {
 
-    private final FileTranslatorInputPort fileTranslator;
+    private final FileTranslatorUseCase fileTranslatorUseCase;
 
     @PostMapping("/process")
     public ResponseEntity<PivotObject> processFile(@RequestBody String filePath) {
-        return ResponseEntity.ok(fileTranslator.processFile(filePath));
+        return ResponseEntity.ok(fileTranslatorUseCase.processFile(filePath));
     }
 }

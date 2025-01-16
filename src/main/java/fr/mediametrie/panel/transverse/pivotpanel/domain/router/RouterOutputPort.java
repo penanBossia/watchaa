@@ -1,6 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.domain.router;
 
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.PivotObject;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
 
 public interface RouterOutputPort {
 

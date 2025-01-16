@@ -1,16 +1,16 @@
 package fr.mediametrie.panel.transverse.pivotpanel.adapters.file;
 
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.FileReaderInputPort;
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.Modalite;
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.PivotObject;
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.Source;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.FileReaderUseCase;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.Modalite;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.Source;
 import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 import java.util.Collections;
 
 @Component
-public class CSVFileReaderAdapter implements FileReaderInputPort {
+public class CSVFileReaderAdapter implements FileReaderUseCase {
 
     @Override
     public PivotObject translateFile(String filePath) {

@@ -1,4 +1,4 @@
-package fr.mediametrie.panel.transverse.pivotpanel.domain.translator;
+package fr.mediametrie.panel.transverse.pivotpanel.domain.model;
 
 import lombok.Builder;
 import lombok.Data;

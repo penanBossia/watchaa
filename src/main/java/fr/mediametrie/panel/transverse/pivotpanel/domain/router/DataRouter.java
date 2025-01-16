@@ -1,10 +1,10 @@
 package fr.mediametrie.panel.transverse.pivotpanel.domain.router;
 
-import fr.mediametrie.panel.transverse.pivotpanel.domain.translator.PivotObject;
+import fr.mediametrie.panel.transverse.pivotpanel.domain.model.PivotObject;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class DataRouter implements DataRouterInputPort {
+public class DataRouter implements DataRouterUseCase {
 
     private final RouterOutputPort gpanRouter;
     private final RouterOutputPort sfRouter;
