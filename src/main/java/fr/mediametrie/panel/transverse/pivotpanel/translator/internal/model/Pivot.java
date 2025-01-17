@@ -1,13 +1,17 @@
-package fr.mediametrie.panel.transverse.pivotpanel.domain.model;
+package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Builder
 @Data
-public class PivotObject {
+@NoArgsConstructor
+@AllArgsConstructor
+public class Pivot {
     private int id;
     private String libelleCourt;
     private String libelleLong;
@@ -15,15 +19,5 @@ public class PivotObject {
     private String fin;
     private String libelleVoxco;
     private String typeEntite;
-    private List<Source> sources;
     private String destination;
-    private List<Modalite> modalites;
-
-    public boolean isForGpan() {
-        return true;
-    }
-
-    public boolean isForSf() {
-        return false;
-    }
 }
