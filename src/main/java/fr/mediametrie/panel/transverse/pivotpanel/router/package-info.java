@@ -1,0 +1,2 @@
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {"translator::translator-externel-dto", "translator::translator-externel-event"})
+package fr.mediametrie.panel.transverse.pivotpanel.router;
