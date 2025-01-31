@@ -1,21 +1,20 @@
-package fr.mediametrie.panel.transverse.pivotpanel.translator.externel.dto;
+package fr.mediametrie.panel.transverse.pivotpanel.requester.external.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
-import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Builder
 @Data
-@NoArgsConstructor
-@AllArgsConstructor
-public class PivotDto {
+public class RDMVariable {
+
     private int id;
     private String libelleCourt;
     private String libelleLong;
     private String debut;
     private String fin;
-    private String libelleVoxco;
     private String typeEntite;
+    private Source source;
     private String destination;
 }

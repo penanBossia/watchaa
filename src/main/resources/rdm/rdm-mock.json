@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "libelleCourt": "NBPIECES",
+    "libelleLong": "NBPIECES",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source" : {
+      "libelleVoxco": "NBPIECES",
+      "fichier": ["CATI1", "CATI2"],
+      "obligatoire": true,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": "1 piece",
+          "numeroModaliteSource": 1,
+          "numeroModaliteDestination": 1
+        },
+        {
+          "id": 2,
+          "libelle": "2 pieces",
+          "numeroModaliteSource": 2,
+          "numeroModaliteDestination": 2
+        },
+        {
+          "id": 3,
+          "libelle": "3 pieces",
+          "numeroModaliteSource": 3,
+          "numeroModaliteDestination": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "libelleCourt": "PDR",
+    "libelleLong": "PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "GPAN",
+    "source" : {
+      "libelleVoxco": "PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": "OUI",
+          "numeroModaliteSource": 1,
+          "numeroModaliteDestination": 2
+        },
+        {
+          "id": 2,
+          "libelle": "NON",
+          "numeroModaliteSource": 2,
+          "numeroModaliteDestination": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "libelleCourt": "XLR",
+    "libelleLong": "XLR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "GPAN",
+    "source" : {
+      "libelleVoxco": "XLR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": "OUI",
+          "numeroModaliteSource": 1,
+          "numeroModaliteDestination": 2
+        },
+        {
+          "id": 2,
+          "libelle": "NON",
+          "numeroModaliteSource": 2,
+          "numeroModaliteDestination": 1
+        }
+      ]
+    }
+  }
+]
