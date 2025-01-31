@@ -1,0 +1,33 @@
+server:
+  servlet:
+    context-path: /pivot-panel
+spring:
+  application:
+    name: pivot-panel
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:pivot-panel-db
+    username: sa
+    password: P!v0tPan3l
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+  show-actuator: true
+
+application:
+  security:
+    users:
+      - username: admin
+        password: P!v0tPan3l
+        roles: PIVOT_ADMIN
+      - username: user
+        password: user
+        roles: PIVOT_USER
