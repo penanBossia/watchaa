@@ -10,7 +10,7 @@
     <groupId>fr.mediametrie.panel.transverse</groupId>
     <artifactId>pivot-panel-ws</artifactId>
     <version>1.0.0-SNAPSHOT</version>
-    <packaging>war</packaging>
+    <packaging>jar</packaging>
     <name>pivot-panel-ws</name>
     <description>pivot-panel-ws</description>
     <properties>
