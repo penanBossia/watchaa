@@ -1,11 +1,11 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
 import fr.mediametrie.panel.transverse.pivotpanel.requester.external.dto.RDMVariable;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.BuildPivotsStep;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
@@ -19,18 +19,18 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 @ExtendWith(MockitoExtension.class)
 public class BuildPivotsStepTest {
 
-    @InjectMocks
-    private BuildPivotsStep buildPivotsStep;
+    private final BuildPivotsStep buildPivotsStep = new BuildPivotsStep();
 
     @Test
     void testProcess_BuildPivots() {
         TranslationContext context = new TranslationContext();
-        context.setRows(List.of(
-                new String[]{"IDPANELISTE", "VAR1", "VAR2"},
-                new String[]{"1", "value1", "value2"}
-        ));
-        context.setHeaders(new String[]{"IDPANELISTE", "VAR1", "VAR2"});
+
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2", "3"});
+        CSVFile csvFile = new CSVFile(new String[]{"IDPANELISTE", "VAR1", "VAR2"}, rows);
+        context.setCsvFile(csvFile);
         context.setVariableMap(Map.of(
+                "IDPANELISTE", RDMVariable.builder().build(),
                 "VAR1", RDMVariable.builder().destination("GPAN").build(),
                 "VAR2", RDMVariable.builder().destination("SF").build()
         ));
@@ -49,8 +49,8 @@ public class BuildPivotsStepTest {
     @Test
     void testProcess_BuildPivotsWithEmptyRows() {
         TranslationContext context = new TranslationContext();
-        context.setRows(new ArrayList<>());
-        context.setHeaders(new String[]{"IDPANELISTE", "VAR1", "VAR2"});
+        CSVFile csvFile = new CSVFile(new String[]{"IDPANELISTE", "VAR1", "VAR2"}, new ArrayList<>());
+        context.setCsvFile(csvFile);
         context.setVariableMap(Map.of(
                 "VAR1", RDMVariable.builder().destination("GPAN").build(),
                 "VAR2", RDMVariable.builder().destination("SF").build()

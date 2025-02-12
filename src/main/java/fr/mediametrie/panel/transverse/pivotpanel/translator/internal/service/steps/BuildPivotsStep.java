@@ -23,11 +23,11 @@ public class BuildPivotsStep extends TranslationHandler<TranslationContext> {
     @Override
     public boolean process(TranslationContext context) {
         Map<String, List<PivotDto>> result = context.getResult();
-        List<String[]> rows = context.getRows();
-        String[] headers = context.getHeaders();
+        List<String[]> rows = context.getCsvFile().rows();
+        String[] headers = context.getCsvFile().headers();
         Map<String, RDMVariable> variableMap = context.getVariableMap();
 
-        rows.stream().skip(1).forEach(values -> {
+        rows.forEach(values -> {
             String idPaneliste = values[0];
 
             PivotDto gpanPivotDto = new PivotDto(idPaneliste, new ArrayList<>());

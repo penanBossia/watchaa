@@ -66,14 +66,14 @@
   },
   {
     "id": 2,
-    "libelleCourt": "XLR",
-    "libelleLong": "XLR",
+    "libelleCourt": "VAR1",
+    "libelleLong": "VAR1",
     "debut": "2006-01-02",
     "fin": "9999-12-31",
     "typeEntite": "FOYER",
     "destination": "GPAN",
     "source" : {
-      "libelleVoxco": "XLR",
+      "libelleVoxco": "VAR1",
       "fichier": [
         "CATI1",
         "CATI2"

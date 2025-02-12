@@ -34,10 +34,10 @@ public class TranslationService implements TranslatorInterface {
         TranslationContext context = initContext(file, source);
 
         if(translationHandler.process(context)) {
-            return ResponseDto.builder().result(context.getResult()).warnings(context.getWarnings()).build();
+            return ResponseDto.builder().result(context.getResult()).controles(context.getControles()).build();
         }
 
-        return ResponseDto.builder().warnings(context.getWarnings()).build();
+        return ResponseDto.builder().controles(context.getControles()).build();
     }
 
     /**
@@ -54,7 +54,7 @@ public class TranslationService implements TranslatorInterface {
         result.put(GPAN, new ArrayList<>());
         result.put(SALESFORCE, new ArrayList<>());
         context.setResult(result);
-        context.setWarnings(new ArrayList<>());
+        context.setControles(new ArrayList<>());
         return context;
     }
 }

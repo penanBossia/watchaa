@@ -9,5 +9,4 @@ public interface ModuleConstants {
     String MESSAGE_400 = "Bad request";
     String GPAN = "GPAN";
     String SALESFORCE = "SF";
-    String ID_PANELISTE = "IDPANELISTE";
 }
