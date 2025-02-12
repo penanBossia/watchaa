@@ -1,2 +1,2 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {"requester", "validator", "requester::requester-externel-dto"})
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {"requester", "validator", "requester::requester-externel-dto", "common::common-externel-dto"})
 package fr.mediametrie.panel.transverse.pivotpanel.translator;

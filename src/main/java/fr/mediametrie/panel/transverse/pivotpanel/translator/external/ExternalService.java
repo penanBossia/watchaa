@@ -1,12 +1,13 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.external;
 
-import fr.mediametrie.panel.transverse.pivotpanel.validator.ValidatorInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
 import fr.mediametrie.panel.transverse.pivotpanel.requester.RequesterInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.requester.external.dto.RDMVariable;
+import fr.mediametrie.panel.transverse.pivotpanel.validator.ValidatorInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 
@@ -23,7 +24,7 @@ public class ExternalService implements ExternalInterface {
     }
 
     @Override
-    public List<String> control(String[] variables, Set<String> rdmVariables) {
-        return validator.control(Arrays.asList(variables), rdmVariables);
+    public List<Controle> validate(CSVFile file, Set<String> rdmVariables) {
+        return validator.validate(file, rdmVariables);
     }
 }

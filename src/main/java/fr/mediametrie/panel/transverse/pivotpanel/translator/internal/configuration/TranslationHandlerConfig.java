@@ -13,7 +13,6 @@ public class TranslationHandlerConfig {
      * Create the TranslationStepService bean
      * @param parseFileStep Parsing step
      * @param fetchDataDictionaryStep Fetching data dictionary step
-     * @param validateHeadersStep Validating headers step
      * @param controlVariablesStep Controlling variables step
      * @param buildPivotsStep Building pivots step
      * @param publishEventsStep Publishing events step
@@ -21,11 +20,10 @@ public class TranslationHandlerConfig {
      */
     @Bean
     public TranslationHandler<TranslationContext> translationHandler(ParseFileStep parseFileStep, FetchDataDictionaryStep fetchDataDictionaryStep,
-                                                                         ValidateHeadersStep validateHeadersStep, ControlVariablesStep controlVariablesStep,
+                                                                         ControlVariablesStep controlVariablesStep,
                                                                          BuildPivotsStep buildPivotsStep, PublishEventsStep publishEventsStep) {
         parseFileStep.setNext(fetchDataDictionaryStep);
-        fetchDataDictionaryStep.setNext(validateHeadersStep);
-        validateHeadersStep.setNext(controlVariablesStep);
+        fetchDataDictionaryStep.setNext(controlVariablesStep);
         controlVariablesStep.setNext(buildPivotsStep);
         buildPivotsStep.setNext(publishEventsStep);
 

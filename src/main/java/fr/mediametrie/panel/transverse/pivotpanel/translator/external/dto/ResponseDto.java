@@ -1,5 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
 import lombok.Builder;
 import lombok.Data;
 
@@ -11,6 +12,6 @@ import java.util.Map;
 public class ResponseDto {
 
     Map<String, List<PivotDto>> result;
-    private List<String> warnings;
+    private List<Controle> controles;
 
 }

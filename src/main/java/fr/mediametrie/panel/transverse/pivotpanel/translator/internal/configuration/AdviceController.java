@@ -19,7 +19,7 @@ public class AdviceController {
     @ResponseStatus(code = HttpStatus.BAD_REQUEST)
     public ErrorDto handleException(Exception exception) {
         log.error("An error has occurred", exception);
-        return new ErrorDto(HttpStatus.BAD_REQUEST.value(), exception.getCause().getMessage());
+        return new ErrorDto(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
     }
 
     @ExceptionHandler(value = {MissingRequestValueException.class, MissingServletRequestPartException.class, MultipartException.class})
