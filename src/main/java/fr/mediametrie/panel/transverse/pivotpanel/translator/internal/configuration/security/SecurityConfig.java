@@ -14,8 +14,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.API_VERSION_PREFIX;
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.TRANSLATOR_URI;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.API_VERSION_PREFIX;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.TRANSLATOR_URI;
 import static org.springframework.security.config.Customizer.withDefaults;
 
 @RequiredArgsConstructor

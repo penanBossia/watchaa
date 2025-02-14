@@ -1,7 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.validator.rules;
 
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.validator.internal.validation.rules.CSVHeadersRule;
 import org.jeasy.rules.api.Facts;
 import org.junit.jupiter.api.TestInstance;
@@ -9,7 +9,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import org.mockito.InjectMocks;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
@@ -37,8 +36,8 @@ public class CSVHeadersRuleTest {
     @MethodSource("provideFactsForThen")
     void testThen(Facts facts) {
         csvHeadersRule.then(facts);
-        List<Controle> controles = facts.get(CONTROLES);
-        assertThat(controles).isNotNull();
+        List<ControlDto> controlDtos = facts.get(CONTROLES);
+        assertThat(controlDtos).isNotNull();
     }
 
     private Stream<Arguments> provideFactsForThen() {
@@ -58,8 +57,8 @@ public class CSVHeadersRuleTest {
         Facts facts = new Facts();
         List<String[]> rows = new ArrayList<>();
         rows.add(new String[]{"1", "1"});
-        facts.put(CONTROLES, new ArrayList<Controle>());
-        facts.put(CSV_FILE, new CSVFile(headers, rows));
+        facts.put(CONTROLES, new ArrayList<ControlDto>());
+        facts.put(CSV_FILE, new CSVFileDto(headers, rows));
         facts.put(RDM_VARIABLES, rdmVariables);
         return facts;
     }

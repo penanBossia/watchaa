@@ -1,8 +1,8 @@
 package fr.mediametrie.panel.transverse.pivotpanel.router.internal;
 
-import fr.mediametrie.panel.transverse.pivotpanel.router.RouterInterface;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto.PivotDto;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.event.PivotGpanEvent;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.port.RouterInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotGPANEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Service;
@@ -14,12 +14,12 @@ import java.util.List;
 public class GpanRouter implements RouterInterface {
 
     @ApplicationModuleListener
-    void onPivotProcessedEvent(PivotGpanEvent event) {
-        this.route(event.pivotDtos());
+    void onPivotProcessedEvent(PivotGPANEvent event) {
+        this.route(event.pivotDtoList());
     }
 
     @Override
-    public void route(List<PivotDto> pivotDtos) {
-        log.info("Pivots envoyés vers GPAN : {}", pivotDtos);
+    public void route(List<PivotDto> pivotDtoList) {
+        log.info("Pivots envoyés vers GPAN : {}", pivotDtoList);
     }
 }

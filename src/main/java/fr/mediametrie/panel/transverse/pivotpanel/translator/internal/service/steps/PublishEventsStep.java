@@ -1,25 +1,26 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps;
 
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.event.PivotGpanEvent;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.event.PivotSFEvent;
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.handler.TranslationHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.GPAN;
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.SALESFORCE;
-
+@Order(60)
 @Component
 @RequiredArgsConstructor
-public class PublishEventsStep extends TranslationHandler<TranslationContext> {
+public class PublishEventsStep implements Handler<TranslationContext> {
+
     private final ApplicationEventPublisher eventPublisher;
 
     @Override
     public boolean process(TranslationContext context) {
-        eventPublisher.publishEvent(new PivotGpanEvent(context.getResult().get(GPAN)));
-        eventPublisher.publishEvent(new PivotSFEvent(context.getResult().get(SALESFORCE)));
-        return handleNext(context);
+        // todo : Trouver une solution pour la taille max des events en base de données
+        // eventPublisher.publishEvent(context.getPivotGPANEvent());
+        eventPublisher.publishEvent(context.getPivotGPANEvent().pivotDtoList().size());
+        // eventPublisher.publishEvent(context.getPivotSFEvent());
+        eventPublisher.publishEvent(context.getPivotSFEvent().pivotDtoList().size());
+        return false;
     }
 }

@@ -1,7 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.validator.internal.validation;
 
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.validator.internal.model.ValidationRule;
 import lombok.RequiredArgsConstructor;
 import org.jeasy.rules.api.Facts;
@@ -31,10 +31,10 @@ public class ValidationRulesBuilder {
         return new ValidationRulesBuilder(validationRules);
     }
 
-    public ValidationRulesBuilder withFacts(CSVFile file, Set<String> rdmVariables, List<Controle> controles) {
+    public ValidationRulesBuilder withFacts(CSVFileDto file, Set<String> rdmVariables, List<ControlDto> controlDtos) {
         facts.put(CSV_FILE, file);
         facts.put(RDM_VARIABLES, rdmVariables);
-        facts.put(CONTROLES, controles);
+        facts.put(CONTROLES, controlDtos);
         return this;
     }
 
@@ -43,7 +43,7 @@ public class ValidationRulesBuilder {
         return this;
     }
 
-    public List<Controle> fire() {
+    public List<ControlDto> fire() {
         rulesEngine.fire(rules, facts);
         return facts.get(CONTROLES);
     }

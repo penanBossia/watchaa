@@ -1,2 +1,2 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {"translator::translator-externel-dto", "translator::translator-externel-event"})
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {"common::common-dto", "common::common-port"})
 package fr.mediametrie.panel.transverse.pivotpanel.router;
