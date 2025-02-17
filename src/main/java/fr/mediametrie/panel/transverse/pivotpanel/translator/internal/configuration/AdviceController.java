@@ -1,8 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration;
 
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto.ErrorDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ErrorDto;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.exception.ExceptionUtils;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MissingRequestValueException;
 import org.springframework.web.bind.annotation.ExceptionHandler;

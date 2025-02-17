@@ -1,8 +1,8 @@
 package fr.mediametrie.panel.transverse.pivotpanel.validator.internal;
 
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
-import fr.mediametrie.panel.transverse.pivotpanel.validator.ValidatorInterface;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.port.ValidatorInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.validator.internal.model.ValidationRule;
 import fr.mediametrie.panel.transverse.pivotpanel.validator.internal.validation.ValidationRulesBuilder;
 import lombok.RequiredArgsConstructor;
@@ -21,15 +21,15 @@ public class ValidatorService implements ValidatorInterface {
     private final List<ValidationRule> validationRules;
 
     @Override
-    public List<Controle> validate(CSVFile file, Set<String> rdmVariables) {
+    public List<ControlDto> validate(CSVFileDto file, Set<String> rdmVariables) {
 
-        List<Controle> controles = new ArrayList<>();
+        List<ControlDto> controlDtos = new ArrayList<>();
 
-        controles = ValidationRulesBuilder.create(validationRules)
-                .withFacts(file, rdmVariables, controles)
+        controlDtos = ValidationRulesBuilder.create(validationRules)
+                .withFacts(file, rdmVariables, controlDtos)
                 .build()
                 .fire();
 
-        return controles;
+        return controlDtos;
     }
 }

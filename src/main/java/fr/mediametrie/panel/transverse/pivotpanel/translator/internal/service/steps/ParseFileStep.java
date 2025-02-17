@@ -1,11 +1,15 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps;
 
+import com.opencsv.CSVParser;
+import com.opencsv.CSVParserBuilder;
 import com.opencsv.CSVReader;
+import com.opencsv.CSVReaderBuilder;
 import com.opencsv.exceptions.CsvException;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.handler.TranslationHandler;
 import org.apache.commons.collections.CollectionUtils;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
@@ -13,8 +17,11 @@ import java.io.InputStreamReader;
 import java.util.List;
 import java.util.Objects;
 
+import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.SEMI_COLON;
+
+@Order(0)
 @Component
-public class ParseFileStep extends TranslationHandler<TranslationContext> {
+public class ParseFileStep implements Handler<TranslationContext> {
 
     @Override
     public boolean process(TranslationContext context) {
@@ -23,16 +30,22 @@ public class ParseFileStep extends TranslationHandler<TranslationContext> {
             throw new IllegalArgumentException("Le fichier doit être de type CSV");
         }
 
-        try (CSVReader reader = new CSVReader(new InputStreamReader(context.getFile().getInputStream()))) {
+        final CSVParser parser = new CSVParserBuilder().withSeparator(SEMI_COLON).build();
+
+        try (CSVReader reader = new CSVReaderBuilder(new InputStreamReader(context.getFile().getInputStream()))
+                .withCSVParser(parser)
+                .build()) {
+
             List<String[]> rows = reader.readAll();
 
             if (CollectionUtils.isEmpty(rows) || rows.size() < 2) {
                 throw new IllegalArgumentException("Le fichier est vide ou ne contient pas de données");
             }
 
-            context.setCsvFile(new CSVFile(rows.getFirst(), rows.subList(1, rows.size())));
+            context.setCsvFileDto(new CSVFileDto(rows.getFirst(), rows.subList(1, rows.size())));
 
-            return handleNext(context);
+            return false;
+
         } catch (CsvException | IOException e) {
             throw new RuntimeException("Erreur de lecture du fichier CSV", e);
         }

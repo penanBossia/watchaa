@@ -1,61 +1,66 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps;
 
-import fr.mediametrie.panel.transverse.pivotpanel.requester.external.dto.RDMVariable;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto.PivotDto;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto.VariableDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotPropertyDto;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.handler.TranslationHandler;
-import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.apache.logging.log4j.util.Strings;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.IntStream;
+import java.util.Objects;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.GPAN;
-import static fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.ModuleConstants.SALESFORCE;
-
+@Slf4j
+@Order(30)
 @Component
-@RequiredArgsConstructor
-public class BuildPivotsStep extends TranslationHandler<TranslationContext> {
+public class BuildPivotsStep implements Handler<TranslationContext> {
+
+    @Value("${pivot.household-sources}")
+    private String householdSources;
 
     @Override
     public boolean process(TranslationContext context) {
-        Map<String, List<PivotDto>> result = context.getResult();
-        List<String[]> rows = context.getCsvFile().rows();
-        String[] headers = context.getCsvFile().headers();
-        Map<String, RDMVariable> variableMap = context.getVariableMap();
+        List<String[]> rows = context.getCsvFileDto().rows();
+        String[] headers = context.getCsvFileDto().headers();
+        Map<String, RDMVariableDto> variableMap = context.getVariableMap();
 
-        rows.forEach(values -> {
-            String idPaneliste = values[0];
+        rows.forEach(row -> {
+            final String id = row[0];
+            final int childrenCount = getChildrenCount(context.getSource(), row[1]);
 
-            PivotDto gpanPivotDto = new PivotDto(idPaneliste, new ArrayList<>());
-            PivotDto sfPivotDto = new PivotDto(idPaneliste, new ArrayList<>());
+            final PivotDto pivotDto = new PivotDto(id, childrenCount);
 
-            IntStream.range(1, headers.length).forEach(j -> {
-                String variableName = headers[j];
-                String variableValue = values[j];
+            for (int i = 1; i < headers.length; i++) {
+                final String propertyName = headers[i];
 
-                VariableDto variableDto = new VariableDto(variableName, variableValue);
+                if (Objects.nonNull(variableMap.get(propertyName))) {
+                    final String destination = variableMap.get(propertyName).getDestination();
+                    final String propertyValue = row[i];
+                    final String type = variableMap.get(propertyName).getEntityType();
 
-                RDMVariable dataDictionary = variableMap.get(variableName);
-                if (dataDictionary == null) return;
-
-                switch (dataDictionary.getDestination()) {
-                    case GPAN -> gpanPivotDto.addVariable(variableDto);
-                    case SALESFORCE -> sfPivotDto.addVariable(variableDto);
+                    if (Strings.isNotBlank(propertyValue)) {
+                        final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, destination, type);
+                        pivotDto.getProperties().put(propertyName, pivotPropertyDto);
+                    }
                 }
-            });
-
-            if (!gpanPivotDto.getVariablesFoyer().isEmpty()) {
-                result.get(GPAN).add(gpanPivotDto);
             }
-            if (!sfPivotDto.getVariablesFoyer().isEmpty()) {
-                result.get(SALESFORCE).add(sfPivotDto);
-            }
+            context.getPivotDtoList().add(pivotDto);
         });
 
-        return handleNext(context);
+        return false;
+    }
+
+    private int getChildrenCount(String source, String countColumnName) {
+        int count = 0;
+        if (Objects.nonNull(householdSources)) {
+            final List<String> sources = List.of(householdSources.split(","));
+            count = sources.contains(source) ? Integer.parseInt(countColumnName) : 0;
+        }
+        return count;
     }
 }

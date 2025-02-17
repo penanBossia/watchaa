@@ -1,9 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model;
 
-import fr.mediametrie.panel.transverse.pivotpanel.requester.external.dto.RDMVariable;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFile;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.external.dto.PivotDto;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Controle;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.*;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -16,10 +13,12 @@ import java.util.Map;
 @Data
 public class TranslationContext {
     private MultipartFile file;
-    private CSVFile csvFile;
+    private CSVFileDto csvFileDto;
     private String source;
-    private Map<String, List<PivotDto>> result;
-    private Map<String, RDMVariable> variableMap;
-    private List<Controle> controles;
+    private Map<String, RDMVariableDto> variableMap;
+    private List<ControlDto> controlDtoList;
+    private List<PivotDto> pivotDtoList;
+    private PivotGPANEvent pivotGPANEvent;
+    private PivotSFEvent pivotSFEvent;
 
 }
