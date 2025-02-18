@@ -11,7 +11,19 @@ import java.util.List;
 
 @Configuration
 public class TranslationHandlerConfig {
-
+    /**
+     *
+     * @param handlers the list of handlers
+     * @return the chain of handlers for translation process.
+     * The order of handlers is as following :
+     * 1. ParseFileStep
+     * 2. FetchDataDictionaryStep
+     * 3. ControlVariablesStep
+     * 4. BuildPivotsStep
+     * 5. FillPivotChildrenStep
+     * 6. ExtractEventsStep
+     * 7. PublishEventsStep
+     */
     @Bean
     public Chainable<TranslationContext> translationChain(final List<Handler<TranslationContext>> handlers) {
         return buildTranslationChain(handlers);

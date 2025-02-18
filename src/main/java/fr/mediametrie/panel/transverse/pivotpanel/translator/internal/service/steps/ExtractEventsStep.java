@@ -39,9 +39,7 @@ public class ExtractEventsStep implements Handler<TranslationContext> {
         }
         return sources.stream()
                 .map(source -> filterByDestination(source, destination)) // Filtrer chaque objet individuellement
-                .filter(filteredObject -> filteredObject != null &&
-                        (!filteredObject.getProperties().isEmpty() ||
-                                (filteredObject.getChildren() != null && !filteredObject.getChildren().isEmpty()))) // Garder seulement les objets avec des propriétés ou des enfants filtrés
+                .filter(isNonEmptyPivotPredicate()) // Garder seulement les objets avec des propriétés ou des enfants filtrés
                 .collect(Collectors.toList());
     }
 
