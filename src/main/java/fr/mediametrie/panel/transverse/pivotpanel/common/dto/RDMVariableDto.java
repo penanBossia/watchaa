@@ -19,4 +19,6 @@ public class RDMVariableDto {
     private String entityType;
     private String destination;
     private SourceDto source;
+    @JsonProperty("typeRecode")
+    private RecodeType recodeType;
 }

@@ -5,6 +5,8 @@ import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotPropertyDto;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
+import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.recode.Recode;
+import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.recode.RecodeFactory;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Value;
@@ -40,10 +42,15 @@ public class BuildPivotsStep implements Handler<TranslationContext> {
 
                 if (Objects.nonNull(variableMap.get(propertyName))) {
                     final String destination = variableMap.get(propertyName).getDestination();
-                    final String propertyValue = row[i];
+                    String propertyValue = row[i];
                     final String type = variableMap.get(propertyName).getEntityType();
+                    Recode recode = variableMap.get(propertyName).getRecodeType() != null ? RecodeFactory.getRecode(variableMap.get(propertyName).getRecodeType()) : null;
 
                     if (Strings.isNotBlank(propertyValue)) {
+                        if (recode != null){
+                            propertyValue = recode.recode(propertyValue, variableMap.get(propertyName).getSource()
+                                    .getModalityDtoList());
+                        }
                         final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, destination, type);
                         pivotDto.getProperties().put(propertyName, pivotPropertyDto);
                     }
