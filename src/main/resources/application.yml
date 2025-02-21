@@ -1,3 +1,4 @@
+
 server:
   servlet:
     context-path: /pivot-panel
@@ -31,3 +32,5 @@ application:
       - username: user
         password: user
         roles: PIVOT_USER
+pivot:
+  household-sources: CATI1,CATI2

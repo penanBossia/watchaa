@@ -1,34 +1,40 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.ChainBuilder;
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Chainable;
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.handler.TranslationHandler;
-import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.List;
+
 @Configuration
 public class TranslationHandlerConfig {
-
     /**
-     * Create the TranslationStepService bean
-     * @param parseFileStep Parsing step
-     * @param fetchDataDictionaryStep Fetching data dictionary step
-     * @param validateHeadersStep Validating headers step
-     * @param controlVariablesStep Controlling variables step
-     * @param buildPivotsStep Building pivots step
-     * @param publishEventsStep Publishing events step
-     * @return TranslationStepService bean
+     *
+     * @param handlers the list of handlers
+     * @return the chain of handlers for translation process.
+     * The order of handlers is as following :
+     * 1. ParseFileStep
+     * 2. FetchDataDictionaryStep
+     * 3. ControlVariablesStep
+     * 4. BuildPivotsStep
+     * 5. FillPivotChildrenStep
+     * 6. ExtractEventsStep
+     * 7. PublishEventsStep
      */
     @Bean
-    public TranslationHandler<TranslationContext> translationHandler(ParseFileStep parseFileStep, FetchDataDictionaryStep fetchDataDictionaryStep,
-                                                                         ValidateHeadersStep validateHeadersStep, ControlVariablesStep controlVariablesStep,
-                                                                         BuildPivotsStep buildPivotsStep, PublishEventsStep publishEventsStep) {
-        parseFileStep.setNext(fetchDataDictionaryStep);
-        fetchDataDictionaryStep.setNext(validateHeadersStep);
-        validateHeadersStep.setNext(controlVariablesStep);
-        controlVariablesStep.setNext(buildPivotsStep);
-        buildPivotsStep.setNext(publishEventsStep);
+    public Chainable<TranslationContext> translationChain(final List<Handler<TranslationContext>> handlers) {
+        return buildTranslationChain(handlers);
+    }
 
-        return parseFileStep;
+    private Chainable<TranslationContext> buildTranslationChain(final List<Handler<TranslationContext>> handlers) {
+        final ChainBuilder<TranslationContext> builder = ChainBuilder.chainBuilder();
+        final ChainBuilder<TranslationContext>.SuccessorBuilder successorBuilder = builder.first(handlers.getFirst());
+        for (int i = 1; i < handlers.size(); i++) {
+            successorBuilder.next(handlers.get(i));
+        }
+        return successorBuilder.build();
     }
 }

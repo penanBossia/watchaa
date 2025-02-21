@@ -1,47 +1,168 @@
 [
   {
     "id": 1,
-    "libelleCourt": "NBPIECES",
-    "libelleLong": "NBPIECES",
+    "libelleCourt": "NPF",
+    "libelleLong": "NPF",
     "debut": "2006-01-02",
     "fin": "9999-12-31",
     "typeEntite": "FOYER",
     "destination": "SF",
-    "source" : {
-      "libelleVoxco": "NBPIECES",
-      "fichier": ["CATI1", "CATI2"],
-      "obligatoire": true,
+    "source": {
+      "libelleVoxco": "NPF",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
       "modalites": [
         {
           "id": 1,
-          "libelle": "1 piece",
-          "numeroModaliteSource": 1,
-          "numeroModaliteDestination": 1
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         },
         {
           "id": 2,
-          "libelle": "2 pieces",
-          "numeroModaliteSource": 2,
-          "numeroModaliteDestination": 2
-        },
-        {
-          "id": 3,
-          "libelle": "3 pieces",
-          "numeroModaliteSource": 3,
-          "numeroModaliteDestination": 3
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         }
       ]
     }
   },
   {
     "id": 2,
+    "libelleCourt": "SEXE",
+    "libelleLong": "SEXE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SEXE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "libelleCourt": "ANNE",
+    "libelleLong": "ANNE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ANNE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "libelleCourt": "ACT",
+    "libelleLong": "ACT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ACT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "libelleCourt": "LIEN",
+    "libelleLong": "LIEN",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "LIEN",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 6,
     "libelleCourt": "PDR",
     "libelleLong": "PDR",
     "debut": "2006-01-02",
     "fin": "9999-12-31",
-    "typeEntite": "FOYER",
+    "typeEntite": "INDIVIDU_NUMEROTE",
     "destination": "GPAN",
-    "source" : {
+    "source": {
       "libelleVoxco": "PDR",
       "fichier": [
         "CATI1",
@@ -51,29 +172,29 @@
       "modalites": [
         {
           "id": 1,
-          "libelle": "OUI",
-          "numeroModaliteSource": 1,
-          "numeroModaliteDestination": 2
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         },
         {
           "id": 2,
-          "libelle": "NON",
-          "numeroModaliteSource": 2,
-          "numeroModaliteDestination": 1
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         }
       ]
     }
   },
   {
-    "id": 2,
-    "libelleCourt": "XLR",
-    "libelleLong": "XLR",
+    "id": 7,
+    "libelleCourt": "MDM",
+    "libelleLong": "MDM",
     "debut": "2006-01-02",
     "fin": "9999-12-31",
-    "typeEntite": "FOYER",
+    "typeEntite": "INDIVIDU_NUMEROTE",
     "destination": "GPAN",
-    "source" : {
-      "libelleVoxco": "XLR",
+    "source": {
+      "libelleVoxco": "MDM",
       "fichier": [
         "CATI1",
         "CATI2"
@@ -82,15 +203,7455 @@
       "modalites": [
         {
           "id": 1,
-          "libelle": "OUI",
-          "numeroModaliteSource": 1,
-          "numeroModaliteDestination": 2
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         },
         {
           "id": 2,
-          "libelle": "NON",
-          "numeroModaliteSource": 2,
-          "numeroModaliteDestination": 1
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "libelleCourt": "PARENTE",
+    "libelleLong": "PARENTE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PARENTE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "libelleCourt": "RDA",
+    "libelleLong": "RDA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RDA",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "libelleCourt": "CSP42PDR",
+    "libelleLong": "CSP42PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CSP42PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "libelleCourt": "TPSTRAPDR",
+    "libelleLong": "TPSTRAPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TPSTRAPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "libelleCourt": "HEUREPDR",
+    "libelleLong": "HEUREPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HEUREPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "libelleCourt": "TYPEMPLOIPDR",
+    "libelleLong": "TYPEMPLOIPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEMPLOIPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "libelleCourt": "NBTV_TOTAL",
+    "libelleLong": "NBTV_TOTAL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBTV_TOTAL",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "libelleCourt": "NBTV_ACTIVE",
+    "libelleLong": "NBTV_ACTIVE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBTV_ACTIVE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "libelleCourt": "EQUIPE_TV",
+    "libelleLong": "EQUIPE_TV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "EQUIPE_TV",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "libelleCourt": "NB_ORDI",
+    "libelleLong": "NB_ORDI",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NB_ORDI",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "libelleCourt": "EQUIPE_PC",
+    "libelleLong": "EQUIPE_PC",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "EQUIPE_PC",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "libelleCourt": "NB_TAB",
+    "libelleLong": "NB_TAB",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NB_TAB",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "libelleCourt": "EQUIPE_TAB",
+    "libelleLong": "EQUIPE_TAB",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "EQUIPE_TAB",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "libelleCourt": "NBSMARTPHONE",
+    "libelleLong": "NBSMARTPHONE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBSMARTPHONE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "libelleCourt": "EQUIPE_SMART",
+    "libelleLong": "EQUIPE_SMART",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "EQUIPE_SMART",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "libelleCourt": "ACCINT",
+    "libelleLong": "ACCINT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "ACCINT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "libelleCourt": "ACT_MDM",
+    "libelleLong": "ACT_MDM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "ACT_MDM",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "libelleCourt": "TPSTRAMDM",
+    "libelleLong": "TPSTRAMDM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "TPSTRAMDM",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "libelleCourt": "RECEPT_TV",
+    "libelleLong": "RECEPT_TV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RECEPT_TV",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "libelleCourt": "CONCURRENCE",
+    "libelleLong": "CONCURRENCE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "CONCURRENCE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "libelleCourt": "RECEPTIONSAT",
+    "libelleLong": "RECEPTIONSAT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RECEPTIONSAT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "libelleCourt": "RECEPTIONAFC",
+    "libelleLong": "RECEPTIONAFC",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RECEPTIONAFC",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "libelleCourt": "IND_AIP",
+    "libelleLong": "IND_AIP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "IND_AIP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "libelleCourt": "NBPIECES",
+    "libelleLong": "NBPIECES",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBPIECES",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "libelleCourt": "NBBEACON",
+    "libelleLong": "NBBEACON",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBBEACON",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "libelleCourt": "VIDEOORD",
+    "libelleLong": "VIDEOORD",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "VIDEOORD",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "libelleCourt": "VIDEOTEL",
+    "libelleLong": "VIDEOTEL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "VIDEOTEL",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "libelleCourt": "NBSETMETER",
+    "libelleLong": "NBSETMETER",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBSETMETER",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "libelleCourt": "CSP42REP",
+    "libelleLong": "CSP42REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "CSP42REP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "libelleCourt": "NBSALARIE",
+    "libelleLong": "NBSALARIE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "NBSALARIE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "libelleCourt": "SECTACT",
+    "libelleLong": "SECTACT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "SECTACT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "libelleCourt": "SECTACTIND",
+    "libelleLong": "SECTACTIND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "SECTACTIND",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "libelleCourt": "SECTACTSERV",
+    "libelleLong": "SECTACTSERV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "SECTACTSERV",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "libelleCourt": "CAENTREP",
+    "libelleLong": "CAENTREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "CAENTREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "libelleCourt": "CADREDIR",
+    "libelleLong": "CADREDIR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "CADREDIR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "libelleCourt": "POUVDECISION",
+    "libelleLong": "POUVDECISION",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POUVDECISION",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "libelleCourt": "PROCES_ACHA1",
+    "libelleLong": "PROCES_ACHA1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "PROCES_ACHA1",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "libelleCourt": "PROCES_ACHA2",
+    "libelleLong": "PROCES_ACHA2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "PROCES_ACHA2",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "libelleCourt": "PROCES_ACHA3",
+    "libelleLong": "PROCES_ACHA3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "PROCES_ACHA3",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "libelleCourt": "PROCES_ACHA4",
+    "libelleLong": "PROCES_ACHA4",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "PROCES_ACHA4",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "libelleCourt": "POSTE_ACHAT1",
+    "libelleLong": "POSTE_ACHAT1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT1",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "libelleCourt": "POSTE_ACHAT2",
+    "libelleLong": "POSTE_ACHAT2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT2",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 51,
+    "libelleCourt": "POSTE_ACHAT3",
+    "libelleLong": "POSTE_ACHAT3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT3",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "libelleCourt": "POSTE_ACHAT4",
+    "libelleLong": "POSTE_ACHAT4",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT4",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 53,
+    "libelleCourt": "POSTE_ACHAT5",
+    "libelleLong": "POSTE_ACHAT5",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT5",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "libelleCourt": "POSTE_ACHAT6",
+    "libelleLong": "POSTE_ACHAT6",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT6",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "libelleCourt": "POSTE_ACHAT7",
+    "libelleLong": "POSTE_ACHAT7",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT7",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "libelleCourt": "POSTE_ACHAT8",
+    "libelleLong": "POSTE_ACHAT8",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "POSTE_ACHAT8",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 57,
+    "libelleCourt": "REVENU_FOYER",
+    "libelleLong": "REVENU_FOYER",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "REVENU_FOYER",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "libelleCourt": "REC_EFFECTIF",
+    "libelleLong": "REC_EFFECTIF",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "REC_EFFECTIF",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 59,
+    "libelleCourt": "REC_CA",
+    "libelleLong": "REC_CA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "REC_CA",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 60,
+    "libelleCourt": "CART_SIRET",
+    "libelleLong": "CART_SIRET",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CART_SIRET",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 61,
+    "libelleCourt": "CART_APE",
+    "libelleLong": "CART_APE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CART_APE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 62,
+    "libelleCourt": "CHOMAGEREP",
+    "libelleLong": "CHOMAGEREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CHOMAGEREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 63,
+    "libelleCourt": "SALASCREP",
+    "libelleLong": "SALASCREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SALASCREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 64,
+    "libelleCourt": "NBSALREP",
+    "libelleLong": "NBSALREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBSALREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 65,
+    "libelleCourt": "DESCRPROFPDR",
+    "libelleLong": "DESCRPROFPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DESCRPROFPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 66,
+    "libelleCourt": "DESCRPROFREP",
+    "libelleLong": "DESCRPROFREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DESCRPROFREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 67,
+    "libelleCourt": "EMAIL",
+    "libelleLong": "EMAIL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EMAIL",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 68,
+    "libelleCourt": "CIVILITE",
+    "libelleLong": "CIVILITE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CIVILITE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 69,
+    "libelleCourt": "PRENOM",
+    "libelleLong": "PRENOM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PRENOM",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 70,
+    "libelleCourt": "NOM",
+    "libelleLong": "NOM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NOM",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 71,
+    "libelleCourt": "CODEPOST",
+    "libelleLong": "CODEPOST",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "CODEPOST",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 72,
+    "libelleCourt": "DEP",
+    "libelleLong": "DEP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "DEP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 73,
+    "libelleCourt": "COM",
+    "libelleLong": "COM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "COM",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 74,
+    "libelleCourt": "COMPLEMENT",
+    "libelleLong": "COMPLEMENT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "COMPLEMENT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 75,
+    "libelleCourt": "RUE",
+    "libelleLong": "RUE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RUE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 76,
+    "libelleCourt": "AUTRETEL",
+    "libelleLong": "AUTRETEL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "AUTRETEL",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 77,
+    "libelleCourt": "ENVOICONV",
+    "libelleLong": "ENVOICONV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "ENVOICONV",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 78,
+    "libelleCourt": "TELCATI1",
+    "libelleLong": "TELCATI1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "TELCATI1",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 79,
+    "libelleCourt": "EQUIPFILAIRE",
+    "libelleLong": "EQUIPFILAIRE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "EQUIPFILAIRE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 80,
+    "libelleCourt": "ABO_CSAT",
+    "libelleLong": "ABO_CSAT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "ABO_CSAT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 81,
+    "libelleCourt": "ABO_CPLUS",
+    "libelleLong": "ABO_CPLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "ABO_CPLUS",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 82,
+    "libelleCourt": "PANELSF",
+    "libelleLong": "PANELSF",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "PANELSF",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 83,
+    "libelleCourt": "TPSTRAREP",
+    "libelleLong": "TPSTRAREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TPSTRAREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 84,
+    "libelleCourt": "HEUREREP",
+    "libelleLong": "HEUREREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HEUREREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 85,
+    "libelleCourt": "TYPEMPLOIREP",
+    "libelleLong": "TYPEMPLOIREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEMPLOIREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 86,
+    "libelleCourt": "PRENOMPARENT",
+    "libelleLong": "PRENOMPARENT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PRENOMPARENT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 87,
+    "libelleCourt": "NOMPARENT",
+    "libelleLong": "NOMPARENT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NOMPARENT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 88,
+    "libelleCourt": "IND_PARENT",
+    "libelleLong": "IND_PARENT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "IND_PARENT",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 89,
+    "libelleCourt": "VILLE",
+    "libelleLong": "VILLE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "VILLE",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 90,
+    "libelleCourt": "CHOMAGEPDR",
+    "libelleLong": "CHOMAGEPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CHOMAGEPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 91,
+    "libelleCourt": "SALASCPDR",
+    "libelleLong": "SALASCPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SALASCPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 92,
+    "libelleCourt": "CATSOPDR",
+    "libelleLong": "CATSOPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CATSOPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 93,
+    "libelleCourt": "NBSALPDR",
+    "libelleLong": "NBSALPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBSALPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 94,
+    "libelleCourt": "CATSOREP",
+    "libelleLong": "CATSOREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CATSOREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 95,
+    "libelleCourt": "GRADEPDR",
+    "libelleLong": "GRADEPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "GRADEPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 97,
+    "libelleCourt": "ACTIVITEPDR",
+    "libelleLong": "ACTIVITEPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ACTIVITEPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 98,
+    "libelleCourt": "INACTIVITPDR",
+    "libelleLong": "INACTIVITPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "INACTIVITPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 99,
+    "libelleCourt": "RECHERCHEPDR",
+    "libelleLong": "RECHERCHEPDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECHERCHEPDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 100,
+    "libelleCourt": "ACTIVITEREP",
+    "libelleLong": "ACTIVITEREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ACTIVITEREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 101,
+    "libelleCourt": "INACTIVITREP",
+    "libelleLong": "INACTIVITREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "INACTIVITREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 102,
+    "libelleCourt": "RECHERCHEREP",
+    "libelleLong": "RECHERCHEREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECHERCHEREP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 103,
+    "libelleCourt": "SRC_CATI1",
+    "libelleLong": "SRC_CATI1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "SRC_CATI1",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 104,
+    "libelleCourt": "RECODACT_PDR",
+    "libelleLong": "RECODACT_PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RECODACT_PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 105,
+    "libelleCourt": "RECODACT_REP",
+    "libelleLong": "RECODACT_REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECODACT_REP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 106,
+    "libelleCourt": "LETTRE_IND",
+    "libelleLong": "LETTRE_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU_NUMEROTE",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "LETTRE_IND",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 107,
+    "libelleCourt": "RESPACHATAIP",
+    "libelleLong": "RESPACHATAIP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "SF",
+    "source": {
+      "libelleVoxco": "RESPACHATAIP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 108,
+    "libelleCourt": "COMPTE_PDR",
+    "libelleLong": "COMPTE_PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "COMPTE_PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 109,
+    "libelleCourt": "COMPTE_REP",
+    "libelleLong": "COMPTE_REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "COMPTE_REP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 110,
+    "libelleCourt": "SALASC_PDR",
+    "libelleLong": "SALASC_PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SALASC_PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 111,
+    "libelleCourt": "SALASC_REP",
+    "libelleLong": "SALASC_REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SALASC_REP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 112,
+    "libelleCourt": "QTSTREAMING",
+    "libelleLong": "QTSTREAMING",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "QTSTREAMING",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 113,
+    "libelleCourt": "CSP4PDR",
+    "libelleLong": "CSP4PDR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CSP4PDR",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 114,
+    "libelleCourt": "CSP4REP",
+    "libelleLong": "CSP4REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CSP4REP",
+      "fichier": [
+        "CATI1",
+        "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 115,
+    "libelleCourt": "NJPRESEN_IND",
+    "libelleLong": "NJPRESEN_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NJPRESEN_IND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 116,
+    "libelleCourt": "ACTIVITE_IND",
+    "libelleLong": "ACTIVITE_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ACTIVITE_IND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 117,
+    "libelleCourt": "ECOLE",
+    "libelleLong": "ECOLE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ECOLE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 118,
+    "libelleCourt": "AGE_FIN_ETUDE",
+    "libelleLong": "AGE_FIN_ETUDE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "AGE_FIN_ETUDE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 119,
+    "libelleCourt": "DIPLOME",
+    "libelleLong": "DIPLOME",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DIPLOME",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 120,
+    "libelleCourt": "SALASIND",
+    "libelleLong": "SALASIND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SALASIND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 122,
+    "libelleCourt": "GRADEREP",
+    "libelleLong": "GRADEREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "GRADEREP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 123,
+    "libelleCourt": "STATUTREP",
+    "libelleLong": "STATUTREP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "STATUTREP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 125,
+    "libelleCourt": "SAISPROFCF",
+    "libelleLong": "SAISPROFCF",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SAISPROFCF",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 126,
+    "libelleCourt": "CSP42_REP",
+    "libelleLong": "CSP42_REP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CSP42_REP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 127,
+    "libelleCourt": "TPSTRA_IND",
+    "libelleLong": "TPSTRA_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TPSTRA_IND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 128,
+    "libelleCourt": "HEURE_IND",
+    "libelleLong": "HEURE_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HEURE_IND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 129,
+    "libelleCourt": "TYPEMPLOI",
+    "libelleLong": "TYPEMPLOI",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEMPLOI",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 130,
+    "libelleCourt": "TELETRAVAIL",
+    "libelleLong": "TELETRAVAIL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TELETRAVAIL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 131,
+    "libelleCourt": "RECODEACT_IND",
+    "libelleLong": "RECODEACT_IND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECODEACT_IND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 132,
+    "libelleCourt": "IMPL_ACH_FOY",
+    "libelleLong": "IMPL_ACH_FOY",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "IMPL_ACH_FOY",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 133,
+    "libelleCourt": "REVENUS_15TR",
+    "libelleLong": "REVENUS_15TR",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "REVENUS_15TR",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 134,
+    "libelleCourt": "LOGEMENT",
+    "libelleLong": "LOGEMENT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "LOGEMENT",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 135,
+    "libelleCourt": "JARDIN",
+    "libelleLong": "JARDIN",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "JARDIN",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 136,
+    "libelleCourt": "PROPRIO",
+    "libelleLong": "PROPRIO",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PROPRIO",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 137,
+    "libelleCourt": "RES_SECOND",
+    "libelleLong": "RES_SECOND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RES_SECOND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 138,
+    "libelleCourt": "TV_RES_SECOND",
+    "libelleLong": "TV_RES_SECOND",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TV_RES_SECOND",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 139,
+    "libelleCourt": "NB_VOITURE",
+    "libelleLong": "NB_VOITURE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NB_VOITURE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 140,
+    "libelleCourt": "EQUIPEMENT_A1",
+    "libelleLong": "EQUIPEMENT_A1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A1",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 141,
+    "libelleCourt": "EQUIPEMENT_A2",
+    "libelleLong": "EQUIPEMENT_A2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A2",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 142,
+    "libelleCourt": "EQUIPEMENT_A3",
+    "libelleLong": "EQUIPEMENT_A3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A3",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 143,
+    "libelleCourt": "EQUIPEMENT_A4",
+    "libelleLong": "EQUIPEMENT_A4",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A4",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 144,
+    "libelleCourt": "EQUIPEMENT_A5",
+    "libelleLong": "EQUIPEMENT_A5",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A5",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 145,
+    "libelleCourt": "EQUIPEMENT_A6",
+    "libelleLong": "EQUIPEMENT_A6",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EQUIPEMENT_A6",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 146,
+    "libelleCourt": "TACCINT",
+    "libelleLong": "TACCINT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TACCINT",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 147,
+    "libelleCourt": "FAI",
+    "libelleLong": "FAI",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FAI",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 148,
+    "libelleCourt": "BOX",
+    "libelleLong": "BOX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "BOX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 149,
+    "libelleCourt": "HOMECINE",
+    "libelleLong": "HOMECINE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HOMECINE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 150,
+    "libelleCourt": "ENCEINTV",
+    "libelleLong": "ENCEINTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "ENCEINTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 151,
+    "libelleCourt": "BARRESON",
+    "libelleLong": "BARRESON",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "BARRESON",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 152,
+    "libelleCourt": "SET_TOP_BOX",
+    "libelleLong": "SET_TOP_BOX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SET_TOP_BOX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 153,
+    "libelleCourt": "BOIT_IPTV_F",
+    "libelleLong": "BOIT_IPTV_F",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "BOIT_IPTV_F",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 154,
+    "libelleCourt": "CANALDIGITAL",
+    "libelleLong": "CANALDIGITAL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CANALDIGITAL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 155,
+    "libelleCourt": "SMARTPHONE",
+    "libelleLong": "SMARTPHONE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SMARTPHONE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 156,
+    "libelleCourt": "FREQ_PC",
+    "libelleLong": "FREQ_PC",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_PC",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 157,
+    "libelleCourt": "UTIL_DEVICES_A1",
+    "libelleLong": "UTIL_DEVICES_A1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "UTIL_DEVICES_A1",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 158,
+    "libelleCourt": "UTIL_DEVICES_A2",
+    "libelleLong": "UTIL_DEVICES_A2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "UTIL_DEVICES_A2",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 159,
+    "libelleCourt": "UTIL_DEVICES_A3",
+    "libelleLong": "UTIL_DEVICES_A3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "UTIL_DEVICES_A3",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 160,
+    "libelleCourt": "FREQ_NET",
+    "libelleLong": "FREQ_NET",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_NET",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 161,
+    "libelleCourt": "FREQ_NET_TRA",
+    "libelleLong": "FREQ_NET_TRA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_NET_TRA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 162,
+    "libelleCourt": "FREQ_NET_AUT",
+    "libelleLong": "FREQ_NET_AUT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_NET_AUT",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 163,
+    "libelleCourt": "FREQNETAIP",
+    "libelleLong": "FREQNETAIP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQNETAIP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 165,
+    "libelleCourt": "VIDEOTAB",
+    "libelleLong": "VIDEOTAB",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "VIDEOTAB",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 167,
+    "libelleCourt": "VIDEOTV",
+    "libelleLong": "VIDEOTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "VIDEOTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 168,
+    "libelleCourt": "FREQVIDEONET",
+    "libelleLong": "FREQVIDEONET",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQVIDEONET",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 169,
+    "libelleCourt": "FREQ_SVOD",
+    "libelleLong": "FREQ_SVOD",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_SVOD",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 170,
+    "libelleCourt": "NETFLIX",
+    "libelleLong": "NETFLIX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NETFLIX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 171,
+    "libelleCourt": "AMAZON_VIDEO",
+    "libelleLong": "AMAZON_VIDEO",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "AMAZON_VIDEO",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 172,
+    "libelleCourt": "DISNEY_PLUS",
+    "libelleLong": "DISNEY_PLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DISNEY_PLUS",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 173,
+    "libelleCourt": "CPLAY_CSERIE",
+    "libelleLong": "CPLAY_CSERIE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CPLAY_CSERIE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 174,
+    "libelleCourt": "SFR_PLAY",
+    "libelleLong": "SFR_PLAY",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SFR_PLAY",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 175,
+    "libelleCourt": "APPLETV_PLUS",
+    "libelleLong": "APPLETV_PLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "APPLETV_PLUS",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 176,
+    "libelleCourt": "MYCANAL",
+    "libelleLong": "MYCANAL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "MYCANAL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 177,
+    "libelleCourt": "OCS_GO",
+    "libelleLong": "OCS_GO",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "OCS_GO",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 178,
+    "libelleCourt": "SVOD_AUTRE",
+    "libelleLong": "SVOD_AUTRE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SVOD_AUTRE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 179,
+    "libelleCourt": "PUB_NETFLIX",
+    "libelleLong": "PUB_NETFLIX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PUB_NETFLIX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 180,
+    "libelleCourt": "PUB_DISNEY",
+    "libelleLong": "PUB_DISNEY",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PUB_DISNEY",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 181,
+    "libelleCourt": "EUROSP_I",
+    "libelleLong": "EUROSP_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "EUROSP_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 182,
+    "libelleCourt": "RMCSP_I",
+    "libelleLong": "RMCSP_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RMCSP_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 183,
+    "libelleCourt": "PASSLIGUE_I",
+    "libelleLong": "PASSLIGUE_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PASSLIGUE_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 184,
+    "libelleCourt": "CANALSP_I",
+    "libelleLong": "CANALSP_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CANALSP_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 185,
+    "libelleCourt": "DAZN_I",
+    "libelleLong": "DAZN_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DAZN_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 186,
+    "libelleCourt": "CANALFO_I",
+    "libelleLong": "CANALFO_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CANALFO_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 187,
+    "libelleCourt": "BEINSP_I",
+    "libelleLong": "BEINSP_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "BEINSP_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 188,
+    "libelleCourt": "SP_AUTRE_I",
+    "libelleLong": "SP_AUTRE_I",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SP_AUTRE_I",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 189,
+    "libelleCourt": "CINEMA",
+    "libelleLong": "CINEMA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CINEMA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 190,
+    "libelleCourt": "FREQ_CINEMA",
+    "libelleLong": "FREQ_CINEMA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_CINEMA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 191,
+    "libelleCourt": "RADIOCASQUE",
+    "libelleLong": "RADIOCASQUE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RADIOCASQUE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 192,
+    "libelleCourt": "TYPEECOUTERAD",
+    "libelleLong": "TYPEECOUTERAD",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEECOUTERAD",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 193,
+    "libelleCourt": "HECASQRADSEM",
+    "libelleLong": "HECASQRADSEM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HECASQRADSEM",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 194,
+    "libelleCourt": "HECASQRADWE",
+    "libelleLong": "HECASQRADWE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HECASQRADWE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 195,
+    "libelleCourt": "TYPEECOUTTV",
+    "libelleLong": "TYPEECOUTTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEECOUTTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 196,
+    "libelleCourt": "HECASQTVDOM",
+    "libelleLong": "HECASQTVDOM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HECASQTVDOM",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 197,
+    "libelleCourt": "HECASQTVHDOM",
+    "libelleLong": "HECASQTVHDOM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "HECASQTVHDOM",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 198,
+    "libelleCourt": "SAISIE_TEL",
+    "libelleLong": "SAISIE_TEL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SAISIE_TEL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 199,
+    "libelleCourt": "SAISIE_MAIL",
+    "libelleLong": "SAISIE_MAIL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "SAISIE_MAIL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 201,
+    "libelleCourt": "RECEPTTV_1_TRAD",
+    "libelleLong": "RECEPTTV_1_TRAD",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_1_TRAD",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 202,
+    "libelleCourt": "RECEPTTV_2_SAT",
+    "libelleLong": "RECEPTTV_2_SAT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_2_SAT",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 203,
+    "libelleCourt": "RECEPTTV_3_CABLE",
+    "libelleLong": "RECEPTTV_3_CABLE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_3_CABLE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 204,
+    "libelleCourt": "RECEPTTV_4_ADSL",
+    "libelleLong": "RECEPTTV_4_ADSL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_4_ADSL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 205,
+    "libelleCourt": "RECEPTTV_5_AUCUN",
+    "libelleLong": "RECEPTTV_5_AUCUN",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_5_AUCUN",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 206,
+    "libelleCourt": "RECEPTTV_6_NSP",
+    "libelleLong": "RECEPTTV_6_NSP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_6_NSP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 207,
+    "libelleCourt": "RECEPTTV_7_AUTRE",
+    "libelleLong": "RECEPTTV_7_AUTRE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RECEPTTV_7_AUTRE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 208,
+    "libelleCourt": "FQTVINACT_SVOD",
+    "libelleLong": "FQTVINACT_SVOD",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FQTVINACT_SVOD",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 209,
+    "libelleCourt": "FQTVINACT_VIDINT",
+    "libelleLong": "FQTVINACT_VIDINT",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FQTVINACT_VIDINT",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 210,
+    "libelleCourt": "REPABOTV_1",
+    "libelleLong": "REPABOTV_1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "REPABOTV_1",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 211,
+    "libelleCourt": "REPABOTV_2",
+    "libelleLong": "REPABOTV_2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "REPABOTV_2",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 212,
+    "libelleCourt": "REPABOTV_3",
+    "libelleLong": "REPABOTV_3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "REPABOTV_3",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 213,
+    "libelleCourt": "REPABOTV_4",
+    "libelleLong": "REPABOTV_4",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "REPABOTV_4",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 214,
+    "libelleCourt": "CANALTHEMATIQUE",
+    "libelleLong": "CANALTHEMATIQUE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CANALTHEMATIQUE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 215,
+    "libelleCourt": "NBPROJ",
+    "libelleLong": "NBPROJ",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBPROJ",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 216,
+    "libelleCourt": "NBPROJA",
+    "libelleLong": "NBPROJA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBPROJA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 217,
+    "libelleCourt": "TYPEPROJA",
+    "libelleLong": "TYPEPROJA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TYPEPROJA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 218,
+    "libelleCourt": "NBPROJFIXA",
+    "libelleLong": "NBPROJFIXA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBPROJFIXA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 219,
+    "libelleCourt": "NBPROJMOBA",
+    "libelleLong": "NBPROJMOBA",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "NBPROJMOBA",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 220,
+    "libelleCourt": "PASSEAVECTV",
+    "libelleLong": "PASSEAVECTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PASSEAVECTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 221,
+    "libelleCourt": "DUREENONTV",
+    "libelleLong": "DUREENONTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DUREENONTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 222,
+    "libelleCourt": "RAISONNONTV_A1",
+    "libelleLong": "RAISONNONTV_A1",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A1",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 223,
+    "libelleCourt": "RAISONNONTV_A2",
+    "libelleLong": "RAISONNONTV_A2",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A2",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 224,
+    "libelleCourt": "RAISONNONTV_A3",
+    "libelleLong": "RAISONNONTV_A3",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A3",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 225,
+    "libelleCourt": "RAISONNONTV_A4",
+    "libelleLong": "RAISONNONTV_A4",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A4",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 226,
+    "libelleCourt": "RAISONNONTV_A5",
+    "libelleLong": "RAISONNONTV_A5",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A5",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 227,
+    "libelleCourt": "RAISONNONTV_A6",
+    "libelleLong": "RAISONNONTV_A6",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A6",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 228,
+    "libelleCourt": "RAISONNONTV_A7",
+    "libelleLong": "RAISONNONTV_A7",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A7",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 229,
+    "libelleCourt": "RAISONNONTV_A8",
+    "libelleLong": "RAISONNONTV_A8",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A8",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 230,
+    "libelleCourt": "RAISONNONTV_A9",
+    "libelleLong": "RAISONNONTV_A9",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A9",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 231,
+    "libelleCourt": "RAISONNONTV_A10",
+    "libelleLong": "RAISONNONTV_A10",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "RAISONNONTV_A10",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 232,
+    "libelleCourt": "FREQ_VOL_PLUTOTV",
+    "libelleLong": "FREQ_VOL_PLUTOTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "FOYER",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_PLUTOTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 233,
+    "libelleCourt": "FREQ_VOL_RAKUTENTV",
+    "libelleLong": "FREQ_VOL_RAKUTENTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_RAKUTENTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 234,
+    "libelleCourt": "FREQ_VOL_SAMSUNGTV",
+    "libelleLong": "FREQ_VOL_SAMSUNGTV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_SAMSUNGTV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 235,
+    "libelleCourt": "FREQ_VOL_TWITCH",
+    "libelleLong": "FREQ_VOL_TWITCH",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_TWITCH",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 236,
+    "libelleCourt": "FREQ_VOL_YOUTUBE",
+    "libelleLong": "FREQ_VOL_YOUTUBE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_YOUTUBE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 237,
+    "libelleCourt": "FREQ_VOL_DAILYMOTION",
+    "libelleLong": "FREQ_VOL_DAILYMOTION",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_DAILYMOTION",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 238,
+    "libelleCourt": "FREQ_VOL_MOLOTOV",
+    "libelleLong": "FREQ_VOL_MOLOTOV",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_MOLOTOV",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 239,
+    "libelleCourt": "FREQ_SVOD_DET_NETFLIX",
+    "libelleLong": "FREQ_SVOD_DET_NETFLIX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_SVOD_DET_NETFLIX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 240,
+    "libelleCourt": "FREQ_SVOD_DET_AMAZONP",
+    "libelleLong": "FREQ_SVOD_DET_AMAZONP",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_SVOD_DET_AMAZONP",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 241,
+    "libelleCourt": "FREQ_SVOD_DET_DISNEY",
+    "libelleLong": "FREQ_SVOD_DET_DISNEY",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_SVOD_DET_DISNEY",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 242,
+    "libelleCourt": "FREQ_SVOD_DET_MYCANAL",
+    "libelleLong": "FREQ_SVOD_DET_MYCANAL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_SVOD_DET_MYCANAL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 243,
+    "libelleCourt": "PARAMOUNT_PLUS",
+    "libelleLong": "PARAMOUNT_PLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PARAMOUNT_PLUS",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 244,
+    "libelleCourt": "TVCASQUE",
+    "libelleLong": "TVCASQUE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TVCASQUE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 246,
+    "libelleCourt": "DIPLOME_DETAIL",
+    "libelleLong": "DIPLOME_DETAIL",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "DIPLOME_DETAIL",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 247,
+    "libelleCourt": "CLEBOX4G",
+    "libelleLong": "CLEBOX4G",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "CLEBOX4G",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 248,
+    "libelleCourt": "FREQ_VOL_TIKTOK",
+    "libelleLong": "FREQ_VOL_TIKTOK",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "FREQ_VOL_TIKTOK",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 249,
+    "libelleCourt": "MAX",
+    "libelleLong": "MAX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "MAX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 250,
+    "libelleCourt": "TF1_PLUS",
+    "libelleLong": "TF1_PLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "TF1_PLUS",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 251,
+    "libelleCourt": "M6_PLUS",
+    "libelleLong": "M6_PLUS",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "M6_PLUS",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 252,
+    "libelleCourt": "PUB_AMAZON",
+    "libelleLong": "PUB_AMAZON",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PUB_AMAZON",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 253,
+    "libelleCourt": "PUB_MAX",
+    "libelleLong": "PUB_MAX",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "PUB_MAX",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 254,
+    "libelleCourt": "YT_PREMIUM",
+    "libelleLong": "YT_PREMIUM",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "YT_PREMIUM",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": 255,
+    "libelleCourt": "LEQUIPE_LIVE",
+    "libelleLong": "LEQUIPE_LIVE",
+    "debut": "2006-01-02",
+    "fin": "9999-12-31",
+    "typeEntite": "INDIVIDU",
+    "destination": "GPAN",
+    "source": {
+      "libelleVoxco": "LEQUIPE_LIVE",
+      "fichier": [
+        "CAWI1",
+        "CAWI2", "CATI1", "CATI2"
+      ],
+      "obligatoire": false,
+      "modalites": [
+        {
+          "id": 1,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
+        },
+        {
+          "id": 2,
+          "libelle": null,
+          "numeroModaliteSource": 0,
+          "numeroModaliteDestination": 0
         }
       ]
     }

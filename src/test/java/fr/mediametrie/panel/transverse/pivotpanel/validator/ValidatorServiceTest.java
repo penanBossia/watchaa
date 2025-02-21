@@ -1,61 +1,83 @@
 package fr.mediametrie.panel.transverse.pivotpanel.validator;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.validator.internal.ValidatorService;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.modulith.test.ApplicationModuleTest;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@ExtendWith(MockitoExtension.class)
+@ApplicationModuleTest
 public class ValidatorServiceTest {
 
-    @InjectMocks
+    @Autowired
     private ValidatorService validatorService;
 
 
     @Test
-    void testControl_AllVariablesExist() {
-        List<String> variables = List.of("VAR1", "VAR2");
+    void testValidate_Missing_IDPANELISTE() {
         Set<String> rdmVariables = Set.of("VAR1", "VAR2");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2"});
+        CSVFileDto file = new CSVFileDto(new String[]{"VAR1", "VAR2"}, rows);
 
-        List<String> warnings = validatorService.control(variables, rdmVariables);
+        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
 
-        assertThat(warnings).isEmpty();
+        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable IDPANELISTE n'existe pas dans le CSV");
     }
 
     @Test
-    void testControl_VariablesMissingInRDM() {
-        List<String> variables = List.of("VAR1", "VAR2", "VAR3");
+    void testValidate_AllVariablesExist() {
         Set<String> rdmVariables = Set.of("VAR1", "VAR2");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2", "3"});
+        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE","VAR1", "VAR2"}, rows);
 
-        List<String> warnings = validatorService.control(variables, rdmVariables);
+        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
 
-        assertThat(warnings).containsExactly("La variable VAR3 présente dans le CSV, n'existe pas dans RDM");
+        assertThat(controlDtos).isEmpty();
     }
 
     @Test
-    void testControl_VariablesMissingInCSV() {
-        List<String> variables = List.of("VAR1", "VAR2");
+    void testValidate_VariablesMissingInRDM() {
+        Set<String> rdmVariables = Set.of("VAR1", "VAR2");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2", "3"});
+        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE","VAR1", "VAR2", "VAR3"}, rows);
+
+        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
+
+        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable VAR3 présente dans le CSV, n'existe pas dans RDM");
+    }
+
+    @Test
+    void testValidate_VariablesMissingInCSV() {
         Set<String> rdmVariables = Set.of("VAR1", "VAR2", "VAR3");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2", "3"});
+        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE", "VAR1", "VAR2"}, rows);
 
-        List<String> warnings = validatorService.control(variables, rdmVariables);
+        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
 
-        assertThat(warnings).containsExactly("La variable VAR3 présente dans RDM, n'existe pas dans le CSV");
+        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable VAR3 présente dans RDM, n'existe pas dans le CSV");
     }
 
     @Test
-    void testControl_VariablesMissingInBoth() {
-        List<String> variables = List.of("VAR1", "VAR3");
+    void testValidate_VariablesMissingInBoth() {
         Set<String> rdmVariables = Set.of("VAR1", "VAR2");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2", "3"});
+        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE", "VAR1", "VAR3"}, rows);
 
-        List<String> warnings = validatorService.control(variables, rdmVariables);
+        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
 
-        assertThat(warnings).containsExactly(
+        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactlyInAnyOrder(
                 "La variable VAR3 présente dans le CSV, n'existe pas dans RDM",
                 "La variable VAR2 présente dans RDM, n'existe pas dans le CSV"
         );
