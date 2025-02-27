@@ -1,0 +1,5 @@
+consul_keys:
+  ansible:
+    path_java_archive: "/Software/Adoptium/java21/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.4_7.tar.gz"
+    tomcat_ws_jvm_xms: "1g"
+    tomcat_ws_jvm_opts: "-Dorg.springframework.boot.logging.LoggingSystem=none"

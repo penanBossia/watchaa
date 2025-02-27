@@ -1,0 +1,9 @@
+library 'jenkins-pipelines@feature/APH-1460'
+batchDeliveryPipeline(
+    versionJdk: 'AdoptiumJDK-21',
+    skipQualityGate: true,
+    projectName: "pivot-panel",
+    monoRepo: true,
+    typeApp: "apiJava"
+
+)

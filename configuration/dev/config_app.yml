@@ -1,0 +1,10 @@
+---
+consul_keys:
+  app:
+    java_version: "21"
+    admin_user_username: "administrator"
+    admin_user_password: "administrator123"
+    admin_user_role: "PIVOT_ADMIN"
+    user_username: "admin"
+    user_password: "admin123"
+    user_role: "PIVOT_USER"
