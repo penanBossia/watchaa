@@ -11,8 +11,6 @@ public class ModalityDto {
     private int id;
     @JsonProperty("libelle")
     private String label;
-    @JsonProperty("numeroModaliteSource")
-    private int modalitySourceNumber;
-    @JsonProperty("numeroModaliteDestination")
-    private int modalityDestinationNumber;
+    @JsonProperty("numero")
+    private int number;
 }

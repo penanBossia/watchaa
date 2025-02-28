@@ -22,9 +22,9 @@ public class FetchDataDictionaryStep implements Handler<TranslationContext> {
 
     @Override
     public boolean process(TranslationContext context) {
-        List<RDMVariableDto> dataDictionaries = requesterInterface.getDataDictionaryBySource(context.getSource());
+        List<RDMVariableDto> dataDictionaries = requesterInterface.getDataDictionaryBySource(context.getSource(), context.getWave());
         Map<String, RDMVariableDto> variableMap = dataDictionaries.stream()
-                .collect(Collectors.toMap(rdm -> rdm.getSource().getLabelVOXCO(), Function.identity()));
+                .collect(Collectors.toMap(RDMVariableDto::getLabel, Function.identity()));
         context.setVariableMap(variableMap);
         return false;
     }

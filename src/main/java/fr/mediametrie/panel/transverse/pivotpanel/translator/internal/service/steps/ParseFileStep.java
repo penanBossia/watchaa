@@ -42,6 +42,7 @@ public class ParseFileStep implements Handler<TranslationContext> {
                 throw new IllegalArgumentException("Le fichier est vide ou ne contient pas de données");
             }
 
+            context.setWave(context.getFile().getOriginalFilename().split("_")[2]);
             context.setCsvFileDto(new CSVFileDto(rows.getFirst(), rows.subList(1, rows.size())));
 
             return false;

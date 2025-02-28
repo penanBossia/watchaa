@@ -4,21 +4,26 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 import lombok.Data;
 
+import java.time.LocalDate;
+import java.util.List;
+
 @Builder
 @Data
 public class RDMVariableDto {
 
-    private int id;
-    @JsonProperty("libelleCourt")
-    private String shortLabel;
-    @JsonProperty("libelleLong")
-    private String longLabel;
-    private String debut;
-    private String fin;
+    private String id;
+    @JsonProperty("libelle")
+    private String label;
+    private String description;
+    @JsonProperty("debut")
+    private LocalDate start;
+    @JsonProperty("fin")
+    private LocalDate end;
     @JsonProperty("typeEntite")
     private String entityType;
     private String destination;
-    private SourceDto source;
-    @JsonProperty("typeRecode")
-    private RecodeType recodeType;
+    @JsonProperty("fichiers")
+    private List<SourceFileDto> files;
+    @JsonProperty("modalites")
+    private List<ModalityDto> modalityDtoList;
 }

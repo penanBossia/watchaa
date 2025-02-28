@@ -1,37 +1,45 @@
 package fr.mediametrie.panel.transverse.pivotpanel.requester.internal;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
+import fr.mediametrie.mediamat.rdm.variablequestionnaire.VariableQuestionnaireDTO;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.requester.external.RDMCallerInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.requester.internal.mapper.RDMVariableMapper;
+import fr.mediametrie.panel.transverse.pivotpanel.requester.internal.model.VariableAnimation;
+import fr.mediametrie.panel.transverse.pivotpanel.requester.internal.model.VariableGpan;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.ResourceLoader;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RequesterService implements RequesterInterface {
 
-    private final ObjectMapper objectMapper;
-    private final ResourceLoader resourceLoader;
+    private final RDMCallerInterface rdmCaller;
+    private final RDMVariableMapper rdmVariableMapper;
 
     @Override
-    public List<RDMVariableDto> getDataDictionaryBySource(String source) {
+    public List<RDMVariableDto> getDataDictionaryBySource(String source, String wave) {
 
-        try {
-            List<RDMVariableDto> rdmVariableDtos = Arrays.stream(objectMapper.readValue(resourceLoader.getResource("classpath:rdm/rdm-mock.json")
-                    .getContentAsString(StandardCharsets.UTF_8), RDMVariableDto[].class)).toList();
+        // 1. Appel au service variables questionnaires de RDM
+        List<VariableQuestionnaireDTO> variableQuestionnaireDTOS = rdmCaller.callVariableQuestionnaireApi(source, wave);
 
-            return rdmVariableDtos.stream()
-                    .filter(rv -> rv.getSource().getFiles().contains(source))
-                    .collect(Collectors.toList());
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        List<Integer> ids = variableQuestionnaireDTOS.stream().map(VariableQuestionnaireDTO::getId).toList();
+        // 2. Appel au service variables gpan de RDM
+        List<VariableGpan> variableGPans = rdmCaller.callVariableGpanApi(ids);
+        // 3. Appel au service variables animation de RDM
+        List<VariableAnimation> variableAnimations = rdmCaller.callVariableAnimationApi(ids);
+
+        // 4. Transformation des données en liste RDMVariableDto
+        List<RDMVariableDto> rdmVariableDtos = new ArrayList<>();
+        variableGPans.stream().map(rdmVariableMapper::toDto).forEach(rdmVariableDtos::add);
+        variableAnimations.stream().map(rdmVariableMapper::toDto).forEach(rdmVariableDtos::add);
+
+        log.info("Récupération des variables questionnaire de RDM : {}", rdmVariableDtos);
+        return rdmVariableDtos;
     }
 }
