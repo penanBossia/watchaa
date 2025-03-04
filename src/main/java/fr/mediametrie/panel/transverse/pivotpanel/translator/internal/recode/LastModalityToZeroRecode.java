@@ -10,7 +10,7 @@ public class LastModalityToZeroRecode implements Recode {
     private static final String ZERO_VALUE = "0";
 
     @Override public String recode( String value, List<ModalityDto> modalities) {
-        Optional<Integer> max = modalities.stream().map(ModalityDto::getModalitySourceNumber).max(Integer::compareTo);
+        Optional<Integer> max = modalities.stream().map(ModalityDto::getNumber).max(Integer::compareTo);
         if(max.isPresent() && max.get().toString().equals(value)){
             return ZERO_VALUE;
         }

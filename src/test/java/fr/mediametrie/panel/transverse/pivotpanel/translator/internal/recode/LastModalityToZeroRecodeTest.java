@@ -16,11 +16,11 @@ public class LastModalityToZeroRecodeTest {
 
     public static Stream<Arguments> provideRecodeParameters() {
         List<ModalityDto> modalities = List.of(
-                ModalityDto.builder().modalitySourceNumber(1).build(),
-                ModalityDto.builder().modalitySourceNumber(2).build(),
-                ModalityDto.builder().modalitySourceNumber(3).build(),
-                ModalityDto.builder().modalitySourceNumber(4).build(),
-                ModalityDto.builder().modalitySourceNumber(5).build()
+                ModalityDto.builder().number(1).build(),
+                ModalityDto.builder().number(2).build(),
+                ModalityDto.builder().number(3).build(),
+                ModalityDto.builder().number(4).build(),
+                ModalityDto.builder().number(5).build()
         );
         return Stream.of(
                 Arguments.of("1", modalities, "1"),

@@ -21,6 +21,8 @@ public class RDMVariableDto {
     private LocalDate end;
     @JsonProperty("typeEntite")
     private String entityType;
+    @JsonProperty("typeRecode")
+    private RecodeType recodeType;
     private String destination;
     @JsonProperty("fichiers")
     private List<SourceFileDto> files;
