@@ -30,6 +30,10 @@ public class ParseFileStep implements Handler<TranslationContext> {
             throw new IllegalArgumentException("Le fichier doit être de type CSV");
         }
 
+        if (Objects.isNull(context.getFile().getOriginalFilename())) {
+            throw new IllegalArgumentException("Le nom du fichier est requis");
+        }
+
         final CSVParser parser = new CSVParserBuilder().withSeparator(SEMI_COLON).build();
 
         try (CSVReader reader = new CSVReaderBuilder(new InputStreamReader(context.getFile().getInputStream()))
@@ -42,7 +46,7 @@ public class ParseFileStep implements Handler<TranslationContext> {
                 throw new IllegalArgumentException("Le fichier est vide ou ne contient pas de données");
             }
 
-            context.setWave(context.getFile().getOriginalFilename().split("_")[2]);
+            context.setVague(context.getFile().getOriginalFilename().split("_")[2]);
             context.setCsvFileDto(new CSVFileDto(rows.getFirst(), rows.subList(1, rows.size())));
 
             return false;

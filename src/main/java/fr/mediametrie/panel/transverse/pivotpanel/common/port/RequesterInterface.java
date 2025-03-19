@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface RequesterInterface {
 
-    List<RDMVariableDto> getDataDictionaryBySource(String source, String wave);
+    List<RDMVariableDto> getDataDictionaryBySource(String source, String vague);
 }

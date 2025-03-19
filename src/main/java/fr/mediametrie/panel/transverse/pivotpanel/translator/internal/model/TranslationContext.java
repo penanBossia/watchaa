@@ -15,7 +15,7 @@ public class TranslationContext {
     private MultipartFile file;
     private CSVFileDto csvFileDto;
     private String source;
-    private String wave;
+    private String vague;
     private Map<String, RDMVariableDto> variableMap;
     private List<ControlDto> controlDtoList;
     private List<PivotDto> pivotDtoList;

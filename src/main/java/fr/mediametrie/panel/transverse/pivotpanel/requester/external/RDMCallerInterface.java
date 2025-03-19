@@ -8,7 +8,7 @@ import java.util.List;
 
 public interface RDMCallerInterface {
 
-    List<VariableQuestionnaireDTO> callVariableQuestionnaireApi(String source, String wave);
+    List<VariableQuestionnaireDTO> callVariableQuestionnaireApi(String source, String vague);
     List<VariableGpan> callVariableGpanApi(List<Integer> ids);
     List<VariableAnimation> callVariableAnimationApi(List<Integer> ids);
 }

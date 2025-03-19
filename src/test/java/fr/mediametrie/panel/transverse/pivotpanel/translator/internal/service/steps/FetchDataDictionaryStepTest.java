@@ -30,7 +30,7 @@ public class FetchDataDictionaryStepTest {
     void itShouldFetchDictionaryData() {
         TranslationContext context = new TranslationContext();
         context.setSource("CATI");
-        context.setWave("2021T1");
+        context.setVague("2021T1");
 
         List<RDMVariableDto> dataDictionaries = List.of(
                 RDMVariableDto.builder().id("1").destination(GPAN).build()

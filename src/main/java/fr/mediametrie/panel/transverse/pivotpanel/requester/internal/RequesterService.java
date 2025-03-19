@@ -23,10 +23,10 @@ public class RequesterService implements RequesterInterface {
     private final RDMVariableMapper rdmVariableMapper;
 
     @Override
-    public List<RDMVariableDto> getDataDictionaryBySource(String source, String wave) {
+    public List<RDMVariableDto> getDataDictionaryBySource(String source, String vague) {
 
         // 1. Appel au service variables questionnaires de RDM
-        List<VariableQuestionnaireDTO> variableQuestionnaireDTOS = rdmCaller.callVariableQuestionnaireApi(source, wave);
+        List<VariableQuestionnaireDTO> variableQuestionnaireDTOS = rdmCaller.callVariableQuestionnaireApi(source, vague);
 
         List<Integer> ids = variableQuestionnaireDTOS.stream().map(VariableQuestionnaireDTO::getId).toList();
         // 2. Appel au service variables gpan de RDM

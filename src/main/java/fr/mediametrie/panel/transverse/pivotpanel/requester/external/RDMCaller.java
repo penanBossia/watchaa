@@ -13,6 +13,7 @@ import org.springframework.web.util.UriComponentsBuilder;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -22,12 +23,13 @@ public class RDMCaller implements RDMCallerInterface {
     private final RestClient restClient;
 
     @Override
-    public List<VariableQuestionnaireDTO> callVariableQuestionnaireApi(String source, String wave) {
+    public List<VariableQuestionnaireDTO> callVariableQuestionnaireApi(String source, String vague) {
         UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(requesterProperties.getVariableQuestionnaireApi())
                 .queryParam("source", source)
-                .queryParam("wave", wave);
+                .queryParam("vague", vague);
 
-        return this.callApi(builder, new ParameterizedTypeReference<PaginatedResponse<VariableQuestionnaireDTO>>() {});
+        return this.callApi(builder, new ParameterizedTypeReference<>() {
+        });
     }
 
     @Override
@@ -35,7 +37,8 @@ public class RDMCaller implements RDMCallerInterface {
         UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(requesterProperties.getVariableGpanApi());
         ids.forEach(id -> builder.queryParam("ids", id));
 
-        return this.callApi(builder, new ParameterizedTypeReference<PaginatedResponse<VariableGpan>>() {});
+        return this.callApi(builder, new ParameterizedTypeReference<>() {
+        });
     }
 
     @Override
@@ -43,7 +46,8 @@ public class RDMCaller implements RDMCallerInterface {
         UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(requesterProperties.getVariableAnimationApi());
         ids.forEach(id -> builder.queryParam("ids", id));
 
-        return this.callApi(builder, new ParameterizedTypeReference<PaginatedResponse<VariableAnimation>>() {});
+        return this.callApi(builder, new ParameterizedTypeReference<>() {
+        });
     }
 
     private <T> List<T> callApi(UriComponentsBuilder uriBuilder, ParameterizedTypeReference<PaginatedResponse<T>> typeReference) {
@@ -56,9 +60,12 @@ public class RDMCaller implements RDMCallerInterface {
 
         do {
             PaginatedResponse<T> response = restClient.get().uri(uriBuilder.build().toUri()).retrieve().body(typeReference);
-            List<T> pageResults = response.getContent();
-            allResults.addAll(pageResults);
-            hasMoreResults = page++ < response.getPage().getTotalPages() - 1;
+            if (Objects.nonNull(response)) {
+                allResults.addAll(response.getContent());
+                hasMoreResults = page++ < response.getPage().getTotalPages() - 1;
+            } else {
+                hasMoreResults = false;
+            }
         } while (hasMoreResults);
 
         return allResults;
