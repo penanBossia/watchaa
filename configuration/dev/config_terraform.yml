@@ -10,3 +10,14 @@ consul_keys:
     composant-it: "pivot-panel"
     owner: "Panel-Apatch"
     owner_contact: "SUPPORT-SIPANEL@mediametrie.fr"
+
+    #Configuration du POD
+    pod_cpu_request: "1"
+    pod_cpu_limit: "2"
+    pod_memory_request: "2Gi"
+    pod_memory_limit: "4Gi"
+    pod_autoscaling_min: 1
+    pod_autoscaling_max: 2
+    pod_autoscaling_target_cpu: 80
+    pod_autoscaling_target_memory: 80
+    namespace: "pivot-panel"
