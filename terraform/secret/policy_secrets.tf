@@ -1,7 +1,7 @@
 # Les valeurs de user, url et password sont vides, il faut les saisir manuellement depuis la console AWS, après déploiement.
 
 resource "aws_secretsmanager_secret" "pivot_panel_secretmanager" {
-  name = "pivot_panel_secrets"
+  name = "pivot-panel-secrets"
   kms_key_id = aws_kms_key.pivot_panel_kms.arn
   tags = local.common_tags
 }
