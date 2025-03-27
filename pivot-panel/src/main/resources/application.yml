@@ -56,3 +56,9 @@ requester:
     username: user
     password: user
     size: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -28,10 +28,11 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+                .securityMatcher("/**")
                 .csrf(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/healthcheck", "/alivecheck", "/info", "/lifetime-informations").permitAll()
+                        .requestMatchers("/actuator/health").permitAll()
                         .requestMatchers(API_VERSION_PREFIX + TRANSLATOR_URI + "/**").hasRole("PIVOT_ADMIN")
                         .anyRequest().authenticated()
                 )
