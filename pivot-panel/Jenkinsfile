@@ -4,6 +4,7 @@ batchDeliveryPipeline(
     skipQualityGate: true,
     projectName: "pivot-panel",
     monoRepo: true,
-    typeApp: "apiJava"
+    typeApp: "apiJava",
+    agentLabel: "arm64"
 
 )

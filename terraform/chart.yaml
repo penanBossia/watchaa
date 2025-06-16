@@ -1,0 +1,60 @@
+autoscaling: {}
+deployment: true
+env:
+  system:
+    ANSIBLE_CONSUL_HOST: consul-dev-live.mediametrie.com
+    ANSIBLE_CONSUL_PATH: dev/pivot/panel-eks/live
+    ANSIBLE_CONSUL_PORT: "443"
+    MM_ENV: dev
+    MM_INSTALL_NAME: live
+    MM_PROJECT_NAME: pivot-panel
+fullnameOverride: pivot-panel-live
+image:
+  pullPolicy: Always
+  repository: 059643189982.dkr.ecr.eu-west-3.amazonaws.com/apatch/pivot-panel
+  tag: 1.0.3-feature-APH-1441-2703155829-SNAPSHOT
+ingress:
+  enabled: false
+  pivot-sender:
+    activeDeadlineSeconds: 300
+    backoffLimit: 3
+    image: busybox
+    maxReplicaCount: 1
+    pollingInterval: 60
+    triggers:
+    - metadata:
+        awsRegion: eu-west-3
+        queueLength: "1"
+        queueURL: arn:aws:sqs:eu-west-3:059643189982:pivot-panel.fifo
+      type: aws-sqs-queue
+  scaledJobs: null
+isFargateApp: false
+nameOverride: ""
+podAnnotations: {}
+probe:
+  parameters:
+    initialDelaySeconds: 60
+  path: /pivot-panel/actuator/health
+replicaCount: 1
+resources:
+  limits:
+    cpu: 1000m
+    memory: 4Gi
+  requests:
+    cpu: 1000m
+    memory: 2Gi
+secretmanager:
+  enabled: true
+  secrets:
+  - name: pivot-panel-secrets
+    refreshInterval: 1h
+    targetname: pivot-panel-secrets
+service:
+  port: 8080
+  type: NodePort
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::059643189982:role/pivot-panel-role
+  create: true
+  name: ""
+statefulset: false

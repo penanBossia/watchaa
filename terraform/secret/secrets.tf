@@ -18,6 +18,7 @@ locals {
   password_pivot_panel_user = random_password.password_pivot_panel_user.result
 }
 
+
 # Création  des secrets de connexion à la base de données oracle du Pole Panel
 resource "aws_secretsmanager_secret_version" "pivot_panel" {
   secret_id     = aws_secretsmanager_secret.pivot_panel_secretmanager.id

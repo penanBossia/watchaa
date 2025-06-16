@@ -1,5 +1,20 @@
 consul_keys:
   terraform:
+    bucket_needed: "false"
+    datalake_linked: "false"
+    deploy_role_arn: "arn:aws:iam::059643189982:role/Cross_Admin_Role"
+    aws_region: "eu-west-3"
+    aws_account: "059643189982"
+    tfstate_bucket: "mm-mgmt-tfstate-eu-west-3"
+    tfstate_vpc: "vpc-default"
+    BillingBusinessApp: "mediamat"
+    BillingBusinessCustom: "ordonnancement"
+    BillingBusinessAppRole: "traitement"
+    Owner: "Panel-Apatch"
+    OwnerContact: "SUPPORT-SIPANEL@mediametrie.fr"
+    tfstate_network_region: "eu-west-3"
+    tfstate_network_bucket: "mm-aws-infrastructure-terraform-tfstates-bucket"
+    tfstate_network_bucket_key: "aws-mm-global-dev/eu-west-3/vpc/dev_vpc/terraform.tfstate"
     region: "eu-west-3"
     produit_commercial: "mediamat"
     project_name: "pivot-panel"
@@ -10,14 +25,27 @@ consul_keys:
     composant-it: "pivot-panel"
     owner: "Panel-Apatch"
     owner_contact: "SUPPORT-SIPANEL@mediametrie.fr"
+    DISPONIBILITE: "NC"
+    TRACABILITE: "NC"
+    INTEGRITE: "NC"
+    CONFIDENTIALITE: "NC"
 
     #Configuration du POD
-    pod_cpu_request: "1"
-    pod_cpu_limit: "2"
+    pod_cpu_request: "1000m"
+    pod_cpu_limit: "1000m"
     pod_memory_request: "2Gi"
     pod_memory_limit: "4Gi"
-    pod_autoscaling_min: 1
-    pod_autoscaling_max: 2
-    pod_autoscaling_target_cpu: 80
-    pod_autoscaling_target_memory: 80
     namespace: "pivot-panel"
+
+    #Configuration du POD
+    pod_cpu_request: "1000m"
+    pod_cpu_limit: "1000m"
+    pod_memory_request: "2Gi"
+    pod_memory_limit: "4Gi"
+    namespace: "pivot-panel"
+    tags: { "owner": "panel" , "AutoStop:StopOnly": "on" , "managed_by": "panel-ecr" , "resource_name": "ecr", "DISPONIBILITE":"NC", "TRACABILITE": "NC", "INTEGRITE":"NC", "CONFIDENTIALITE":"NC"}
+
+    #ECR
+    ecr_repo: "apatch/pivot-panel"
+    force_delete : "false"
+    max_image_count : "30"
