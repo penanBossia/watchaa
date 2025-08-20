@@ -1,3 +1,21 @@
+data "aws_kms_key" "pivot-panel-secrets-kms" {
+  key_id = "alias/pivot-panel-secrets-kms"
+}
+data "aws_iam_policy_document" "pivot_panel_policy_document_for_secrets" {
+  //KMS
+  statement {
+    sid = "KMS"
+    actions =  [
+      "kms:Decrypt",
+      "kms:Encrypt",
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey",
+      "kms:ReEncrypt*",
+    ]
+    resources = [data.aws_kms_key.pivot-panel-secrets-kms.arn]
+  }
+}
+
 data "aws_iam_policy_document" "pivot_panel_policy_document" {
 
   statement {
@@ -7,7 +25,7 @@ data "aws_iam_policy_document" "pivot_panel_policy_document" {
       "sqs:ReceiveMessage"
     ]
     resources = [
-      format("arn:aws:sqs:%s:%s:pivot-panel.fifo", local.region,local.account_id)
+      aws_sqs_queue.pivot_panel_sqs.arn
     ]
 
   }
@@ -19,7 +37,7 @@ data "aws_iam_policy_document" "pivot_panel_policy_document" {
       "sqs:SendMessage"
     ]
     resources = [
-      format("arn:aws:sqs:%s:%s:dlq-pivot-panel", local.region,local.account_id)
+      aws_sqs_queue.pivot_panel_dlq.arn
     ]
   }
 
@@ -54,16 +72,16 @@ resource "aws_iam_role" "panel_iam_pivot_panel_role" {
         Sid       = "2"
         Effect    = "Allow"
         Principal = {
-                "Federated": "arn:aws:iam::059643189982:oidc-provider/oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69"
-                  }
+          "Federated": format("arn:aws:iam::%s:oidc-provider/oidc.eks.%s.amazonaws.com/id/%s", local.account_id,local.region,local.oidc_provider)//"arn:aws:iam::059643189982:oidc-provider/oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69"
+        }
         Action    = "sts:AssumeRoleWithWebIdentity"
         Condition = {
-                StringEquals={
-                    "oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69:sub": "system:serviceaccount:pivot-panel:pivot-panel-live",
-                    "oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69:aud": "sts.amazonaws.com"
-                }
-            }
+          StringEquals={
+            "oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69:sub": "system:serviceaccount:pivot-panel:pivot-panel-live",
+            "oidc.eks.eu-west-3.amazonaws.com/id/EDCDEAA7665F32214CAFAED7BC647C69:aud": "sts.amazonaws.com"
+          }
         }
+      }
     ]
   })
 
@@ -82,6 +100,15 @@ resource "aws_iam_role_policy" "panel_iam_pivot_panel_policy" {
   # Terraform's "jsonencode" function converts a
   # Terraform expression result to valid JSON syntax.
   policy = data.aws_iam_policy_document.pivot_panel_policy_document.json
+}
+
+resource "aws_iam_role_policy" "panel_iam_secret_pivot_panel_policy" {
+  name = "panel-pivot_panel-access-secrets-kms-policy"
+  role = aws_iam_role.panel_iam_pivot_panel_role.id
+
+  # Terraform's "jsonencode" function converts a
+  # Terraform expression result to valid JSON syntax.
+  policy = data.aws_iam_policy_document.pivot_panel_policy_document_for_secrets.json
 }
 
 
@@ -116,11 +143,11 @@ data "aws_iam_policy_document" "eventbridge_pipe_pivot_panel_policy_doc" {
     sid      = "AllowEventBridgeToReadFromSQS"
     effect   = "Allow"
     actions   = [
-          "sqs:ReceiveMessage",
-          "sqs:DeleteMessage",
-          "sqs:GetQueueAttributes",
-          "sqs:ChangeMessageVisibility"
-        ]
+      "sqs:ReceiveMessage",
+      "sqs:DeleteMessage",
+      "sqs:GetQueueAttributes",
+      "sqs:ChangeMessageVisibility"
+    ]
     resources = [aws_sqs_queue.pivot_panel_dlq.arn]
 
   }
@@ -140,8 +167,8 @@ data "aws_iam_policy_document" "eventbridge_pipe_pivot_panel_policy_doc" {
     sid      = "AllowEventBridgeToPublishToSNS"
     effect   = "Allow"
     actions  = [
-          "sns:Publish"
-        ]
+      "sns:Publish"
+    ]
     resources = [local.sns_monitoring_nagios_arn]
   }
 }

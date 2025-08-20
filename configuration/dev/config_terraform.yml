@@ -49,3 +49,21 @@ consul_keys:
     ecr_repo: "apatch/pivot-panel"
     force_delete : "false"
     max_image_count : "30"
+    image_python : "0.0.1-feature-APH-1540-1704101557-SNAPSHOT"
+
+    #Configuration file SQS
+    sqs_message_retention_seconds: 1209600
+    sqs_content_based_deduplication: "true"
+    sqs_fifo_queue: "true"
+
+    #Configuration file DLQ
+    dlq_message_retention_seconds: 1209600
+    dlq_content_based_deduplication: "false"
+    dlq_fifo_queue: "false"
+
+    #Configuration liées à la charte HELM
+    chart_name: "mm-common-chart"
+    chart_version: "0.2.1"
+
+    #Configuration du rôle fédéré EKS
+    oidc_provider: "EDCDEAA7665F32214CAFAED7BC647C69"

@@ -11,7 +11,7 @@ resource "aws_kms_key" "pivot_panel_kms" {
 
 }
 resource "aws_kms_alias" "pivot_panel_kms_alias" {
-  name          = "alias/pivot-panel-kms"
+  name          = "alias/pivot-panel-secrets-kms"
   target_key_id = aws_kms_key.pivot_panel_kms.key_id
 }
 
@@ -82,7 +82,8 @@ data "aws_iam_policy_document" "pivot_panel_kms_kms_iam_policy_document" {
     principals {
       type        = "AWS"
       identifiers = [
-        format("arn:aws:iam::%s:role/pivot-panel-role", local.account_id)
+        format("arn:aws:iam::%s:role/pivot-panel-role", local.account_id),
+        format("arn:aws:iam::%s:role/external_secrets_mm-eks-%s-%s", local.account_id,local.env,local.region)
       ]
     }
 

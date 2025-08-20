@@ -19,7 +19,7 @@ provider "aws" {
   assume_role {
     role_arn = local.deploy_registry_arn
   }
-  region = "eu-west-1"
+  region = local.region
 }
 
 # Kubernetes cluster can be anywhere
@@ -37,26 +37,23 @@ data "aws_eks_cluster" "main" {
 }
 
 provider "helm" {
-  kubernetes {
+  registries = [ {
+    url      = data.aws_ecr_authorization_token.token.proxy_endpoint
+    username = data.aws_ecr_authorization_token.token.user_name
+    password = data.aws_ecr_authorization_token.token.password
+  }]
+  kubernetes = {
     host                   = data.aws_eks_cluster.main.endpoint
     cluster_ca_certificate = base64decode(data.aws_eks_cluster.main.certificate_authority[0].data)
-    exec {
+    exec = {
       api_version = "client.authentication.k8s.io/v1beta1"
       command     = "aws"
       args        = ["eks", "--region", local.cluster_region, "get-token", "--cluster-name", local.cluster_name, "--role-arn", local.cluster_role_arn, "--output", "json"]
     }
   }
-  # localhost registry with password protection
-  registry {
-    url      = data.aws_ecr_authorization_token.token.proxy_endpoint
-    username = data.aws_ecr_authorization_token.token.user_name
-    password = data.aws_ecr_authorization_token.token.password
-  }
-  experiments {
+  experiments = {
     manifest = true
   }
-
-
 }
 
 provider "kubernetes" {
@@ -64,7 +61,8 @@ provider "kubernetes" {
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.main.certificate_authority[0].data)
   exec {
     api_version = "client.authentication.k8s.io/v1beta1"
-    command     = "aws"
+    command     = "aws2"
     args        = ["eks", "--region", local.cluster_region, "get-token", "--cluster-name", local.cluster_name, "--role-arn", local.cluster_role_arn, "--output", "json"]
   }
 }
+

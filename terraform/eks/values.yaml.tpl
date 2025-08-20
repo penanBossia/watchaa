@@ -28,25 +28,25 @@ env:
 
   secrets:
     ADMIN_NAME:
-      secret: pivot-panel-secrets
+      secret: secret-eks
       key: pivot_panel_admin_username
     ADMIN_PWD:
-      secret: pivot-panel-secrets
+      secret: secret-eks
       key: pivot_panel_admin_password
 
 # Specifies whether to synchronize AWS Secret Manager secrets
 secretmanager:
   enabled: true
   secrets:
-    - name: pivot-panel-secrets
-      targetname: pivot-panel-secrets
+    - name: pivot-panel-secret
+      targetname: secret-eks
       refreshInterval: 12h
 
 
 serviceAccount:
   create: true
   annotations:
-    eks.amazonaws.com/role-arn: arn:aws:iam::${account_id}:role/${iam_role_name}
+    eks.amazonaws.com/role-arn: ${iam_role_arn}
   name: ""
 
 # Use the NodePort type if need to use the service from outside the cluster (like exposing service with alb ingress)
@@ -58,7 +58,7 @@ ingress:
   enabled: false
 scaledJobs:
   pivot-sender:
-    image: "059643189982.dkr.ecr.eu-west-3.amazonaws.com/apatch/pivot-panel:${img_python}"
+    image: "${account_id}.dkr.ecr.${region}.amazonaws.com/apatch/pivot-panel:${img_python}"
     pollingInterval: 60         #optionnal
     minReplicaCount: 0
     maxReplicaCount: 1          #optionnal

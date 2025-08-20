@@ -4,7 +4,7 @@ resource "aws_kms_key" "sqs_kms_pivot_panel" {
   deletion_window_in_days = 30    # Délai avant suppression si nécessaire
 }
 resource "aws_kms_alias" "sqs_kms_pivot_panel_alias" {
-  name          = "alias/sqs-kms-pivot-panel"
+  name          = "alias/kms-for-sqs-pivot-panel"
   target_key_id = aws_kms_key.sqs_kms_pivot_panel.key_id
 }
 
@@ -36,16 +36,16 @@ data "aws_iam_policy_document" "sqs_kms_pivot_panel_policy_document" {
       principals {
         type        = "AWS"
         identifiers = [
-          format("arn:aws:iam::%s:role/%s", local.account_id,local.iam_role_name),
-          format("arn:aws:iam::%s:role/%s", local.account_id,local.eventbridge_role_name)
+          aws_iam_role.panel_iam_pivot_panel_role.arn,
+          aws_iam_role.eventbridge_pivot_panel_pipe_role.arn
         ]
       }
         condition {
         test = "ForAnyValue:StringEquals"
         variable = "aws:PrincipalArn"
         values =  [
-                format("arn:aws:sqs:%s:%s:pivot-panel.fifo", local.region,local.account_id),
-                format("arn:aws:sqs:%s:%s:dlq-pivot-panel", local.region,local.account_id),
+                aws_sqs_queue.pivot_panel_dlq.arn,
+                aws_sqs_queue.pivot_panel_sqs.arn,
                 format("arn:aws:pipes:%s:%s:pipe/dlq-to-sns-pivot-panel-pipe",local.region,local.account_id)
           ]
         }
@@ -93,7 +93,4 @@ data "aws_iam_policy_document" "sqs_kms_pivot_panel_policy_document" {
     }
 }
 
-resource "aws_kms_alias" "sqs_kms_alias" {
-  name          = "alias/pivot-panel-sqs-kms-key"
-  target_key_id = aws_kms_key.sqs_kms_pivot_panel.key_id
-}
+

@@ -1,13 +1,22 @@
 terraform {
-  required_version = ">= 1.7.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.94.1"
+      version = "~> 5.8"
     }
-    consul = {
-      source  = "hashicorp/consul"
-      version = "~> 2.20.0"
+    helm = {
+      source  = "hashicorp/helm"
+      version = "~> 3.0.0"
     }
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 2.26"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.4"
+    }
+
   }
+  required_version = ">= 1.5.0"
 }

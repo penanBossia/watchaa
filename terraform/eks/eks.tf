@@ -21,8 +21,8 @@ module "deploy_via_helm" {
   source           = "git@scm.ul.mediametrie.fr:terraform-commons/mm.k8s-helm-deploy.git?ref=1.0.1"
   release_name     = local.release_name
   namespace        = local.namespace
-  chart_name       = local.common_chart_name
-  chart_version    = local.common_chart_version
+  chart_name       = local.chart_name
+  chart_version    = local.chart_version
   chart_repository = local.registry_common_uri
   values = [
     templatefile(format("%s/%s", path.module, local.template_values), {
@@ -40,7 +40,7 @@ module "deploy_via_helm" {
       ingress_group_name         = local.ingress_name
       image_tag                  = local.image_tag
       image_repository           = local.image_repository
-      iam_role_name              = local.iam_role_name
+      iam_role_arn               = aws_iam_role.panel_iam_pivot_panel_role.arn
       account_id                 = local.account_id
       sqs_queue_url              = aws_sqs_queue.pivot_panel_sqs.url
       region                     = local.region
