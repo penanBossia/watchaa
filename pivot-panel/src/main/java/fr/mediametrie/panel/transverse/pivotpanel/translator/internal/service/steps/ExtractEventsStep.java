@@ -49,21 +49,36 @@ public class ExtractEventsStep implements Handler<TranslationContext> {
         }
 
         PivotDto filteredObject = new PivotDto();
-        filteredObject.setId(source.getId());
+        filteredObject.setIdFoyer(source.getIdFoyer());
 
-        if (source.getProperties() != null) {
-            Map<String, PivotPropertyDto> filteredProperties = source.getProperties().entrySet().stream()
-                    .filter(entry -> destination.equals(entry.getValue().getDestination()))
-                    .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
-            filteredObject.setProperties(filteredProperties);
+        if (source.getVariables() != null) {
+            List<PivotDto.Variable> filteredProperties = source.getVariables().stream()
+                    .filter(entry -> destination.equals(entry.getDestination()))
+                    .collect(Collectors.toList());
+            filteredObject.setVariables(filteredProperties);
         }
 
-        if (source.getChildren() != null) {
-            List<PivotDto> filteredChildren = source.getChildren().stream()
+        if (source.getIndividus() != null) {
+            List<PivotDto.PivotIndividuDto> filteredChildren = source.getIndividus().stream()
                     .map(child -> filterByDestination(child, destination))
-                    .filter(isNonEmptyPivotPredicate())
+                    .filter(child -> child.getVariables() != null && !child.getVariables().isEmpty())
                     .collect(Collectors.toList());
-            filteredObject.setChildren(filteredChildren);
+            filteredObject.setIndividus(filteredChildren);
+        }
+        return filteredObject;
+    }
+
+    private static PivotDto.PivotIndividuDto filterByDestination(PivotDto.PivotIndividuDto source, String destination) {
+        if (source == null) {
+            return null;
+        }
+        PivotDto.PivotIndividuDto filteredObject = new PivotDto.PivotIndividuDto();
+        filteredObject.setIdIndividuSF(source.getIdIndividuSF());
+        if (source.getVariables() != null) {
+            List<PivotDto.Variable> filterVariables = source.getVariables().stream()
+                    .filter(variable -> destination.equals(variable.getDestination()))
+                    .toList();
+            filteredObject.setVariables(filterVariables);
         }
         return filteredObject;
     }
@@ -77,7 +92,7 @@ public class ExtractEventsStep implements Handler<TranslationContext> {
      */
     private static Predicate<PivotDto> isNonEmptyPivotPredicate() {
         return pivotDto -> pivotDto != null &&
-                (!pivotDto.getProperties().isEmpty() ||
-                        (Objects.nonNull(pivotDto.getChildren()) && !pivotDto.getChildren().isEmpty()));
+                (!pivotDto.getVariables().isEmpty() ||
+                        (Objects.nonNull(pivotDto.getIndividus()) && !pivotDto.getIndividus().isEmpty()));
     }
 }

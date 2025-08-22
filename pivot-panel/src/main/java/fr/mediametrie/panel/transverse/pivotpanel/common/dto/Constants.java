@@ -9,4 +9,6 @@ public class Constants {
     public static final String TYPE_SYSTEM_GFR = "GFR";
     public static final String FILE_LABEL_CATI1 = "CATI1";
     public static final String FILE_LABEL_CAWI2 = "CAWI2";
+    public static final String PDR_COLUMN = "PDR";
+    public static final String REP_COLUMN = "IND_AIP";
 }

@@ -4,18 +4,13 @@ import fr.mediametrie.panel.transverse.pivotpanel.common.chain.ChainBuilder;
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Chainable;
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotPropertyDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
+
 import java.util.List;
 import java.util.Map;
-
-import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.GPAN;
-import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.SALESFORCE;
 
 public class TestUtils {
 
@@ -28,59 +23,76 @@ public class TestUtils {
         return successorBuilder.build();
     }
 
-    public static TranslationContext buildTranslationContext(final boolean withPivot, final boolean withPivotChild,
-                                                             final boolean withChildFilled) {
+    private static Map<String, RDMVariableDto> initRdmVariables() {
+        return Map.of(
+                "test", RDMVariableDto.builder()
+                        .sourceLabel("test")
+                        .targetSystem(TYPE_SYSTEM_GFR)
+                        .sourceEntityType(ENTITY_FOYER)
+                                .targetEntityType(ENTITY_FOYER)
+                        .targetLabel("varGFR1").build(),
+                "toto", RDMVariableDto.builder()
+                        .sourceLabel("toto")
+                        .targetSystem(TYPE_SYSTEM_GFR)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                                .targetEntityType(ENTITY_INDIVIDU)
+                        .targetLabel("varGFR2").build(),
+                "tata", RDMVariableDto.builder()
+                        .sourceLabel("tata")
+                        .targetSystem(TYPE_SYSTEM_ANIMATION)
+                        .sourceEntityType(ENTITY_FOYER)
+                        .targetEntityType("table1")
+                        .targetLabel("varSF1").build(),
+                "titi", RDMVariableDto.builder()
+                        .sourceLabel("titi")
+                        .targetSystem(TYPE_SYSTEM_ANIMATION)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                        .targetEntityType("table2")
+                        .targetLabel("varSF2").build(),
+                "var", RDMVariableDto.builder()
+                        .sourceLabel("var")
+                        .targetSystem(TYPE_SYSTEM_GFR)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                        .targetEntityType(ENTITY_INDIVIDU)
+                        .targetLabel("varGFR3").build(),
+                "tar", RDMVariableDto.builder()
+                        .sourceLabel("tar")
+                        .targetSystem(TYPE_SYSTEM_ANIMATION)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                        .targetEntityType("table3")
+                        .targetLabel("varSF3").build(),
+                "varREP", RDMVariableDto.builder()
+                        .sourceLabel("varREP")
+                        .targetSystem(TYPE_SYSTEM_GFR)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                        .targetEntityType(ENTITY_INDIVIDU)
+                        .targetLabel("varGFR4").build(),
+                "varPDR", RDMVariableDto.builder()
+                        .sourceLabel("varPDR")
+                        .targetSystem(TYPE_SYSTEM_ANIMATION)
+                        .sourceEntityType(ENTITY_INDIVIDU)
+                        .targetEntityType("table4")
+                        .targetLabel("varSF4").build()
+        );
+
+    }
+
+    public static TranslationContext buildTranslationContext(String[] headers, List<String[]> rows, String source ) {
         TranslationContext context = new TranslationContext();
-        List<String[]> rows = new ArrayList<>();
-        rows.add(new String[]{"1", "2", "3", "02", "PARENT"});
-        CSVFileDto csvFileDto = new CSVFileDto(new String[]{"IDPANELISTE", "VAR1", "VAR2", "SEXE1", "LIEN1"}, rows);
+        CSVFileDto csvFileDto = new CSVFileDto(headers, rows);
         context.setCsvFileDto(csvFileDto);
-        context.setVariableMap(Map.of(
-                "IDPANELISTE", RDMVariableDto.builder().build(),
-                "VAR1", RDMVariableDto.builder().targetSystem(GPAN).build(),
-                "VAR2", RDMVariableDto.builder().targetSystem(SALESFORCE).build(),
-                "SEXE", RDMVariableDto.builder().targetSystem(GPAN).sourceEntityType("IND_NUM").build(),
-                "LIEN", RDMVariableDto.builder().targetSystem(SALESFORCE).sourceEntityType("IND_NUM").build()
-        ));
-
-        if (withPivot) {
-            final PivotDto pivotObject = createPivotObject(withPivotChild);
-            if (withChildFilled) {
-                fillPivotObject(pivotObject);
-            }
-            context.setPivotDtoList(List.of(pivotObject));
-
-        } else {
-            context.setPivotDtoList(new ArrayList<>());
-        }
+        context.setSource(source);
+        context.setVariableMap(initRdmVariables());
         return context;
     }
 
-    public static PivotDto createPivotObject(boolean withPivotChild) {
-        final PivotDto pivotDto = new PivotDto();
-        pivotDto.setId("1");
-        final Map<String, PivotPropertyDto> propertiesMap = new HashMap<>();
-        final PivotPropertyDto property1 = new PivotPropertyDto("2", GPAN, null);
-        final PivotPropertyDto property2 = new PivotPropertyDto("3", SALESFORCE, null);
-        propertiesMap.put("VAR1", property1);
-        propertiesMap.put("VAR2", property2);
-        pivotDto.setProperties(propertiesMap);
-
-        if (withPivotChild) {
-            pivotDto.setChildren(List.of(new PivotDto("1")));
-        } else {
-            pivotDto.setChildren(new ArrayList<>());
-        }
-        return pivotDto;
+    public static TranslationContext buildTranslationContext(String source, Map<String, Map<String, String>> dataMap) {
+        TranslationContext context = new TranslationContext();
+        context.setSource(source);
+        context.setDataMap(dataMap);
+        context.setVariableMap(initRdmVariables());
+        return context;
     }
 
-    public static void fillPivotObject(final PivotDto pivotToFill) {
-        final PivotDto child = pivotToFill.getChildren().getFirst();
-        final PivotPropertyDto property3 = new PivotPropertyDto("02", GPAN, "IND_NUM");
-        final PivotPropertyDto property4 = new PivotPropertyDto("PARENT", SALESFORCE, "IND_NUM");
-        final Map<String, PivotPropertyDto> childPropertiesMap = new HashMap<>();
-        childPropertiesMap.put("SEXE", property3);
-        childPropertiesMap.put("LIEN", property4);
-        child.setProperties(childPropertiesMap);
-    }
+
 }
