@@ -45,15 +45,15 @@ public class FillPivotChildrenStep implements Handler<TranslationContext> {
             if (Objects.isNull(variableMap.get(propertyName)) && PATTERN.matcher(propertyName).matches()) {
                 final int index = Integer.parseInt(String.valueOf(propertyName.charAt(propertyName.length() - 1)));
                 final String childPropertyName = propertyName.substring(0, propertyName.length() - 1);
-                final String type = variableMap.get(childPropertyName).getEntityType();
+                final String type = variableMap.get(childPropertyName).getSourceEntityType();
 
                 if (index <= pivotDto.getChildren().size()) {
                     PivotDto child = pivotDto.getChildren().get(index - 1);
-                    final String destination = variableMap.get(childPropertyName).getDestination();
+                    final String targetSystem = variableMap.get(childPropertyName).getTargetSystem();
                     final String propertyValue = row[j];
 
                     if (Strings.isNotBlank(propertyValue)) {
-                        final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, destination, type);
+                        final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, targetSystem, type);
                         child.getProperties().put(childPropertyName, pivotPropertyDto);
                     }
                 }

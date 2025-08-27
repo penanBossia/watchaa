@@ -21,6 +21,7 @@
         <spring.doc.version>2.8.0</spring.doc.version>
         <easyrules.version>4.1.0</easyrules.version>
         <mapstruct.version>1.6.3</mapstruct.version>
+        <wiremock.version>3.13.1</wiremock.version>
     </properties>
     <dependencyManagement>
         <dependencies>
@@ -104,9 +105,10 @@
             <version>${mapstruct.version}</version>
         </dependency>
         <dependency>
-            <groupId>fr.mediametrie</groupId>
-            <artifactId>rdm-business-dto</artifactId>
-            <version>2025.1.0</version>
+            <groupId>org.wiremock</groupId>
+            <artifactId>wiremock-standalone</artifactId>
+            <version>${wiremock.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 

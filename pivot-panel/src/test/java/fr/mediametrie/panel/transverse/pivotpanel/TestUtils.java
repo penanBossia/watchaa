@@ -37,10 +37,10 @@ public class TestUtils {
         context.setCsvFileDto(csvFileDto);
         context.setVariableMap(Map.of(
                 "IDPANELISTE", RDMVariableDto.builder().build(),
-                "VAR1", RDMVariableDto.builder().destination(GPAN).build(),
-                "VAR2", RDMVariableDto.builder().destination(SALESFORCE).build(),
-                "SEXE", RDMVariableDto.builder().destination(GPAN).entityType("IND_NUM").build(),
-                "LIEN", RDMVariableDto.builder().destination(SALESFORCE).entityType("IND_NUM").build()
+                "VAR1", RDMVariableDto.builder().targetSystem(GPAN).build(),
+                "VAR2", RDMVariableDto.builder().targetSystem(SALESFORCE).build(),
+                "SEXE", RDMVariableDto.builder().targetSystem(GPAN).sourceEntityType("IND_NUM").build(),
+                "LIEN", RDMVariableDto.builder().targetSystem(SALESFORCE).sourceEntityType("IND_NUM").build()
         ));
 
         if (withPivot) {

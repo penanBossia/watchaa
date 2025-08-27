@@ -7,4 +7,10 @@ import org.springframework.stereotype.Component;
 @Data
 @Component
 @ConfigurationProperties(prefix = "requester.rdm")
-public class RDMConfigProperties extends RequesterProperties {}
+public class RDMConfigProperties {
+    private String baseUrl;
+    private String variableOperationnelleUrl;
+    private String username;
+    private String password;
+    private int size;
+}

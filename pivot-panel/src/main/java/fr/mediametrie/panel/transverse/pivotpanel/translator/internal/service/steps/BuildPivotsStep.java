@@ -41,16 +41,16 @@ public class BuildPivotsStep implements Handler<TranslationContext> {
                 final String propertyName = headers[i];
 
                 if (Objects.nonNull(variableMap.get(propertyName))) {
-                    final String destination = variableMap.get(propertyName).getDestination();
+                    final String targetSystem = variableMap.get(propertyName).getTargetSystem();
                     String propertyValue = row[i];
-                    final String type = variableMap.get(propertyName).getEntityType();
+                    final String type = variableMap.get(propertyName).getSourceEntityType();
                     Recode recode = variableMap.get(propertyName).getRecodeType() != null ? RecodeFactory.getRecode(variableMap.get(propertyName).getRecodeType()) : null;
 
                     if (Strings.isNotBlank(propertyValue)) {
                         if (recode != null){
                             propertyValue = recode.recode(propertyValue, variableMap.get(propertyName).getModalityDtoList());
                         }
-                        final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, destination, type);
+                        final PivotPropertyDto pivotPropertyDto = new PivotPropertyDto(propertyValue, targetSystem, type);
                         pivotDto.getProperties().put(propertyName, pivotPropertyDto);
                     }
                 }

@@ -3,10 +3,6 @@ server:
   servlet:
     context-path: /pivot-panel
 spring:
-  profiles:
-    group:
-      local: requester-simulator
-      pfi: requester-rdm
   application:
     name: pivot-panel
   datasource:
@@ -41,18 +37,8 @@ pivot:
 
 requester:
   rdm:
-    base-url: https://referentiel-donnees-metier-dev.mediametrie.com/rdm-ws/v2/elementsGeneriques
-    variable-questionnaire-api: ${requester.rdm.base-url}/VARIABLE_QUESTIONNAIRE
-    variable-gpan-api: ${requester.rdm.base-url}/VARIABLE_GPAN
-    variable-animation-api: ${requester.rdm.base-url}/VARIABLE_ANIMATION
-    username: user
-    password: user
-    size: 100
-  simulator:
-    base-url: http://localhost:8080/pivot-panel/requester-simulator
-    variable-questionnaire-api: ${requester.simulator.base-url}/questionnaire-api
-    variable-gpan-api: ${requester.simulator.base-url}/gpan-api
-    variable-animation-api: ${requester.simulator.base-url}/animation-api
+    base-url: https://referentiel-donnees-metier-dev.mediametrie.com/rdm-ws/v1
+    variable-operationnelle-url: ${requester.rdm.base-url}/variable-operationnelle
     username: user
     password: user
     size: 100
