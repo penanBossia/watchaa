@@ -10,71 +10,80 @@ import org.apache.logging.log4j.util.Strings;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI1;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.NUMBERED_VARIABLE_PATTERN;
 
-@Order(20)
+@Order(40)
 @Component
 public class BuildCatiIndividualsStep implements Handler<TranslationContext> {
 
-    final static Pattern PATTERN = Pattern.compile(".*(\\d)$");
-
-    @Override public boolean process(TranslationContext request) {
+    @Override
+    public boolean process(TranslationContext request) {
 
         String source = request.getSource();
-        if(!FILE_LABEL_CATI1.equals(source)) {
+        if (!FILE_LABEL_CATI1.equals(source)) {
             return false;
         }
         Map<String, RDMVariableDto> variableMap = request.getVariableMap();
-        Map<String, Map<String,String>> dataMap = request.getDataMap();
+        Map<String, Map<String, String>> dataMap = request.getDataMap();
 
         dataMap.keySet().forEach(idFoyer -> {
 
             PivotDto pivotDto = request.getPivotDtoList().stream()
                     .filter(pivotDto1 -> idFoyer.equals(pivotDto1.getIdFoyer()))
                     .findFirst().orElse(null);
-            if(Objects.nonNull(pivotDto)) {
+            if (Objects.nonNull(pivotDto)) {
 
-                fillNumbredIndividualsData(pivotDto, dataMap.get(idFoyer), variableMap);
-
+                fillNumberedIndividualsData(pivotDto, dataMap.get(idFoyer), variableMap);
             }
-
         });
 
         return false;
     }
 
-    private PivotDto fillNumbredIndividualsData(PivotDto pivotDto, Map<String, String> foyerData, Map<String, RDMVariableDto> variableMap){
-        for (String columName : foyerData.keySet()) {
+    private void fillNumberedIndividualsData(PivotDto pivotDto, Map<String,
+            String> foyerData, Map<String, RDMVariableDto> variableMap) {
 
-            if (Objects.isNull(variableMap.get(columName)) && PATTERN.matcher(columName).matches()) {
-                final int index = Integer.parseInt(String.valueOf(columName.charAt(columName.length() - 1)));
-                final String childPropertyName = columName.substring(0, columName.length() - 1);
-
-                if(index <= pivotDto.getIndividus().size()){
-                    PivotDto.PivotIndividuDto individu = pivotDto.getIndividus().get(index-1);
-                    final String label = variableMap.get(childPropertyName).getTargetLabel();
-                    final String destination = variableMap.get(childPropertyName).getTargetSystem();
-
-                    final String table = variableMap.get(childPropertyName).getTargetEntityType();
-                    String propertyValue = foyerData.get(columName);
-                    Recode recode = variableMap.get(childPropertyName).getRecodeType() != null ? RecodeFactory.getRecode(variableMap.get(childPropertyName).getRecodeType()) : null;
-                    if(Strings.isNotBlank(propertyValue)){
-                        if(recode != null) {
-                            propertyValue = recode.recode(propertyValue, variableMap.get(childPropertyName).getModalityDtoList());
-                        }
-                        final PivotDto.Variable variable = new PivotDto.Variable(label, propertyValue, table, destination);
-                        individu.getVariables().add(variable);
-                    }
-                }
-
+        foyerData.keySet().forEach(columnName -> {
+            Matcher matcher = NUMBERED_VARIABLE_PATTERN.matcher(columnName);
+            if (!matcher.matches()) {
+                return;
             }
 
-        }
-        return pivotDto;
+            // dernier caractère = index
+            int index = Integer.parseInt(matcher.group(2));
+            if (index <= 0 || index > pivotDto.getIndividus().size()) {
+                return;
+            }
+
+            String childPropertyName = matcher.group(1);
+            RDMVariableDto varDto = variableMap.get(childPropertyName);
+            if (varDto == null) {
+                return;
+            }
+
+            String propertyValue = foyerData.get(columnName);
+            if (Strings.isBlank(propertyValue)) {
+                return;
+            }
+
+            if (varDto.getRecodeType() != null) {
+                Recode recode = RecodeFactory.getRecode(varDto.getRecodeType());
+                propertyValue = recode.recode(propertyValue, varDto.getModalityDtoList());
+            }
+
+            PivotDto.PivotIndividuDto individu = pivotDto.getIndividus().get(index - 1);
+            individu.getVariables().add(new PivotDto.Variable(
+                    varDto.getTargetLabel(),
+                    propertyValue,
+                    varDto.getTargetEntityType(),
+                    varDto.getTargetSystem()
+            ));
+        });
+
     }
 }

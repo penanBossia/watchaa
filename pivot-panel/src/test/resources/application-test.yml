@@ -1,0 +1,12 @@
+spring:
+  sql:
+    init:
+      mode: always
+
+requester:
+  rdm:
+    base-url: http://localhost:${wiremock.server.port}/rdm-ws/v1
+    variable-operationnelle-url: ${requester.rdm.base-url}/variable-operationnelle
+    username: user
+    password: user
+    size: 3

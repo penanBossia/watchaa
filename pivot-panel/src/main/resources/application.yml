@@ -1,4 +1,3 @@
-
 server:
   servlet:
     context-path: /pivot-panel
@@ -10,6 +9,9 @@ spring:
     url: jdbc:h2:mem:pivot-panel-db
     username: sa
     password: P!v0tPan3l
+  sql:
+    init:
+      mode: embedded
   h2:
     console:
       enabled: true

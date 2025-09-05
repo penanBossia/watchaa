@@ -1,5 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
@@ -11,7 +12,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.List;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.GPAN;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -33,7 +33,7 @@ public class FetchDataDictionaryStepTest {
         context.setVague("2021T1");
 
         List<RDMVariableDto> dataDictionaries = List.of(
-                RDMVariableDto.builder().id("1").targetSystem(GPAN).build()
+                RDMVariableDto.builder().id("1").targetSystem(Constants.TYPE_SYSTEM_GFR).build()
         );
         when(requesterInterface.getDataDictionaryBySource(anyString(), anyString())).thenReturn(dataDictionaries);
 

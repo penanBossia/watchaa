@@ -15,5 +15,5 @@ public interface RDMVariableMapper {
     @Mapping(target = "targetSystem", source = "link.targetSystem")
     @Mapping(target = "targetLabel", source = "link.targetVariableLabel")
     @Mapping(target = "targetEntityType", source = "variableDto.sourceEntityType")
-    RDMVariableDto mapQuestionnaireToGFROrANIMATION(RDMVariableDto variableDto, OperationalLinksDto link);
+    RDMVariableDto mapToLinkedVariable(RDMVariableDto variableDto, OperationalLinksDto link);
 }

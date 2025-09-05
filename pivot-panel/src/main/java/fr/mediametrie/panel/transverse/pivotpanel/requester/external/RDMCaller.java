@@ -7,6 +7,7 @@ import fr.mediametrie.panel.transverse.pivotpanel.requester.internal.model.Pagin
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -34,8 +35,16 @@ public class RDMCaller implements RDMCallerInterface {
                 .queryParam("typesSysteme", Constants.TYPE_SYSTEM_QUESTIONNAIRE)
                 .queryParam("withVariableOperationnelleLinks", true);
 
-        return this.callApi(builder, new ParameterizedTypeReference<>() {
-        });
+        return this.callApi(builder, new ParameterizedTypeReference<>() {});
+    }
+
+    @Override
+    public List<RDMVariableDto> callVariableForSystem(String system) {
+        UriComponentsBuilder builder = UriComponentsBuilder.fromUriString(requesterProperties.getVariableOperationnelleUrl())
+                .queryParam("typesSysteme", system)
+                .queryParam("withVariableOperationnelleLinks", true);
+
+        return this.callApi(builder, new ParameterizedTypeReference<>() {});
     }
 
     /**
@@ -48,8 +57,7 @@ public class RDMCaller implements RDMCallerInterface {
                 UriComponentsBuilder.fromUriString(requesterProperties.getVariableOperationnelleUrl());
         ids.forEach(id -> builder.queryParam("ids", id));
 
-        return this.callApi(builder, new ParameterizedTypeReference<>() {
-        });
+        return this.callApi(builder, new ParameterizedTypeReference<>() {});
     }
 
     private <T> List<T> callApi(UriComponentsBuilder uriBuilder,
@@ -63,7 +71,11 @@ public class RDMCaller implements RDMCallerInterface {
         do {
             uriBuilder.queryParam("page", page);
             PaginatedResponse<T> response =
-                    restClient.get().uri(uriBuilder.build().toUri()).retrieve().body(typeReference);
+                    restClient.get()
+                            .uri(uriBuilder.build().toUri())
+                            .accept(MediaType.APPLICATION_JSON)
+                            .retrieve()
+                            .body(typeReference);
 
             if (Objects.nonNull(response)) {
                 allResults.addAll(response.getContent());

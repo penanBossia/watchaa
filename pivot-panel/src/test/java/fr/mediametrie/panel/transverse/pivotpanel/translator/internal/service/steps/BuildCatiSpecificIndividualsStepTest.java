@@ -22,7 +22,7 @@ public class BuildCatiSpecificIndividualsStepTest {
     final BuildCatiSpecificIndividualsStep step = new BuildCatiSpecificIndividualsStep();
 
     @Test
-    void shouldBuildSpecificIndividualData(){
+    void shouldBuildSpecificIndividualData() {
 
         Map<String, String> foyerMap = Map.of("IDPANELISTE", "1",
                 "NPF", "2",
@@ -33,7 +33,7 @@ public class BuildCatiSpecificIndividualsStepTest {
                 "tata", "1",
                 "titi", "1",
                 "varREP", "3",
-                "varPDR", "5");
+                "xarPDR", "5");
         Map<String, Map<String, String>> dataMap = Map.of("1", foyerMap);
         final TranslationContext context = TestUtils.buildTranslationContext(FILE_LABEL_CATI1, dataMap);
         final PivotDto pivotDto = new PivotDto();
@@ -44,12 +44,13 @@ public class BuildCatiSpecificIndividualsStepTest {
         PivotDto expected = new PivotDto();
         pivotDto.setIdFoyer("1");
         PivotDto.PivotIndividuDto ind1 = new PivotDto.PivotIndividuDto();
-        ind1.setVariables(List.of(new PivotDto.Variable("varGFR4", "3", ENTITY_INDIVIDU, TYPE_SYSTEM_GFR)));
+        ind1.setVariables(List.of(new PivotDto.Variable("varGFR3", "3", ENTITY_INDIVIDU, TYPE_SYSTEM_GFR)));
         PivotDto.PivotIndividuDto ind2 = new PivotDto.PivotIndividuDto();
-        ind2.setVariables(List.of(new PivotDto.Variable("varSF4", "5", "table4", TYPE_SYSTEM_ANIMATION)));
+        ind2.setVariables(List.of(new PivotDto.Variable("xarSF4", "5", "table4", TYPE_SYSTEM_ANIMATION)));
         expected.setIndividus(List.of(ind2, ind1));
 
         boolean halt = step.process(context);
+        Assertions.assertFalse(halt);
         PivotDto actual = context.getPivotDtoList().getFirst();
 
         assertThat(actual.getVariables().containsAll(expected.getVariables())).isTrue();
@@ -60,5 +61,4 @@ public class BuildCatiSpecificIndividualsStepTest {
         assertThat(actual.getIndividus().getLast().getVariables().containsAll(expected.getIndividus().getLast().getVariables())).isTrue();
         Assertions.assertEquals(actual.getIndividus().getLast().getVariables().size(), expected.getIndividus().getLast().getVariables().size());
     }
-
 }

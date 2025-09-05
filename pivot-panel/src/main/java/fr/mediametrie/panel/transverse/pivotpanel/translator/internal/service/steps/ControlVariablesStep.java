@@ -9,6 +9,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Order(20)
 @Component
@@ -19,7 +21,10 @@ public class ControlVariablesStep implements Handler<TranslationContext> {
 
     @Override
     public boolean process(TranslationContext context) {
-        List<ControlDto> controlDtoList = validatorInterface.validate(context.getCsvFileDto(), context.getVariableMap().keySet());
+        Set<String> rdmVariablesLabels = context.getVariableMap().keySet().stream()
+                .map(String::toUpperCase)
+                .collect(Collectors.toSet());
+        List<ControlDto> controlDtoList = validatorInterface.validate(context.getCsvFileDto(), rdmVariablesLabels);
         context.setControlDtoList(controlDtoList);
         return false;
     }

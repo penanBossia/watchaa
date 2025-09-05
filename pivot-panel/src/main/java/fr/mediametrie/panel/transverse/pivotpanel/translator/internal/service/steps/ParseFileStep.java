@@ -16,12 +16,15 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.SEMI_COLON;
 
 @Order(0)
 @Component
 public class ParseFileStep implements Handler<TranslationContext> {
+
+    final Pattern FILE_NAME_PATTERN = Pattern.compile("^[^_]+_[^_]+_[^_]+_[^_]+$");
 
     @Override
     public boolean process(TranslationContext context) {
@@ -32,6 +35,10 @@ public class ParseFileStep implements Handler<TranslationContext> {
 
         if (Objects.isNull(context.getFile().getOriginalFilename())) {
             throw new IllegalArgumentException("Le nom du fichier est requis");
+        }
+
+        if (!FILE_NAME_PATTERN.matcher(context.getFile().getOriginalFilename()).matches()) {
+            throw new IllegalArgumentException("Le nom du fichier est mal formatté");
         }
 
         final CSVParser parser = new CSVParserBuilder().withSeparator(SEMI_COLON).build();

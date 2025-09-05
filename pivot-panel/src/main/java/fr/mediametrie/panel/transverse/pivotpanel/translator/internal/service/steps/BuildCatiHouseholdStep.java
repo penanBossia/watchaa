@@ -10,8 +10,6 @@ import org.apache.logging.log4j.util.Strings;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -19,14 +17,18 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.ENTITY_FOYER;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI1;
+
 @Component
-@Order(10)
+@Order(30)
 public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
 
-    @Override public boolean process(TranslationContext request) {
+    @Override
+    public boolean process(TranslationContext request) {
 
         String source = request.getSource();
-        if(!FILE_LABEL_CATI1.equals(source)) {
+        if (!FILE_LABEL_CATI1.equals(source)) {
             return false;
         }
         List<String[]> rows = request.getCsvFileDto().rows();
@@ -52,8 +54,8 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
         rows.forEach(row -> {
             final String idFoyer = row[0];
             Map<String, String> variablesMap = new HashMap<>();
-            for (int i = 0; i < headers.length -1 ; i++) {
-                if(Objects.nonNull(row[i])) {
+            for (int i = 0; i < headers.length - 1; i++) {
+                if (Objects.nonNull(row[i])) {
                     variablesMap.put(headers[i], row[i]);
                 }
             }
@@ -73,21 +75,20 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
         return pivotDto;
     }
 
-    private PivotDto fillHouseholdData(PivotDto pivotDto, Map<String, String> foyerData, Map<String, RDMVariableDto> variableMap){
-        for(String columnName : foyerData.keySet()) {
+    private PivotDto fillHouseholdData(PivotDto pivotDto, Map<String, String> foyerData, Map<String, RDMVariableDto> variableMap) {
+        for (String columnName : foyerData.keySet()) {
 
-            if(Objects.nonNull(variableMap.get(columnName)) && variableMap.get(columnName).getSourceEntityType().equals(ENTITY_FOYER)){
+            if (Objects.nonNull(variableMap.get(columnName)) && variableMap.get(columnName).getSourceEntityType().equals(ENTITY_FOYER)) {
                 String propertyValue = foyerData.get(columnName);
                 Recode recode = variableMap.get(columnName).getRecodeType() != null ? RecodeFactory.getRecode(variableMap.get(columnName).getRecodeType()) : null;
-                if(Strings.isNotBlank(propertyValue) ){
-                    if(recode != null) {
+                if (Strings.isNotBlank(propertyValue)) {
+                    if (recode != null) {
                         propertyValue = recode.recode(propertyValue, variableMap.get(columnName).getModalityDtoList());
                     }
-                        PivotDto.Variable variable =
-                                new PivotDto.Variable(variableMap.get(columnName).getTargetLabel(), propertyValue,
-                                        variableMap.get(columnName).getTargetEntityType(), variableMap.get(columnName).getTargetSystem());
-                        pivotDto.getVariables().add(variable);
-
+                    PivotDto.Variable variable =
+                            new PivotDto.Variable(variableMap.get(columnName).getTargetLabel(), propertyValue,
+                                    variableMap.get(columnName).getTargetEntityType(), variableMap.get(columnName).getTargetSystem());
+                    pivotDto.getVariables().add(variable);
                 }
             }
         }

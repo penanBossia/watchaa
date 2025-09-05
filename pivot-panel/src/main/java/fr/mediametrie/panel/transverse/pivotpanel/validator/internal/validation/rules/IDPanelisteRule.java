@@ -17,7 +17,7 @@ import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeControl.
 import static fr.mediametrie.panel.transverse.pivotpanel.validator.internal.validation.ValidationRulesBuilder.*;
 
 @Slf4j
-@Rule(name = "IDPaneliste Rule", description = "Vérification de la colonne IDPANELISTE")
+@Rule(priority = 0, name = "IDPaneliste Rule", description = "Vérification de la colonne IDPANELISTE")
 @Component
 public class IDPanelisteRule extends ValidationRule {
 

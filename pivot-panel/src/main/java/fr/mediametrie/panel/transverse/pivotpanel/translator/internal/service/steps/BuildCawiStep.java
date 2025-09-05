@@ -18,12 +18,13 @@ import java.util.Objects;
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
 
 @Component
-@Order(40)
+@Order(60)
 public class BuildCawiStep implements Handler<TranslationContext> {
 
-    @Override public boolean process(TranslationContext request) {
+    @Override
+    public boolean process(TranslationContext request) {
 
-        if(!StringUtils.equals(request.getSource(), FILE_LABEL_CAWI2)) {
+        if (!StringUtils.equals(request.getSource(), FILE_LABEL_CAWI2)) {
             return false;
         }
 
@@ -33,13 +34,9 @@ public class BuildCawiStep implements Handler<TranslationContext> {
 
         rows.forEach(row -> {
             String idIndividuSF = row[0];
-
             PivotDto pivotDto = initPivotDto(idIndividuSF);
-
             fillData(row, headers, pivotDto, variableMap);
-
             request.getPivotDtoList().add(pivotDto);
-
         });
 
         return false;
@@ -54,29 +51,27 @@ public class BuildCawiStep implements Handler<TranslationContext> {
     }
 
     private void fillData(String[] row, String[] headers, PivotDto pivotDto, Map<String, RDMVariableDto> variableMap) {
-        for(int i = 0; i < headers.length; i++){
+        for (int i = 0; i < headers.length; i++) {
             String columName = headers[i];
-            if(Objects.nonNull(variableMap.get(columName)) && List.of(ENTITY_FOYER, ENTITY_INDIVIDU)
+            if (Objects.nonNull(variableMap.get(columName)) && List.of(ENTITY_FOYER, ENTITY_INDIVIDU)
                     .contains(variableMap.get(columName).getSourceEntityType())) {
                 String entityType = variableMap.get(columName).getSourceEntityType();
                 String propertyValue = row[i];
                 Recode recode = variableMap.get(columName).getRecodeType() != null ? RecodeFactory.getRecode(variableMap.get(columName).getRecodeType()) : null;
-                if(Strings.isNotBlank(propertyValue) ){
-                    if(recode != null) {
+                if (Strings.isNotBlank(propertyValue)) {
+                    if (recode != null) {
                         propertyValue = recode.recode(propertyValue, variableMap.get(columName).getModalityDtoList());
                     }
-                        PivotDto.Variable variable =
-                                new PivotDto.Variable(variableMap.get(columName).getTargetLabel(), propertyValue,
-                                        variableMap.get(columName).getTargetEntityType(), variableMap.get(columName).getTargetSystem());
-                        if(StringUtils.equals(entityType, ENTITY_FOYER)){
-                            pivotDto.getVariables().add(variable);
-                        }else {
-                            pivotDto.getIndividus().getFirst().getVariables().add(variable);
-                        }
-
+                    PivotDto.Variable variable =
+                            new PivotDto.Variable(variableMap.get(columName).getTargetLabel(), propertyValue,
+                                    variableMap.get(columName).getTargetEntityType(), variableMap.get(columName).getTargetSystem());
+                    if (StringUtils.equals(entityType, ENTITY_FOYER)) {
+                        pivotDto.getVariables().add(variable);
+                    } else {
+                        pivotDto.getIndividus().getFirst().getVariables().add(variable);
+                    }
                 }
             }
         }
     }
-
 }

@@ -34,22 +34,28 @@ public class CSVHeadersRuleTest {
 
     @ParameterizedTest
     @MethodSource("provideFactsForThen")
-    void testThen(Facts facts) {
+    void testThen(Facts facts, String controlMessage) {
         csvHeadersRule.then(facts);
         List<ControlDto> controlDtos = facts.get(CONTROLES);
-        assertThat(controlDtos).isNotNull();
+        assertThat(controlDtos).hasSize(1);
+        ControlDto controlDto = controlDtos.getFirst();
+        assertThat(controlDto.getMessage()).isEqualTo(controlMessage);
     }
 
     private Stream<Arguments> provideFactsForThen() {
         return Stream.of(
-                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"}, Set.of("idFoyer", "PDR", "XLR")))
+                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"},
+                        Set.of("IDFOYER", "XLR")), "La variable XLR présente dans RDM, n'existe pas dans le CSV"),
+                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "VAR"},
+                        Set.of("IDFOYER")), "La variable VAR présente dans le CSV, n'existe pas dans RDM")
         );
     }
 
     private Stream<Arguments> provideFactsForWhen() {
         return Stream.of(
-                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"}, Set.of("idFoyer", "PDR")), false),
-                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"}, Set.of("idFoyer", "PDR", "XLR")), true)
+                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"}, Set.of("IDFOYER")), false),
+                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer"}, Set.of("IDFOYER")), false),
+                Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer"}, Set.of("IDFOYER", "XLR")), true)
         );
     }
 

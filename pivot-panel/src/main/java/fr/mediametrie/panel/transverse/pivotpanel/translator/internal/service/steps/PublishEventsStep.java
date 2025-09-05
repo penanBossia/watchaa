@@ -7,7 +7,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
-@Order(60)
+@Order(80)
 @Component
 @RequiredArgsConstructor
 public class PublishEventsStep implements Handler<TranslationContext> {

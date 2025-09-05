@@ -1,0 +1,181 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "ids": {
+        "equalTo": "1001",
+        "equalTo": "2001",
+        "equalTo": "3001",
+        "equalTo": "4001",
+        "equalTo": "5001",
+        "equalTo": "6001"
+      },
+      "page": {
+        "equalTo": "0"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 0,
+          "idVariable": 1001,
+          "libelle": "sexe__c",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "contact__c",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 1001,
+              "libelleSource": "sexe__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 1000,
+              "libelleVariableCible": "SEXE",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 1001,
+              "libelleSource": "sexe__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 1002,
+              "libelleVariableCible": "SEXE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "idVariable": 2001,
+          "libelle": "anne__c",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "contact__c",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 2001,
+              "libelleSource": "anne__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 2000,
+              "libelleVariableCible": "ANNE",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 2001,
+              "libelleSource": "anne__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 2002,
+              "libelleVariableCible": "ANNE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "idVariable": 3001,
+          "libelle": "lettre_ind__c",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "contact__c",
+          "typeRecodage": "NUMERO_EN_LETTRE",
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 3001,
+              "libelleSource": "lettre_ind__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 3000,
+              "libelleVariableCible": "LETTRE_IND",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 3001,
+              "libelleSource": "lettre_ind__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 3002,
+              "libelleVariableCible": "LETTRE_IND",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 0,
+        "totalPages": 2,
+        "totalElements": 6,
+        "size": 3
+      }
+    }
+  }
+}

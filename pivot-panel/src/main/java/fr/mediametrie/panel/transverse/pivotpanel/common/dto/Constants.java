@@ -1,6 +1,11 @@
 package fr.mediametrie.panel.transverse.pivotpanel.common.dto;
 
+import java.util.regex.Pattern;
+
 public class Constants {
+    public static final Pattern NUMBERED_VARIABLE_PATTERN = Pattern.compile("(.+)(\\d)$");
+    public static final Pattern PDR_VARIABLE_PATTERN = Pattern.compile("(.+)PDR$");
+    public static final  Pattern REP_VARIABLE_PATTERN = Pattern.compile("(.+)REP$");
     public static final String ENTITY_FOYER = "FOYER";
     public static final String ENTITY_INDIVIDU = "INDIVIDU";
     public static final String ENTITY_EQUIPEMENT = "EQUIPEMENT";

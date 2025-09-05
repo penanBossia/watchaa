@@ -1,0 +1,1 @@
+alter table event_publication alter column serialized_event clob not null;

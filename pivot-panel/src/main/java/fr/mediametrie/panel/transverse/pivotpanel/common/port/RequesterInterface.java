@@ -7,4 +7,5 @@ import java.util.List;
 public interface RequesterInterface {
 
     List<RDMVariableDto> getDataDictionaryBySource(String source, String vague);
+    List<RDMVariableDto> getFilteredDataDictionaryForSystems(String sourceSystem, String targetSystem);
 }

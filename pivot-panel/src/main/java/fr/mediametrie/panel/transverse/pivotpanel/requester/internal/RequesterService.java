@@ -47,25 +47,51 @@ public class RequesterService implements RequesterInterface {
         return allUpdatedRDMVariables;
     }
 
+    @Override
+    public List<RDMVariableDto> getFilteredDataDictionaryForSystems(String sourceSystem, String targetSystem) {
+        List<RDMVariableDto> sourceVariables = rdmCaller.callVariableForSystem(sourceSystem);
+        log.info("Liste des variables du system {} : {}", sourceSystem, sourceVariables);
+        // Extraction des variables source qui ont des liens avec le targetSystem
+        return extractSourceVariablesLinkToTargetSystem(sourceVariables, targetSystem);
+    }
+
 
     private void extractGFRAndAnimationVariables(List<RDMVariableDto> variableQuestionnaireDtos,
                                                                  List<RDMVariableDto> GFRVariableDtos,
                                                                  List<RDMVariableDto> ANIMATIONVariableDtos) {
         // parcours les variables questionnaire
         for (RDMVariableDto variableQuestionnaireDto : variableQuestionnaireDtos) {
-            Optional<OperationalLinksDto> oGFRLink = getOperationalLink(variableQuestionnaireDto, Constants.TYPE_SYSTEM_GFR);
-            oGFRLink.ifPresent(link -> {
-                RDMVariableDto GFRVariableDto =
-                        rdmVariableMapper.mapQuestionnaireToGFROrANIMATION(variableQuestionnaireDto, link);
-                GFRVariableDtos.add(GFRVariableDto);
-            });
+            // Toute varibale questionnaire sera MAJ en priorité avec son lien ANIMATION
             Optional<OperationalLinksDto> oANIMATIONLink = getOperationalLink(variableQuestionnaireDto, Constants.TYPE_SYSTEM_ANIMATION);
-            oANIMATIONLink.ifPresent(link -> {
+            if (oANIMATIONLink.isPresent()) {
+                OperationalLinksDto link = oANIMATIONLink.get();
                 RDMVariableDto ANIMATIONVariableDto =
-                        rdmVariableMapper.mapQuestionnaireToGFROrANIMATION(variableQuestionnaireDto, link);
+                        rdmVariableMapper.mapToLinkedVariable(variableQuestionnaireDto, link);
                 ANIMATIONVariableDtos.add(ANIMATIONVariableDto);
+            } else {
+                Optional<OperationalLinksDto> oGFRLink = getOperationalLink(variableQuestionnaireDto, Constants.TYPE_SYSTEM_GFR);
+                oGFRLink.ifPresent(link -> {
+                    RDMVariableDto GFRVariableDto =
+                            rdmVariableMapper.mapToLinkedVariable(variableQuestionnaireDto, link);
+                    GFRVariableDtos.add(GFRVariableDto);
+                });
+            }
+
+        }
+    }
+
+    private List<RDMVariableDto> extractSourceVariablesLinkToTargetSystem(List<RDMVariableDto> sourceVariables,
+                                                                          String targetSystem) {
+        List<RDMVariableDto> linkedVariables = new ArrayList<>();
+        for (RDMVariableDto sourceVariable : sourceVariables) {
+            Optional<OperationalLinksDto> oTargetLink = getOperationalLink(sourceVariable, targetSystem);
+            oTargetLink.ifPresent(link -> {
+                RDMVariableDto linkedVariable =
+                        rdmVariableMapper.mapToLinkedVariable(sourceVariable, link);
+                linkedVariables.add(linkedVariable);
             });
         }
+        return linkedVariables;
     }
 
     private Optional<OperationalLinksDto> getOperationalLink(RDMVariableDto variableDto, String targetSystem) {

@@ -32,6 +32,7 @@ public class PivotDto {
     }
 
     @Data
+    @NoArgsConstructor
     public static class PivotEquipementDto {
         private String id;
         private List<Variable> variables = new ArrayList<>();
@@ -40,6 +41,7 @@ public class PivotDto {
     @Data
     @AllArgsConstructor
     @EqualsAndHashCode
+    @NoArgsConstructor
     public static class Variable {
         private String field;
         private String value;

@@ -1,0 +1,187 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "libelleVague": {
+        "matches": ".*"
+      },
+      "typesSysteme": {
+        "matches": "QUESTIONNAIRE"
+      },
+      "withVariableOperationnelleLinks": {
+        "matches": "true"
+      },
+      "page": {
+        "equalTo": "1"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 3,
+          "idVariable": 4000,
+          "libelle": "CSP42",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 4000,
+              "libelleSource": "CSP42",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 4001,
+              "libelleVariableCible": "csp42__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 4000,
+              "libelleSource": "CSP42",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 4002,
+              "libelleVariableCible": "CSP42",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "idVariable": 5000,
+          "libelle": "NBTV_TOTAL",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "FOYER",
+          "typeRecodage": "DERNIERE_MODALITE_A_ZERO",
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": 1,
+              "libelle": null,
+              "numero": 1
+            },
+            {
+              "id": 2,
+              "libelle": null,
+              "numero": 2
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 5000,
+              "libelleSource": "NBTV_TOTAL",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 5001,
+              "libelleVariableCible": "nbtv_total__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 5000,
+              "libelleSource": "NBTV_TOTAL",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 5002,
+              "libelleVariableCible": "NBTV_TOTAL",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "idVariable": 6000,
+          "libelle": "VILLE",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "FOYER",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 6000,
+              "libelleSource": "VILLE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 6001,
+              "libelleVariableCible": "ville__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 6000,
+              "libelleSource": "VILLE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 6002,
+              "libelleVariableCible": "VILLE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 1,
+        "totalPages": 2,
+        "totalElements": 6,
+        "size": 3
+      }
+    }
+  }
+}

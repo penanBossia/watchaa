@@ -1,0 +1,135 @@
+[
+  {
+    "idFoyer": "9054511",
+    "idFoyerSF": null,
+    "idFoyerPanelisteSF": null,
+    "typePanel": null,
+    "variables": [
+      {
+        "field": "VILLE",
+        "value": "THIES",
+        "table": "FOYER",
+        "destination": "GFR"
+      },
+      {
+        "field": "NBTV_TOTAL",
+        "value": "3",
+        "table": "FOYER",
+        "destination": "GFR"
+      }
+    ],
+    "individus": [
+      {
+        "idIndividuSF": null,
+        "idIndividuPanelisteSF": null,
+        "paneliste": null,
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "1",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "B",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "ANNE",
+            "value": "1990",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          }
+        ]
+      },
+      {
+        "idIndividuSF": null,
+        "idIndividuPanelisteSF": null,
+        "paneliste": null,
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "2",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "C",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "ANNE",
+            "value": "1995",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "CSP42",
+            "value": "42",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          }
+        ]
+      }
+    ],
+    "equipements": []
+  },
+  {
+    "idFoyer": "5385243",
+    "idFoyerSF": null,
+    "idFoyerPanelisteSF": null,
+    "typePanel": null,
+    "variables": [
+      {
+        "field": "VILLE",
+        "value": "AMIENS",
+        "table": "FOYER",
+        "destination": "GFR"
+      },
+      {
+        "field": "NBTV_TOTAL",
+        "value": "1",
+        "table": "FOYER",
+        "destination": "GFR"
+      }
+    ],
+    "individus": [
+      {
+        "idIndividuSF": null,
+        "idIndividuPanelisteSF": null,
+        "paneliste": null,
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "1",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "A",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "ANNE",
+            "value": "1980",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          },
+          {
+            "field": "CSP42",
+            "value": "47",
+            "table": "INDIVIDU",
+            "destination": "GFR"
+          }
+        ]
+      }
+    ],
+    "equipements": []
+  }
+]

@@ -1,0 +1,33 @@
+package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.systemtranslation;
+
+import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
+import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.SystemTranslationContext;
+import lombok.RequiredArgsConstructor;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@Component
+@Order(10)
+@RequiredArgsConstructor
+public class GetVariablesFromRDMStep implements Handler<SystemTranslationContext> {
+
+    private final RequesterInterface requester;
+
+    @Override public boolean process(SystemTranslationContext request) {
+        String sourceSystem = request.getSourceSystem().name();
+        String targetSystem = request.getTargetSystem().name();
+        List<RDMVariableDto> rdmVariableDtoList = requester.getFilteredDataDictionaryForSystems(sourceSystem, targetSystem);
+        // creation de la map variable source Label -> target label
+        Map<String, String> labelsMap = rdmVariableDtoList.stream()
+                .collect(Collectors.toMap(RDMVariableDto::getSourceLabel, RDMVariableDto::getTargetLabel));
+        request.setLabelsMap(labelsMap);
+
+        return false;
+    }
+}

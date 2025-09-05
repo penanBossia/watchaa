@@ -33,7 +33,7 @@ public class SecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers(API_VERSION_PREFIX + TRANSLATOR_URI + "/**").hasRole("PIVOT_ADMIN")
+                        .requestMatchers(API_VERSION_PREFIX + TRANSLATOR_URI + "/**").hasAnyRole("PIVOT_ADMIN", "ROLE_ADMIN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(withDefaults())

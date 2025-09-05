@@ -1,34 +1,36 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotGPANEvent;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotPropertyDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotSFEvent;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeSystem;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.GPAN;
-import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.SALESFORCE;
-
-@Order(50)
+@Order(70)
 @Component
 public class ExtractEventsStep implements Handler<TranslationContext> {
 
     @Override
     public boolean process(TranslationContext request) {
 
-        final List<PivotDto> pivotListForGPAN = getAllPivotForDestination(request.getPivotDtoList(), GPAN);
-        final List<PivotDto> pivotListForSF = getAllPivotForDestination(request.getPivotDtoList(), SALESFORCE);
-        request.setPivotGPANEvent(new PivotGPANEvent(pivotListForGPAN));
+        final List<PivotDto> pivotListForGFR =
+                getAllPivotForDestination(request.getPivotDtoList(), TypeSystem.GFR.name());
+
+        final List<PivotDto> pivotListForSF =
+                getAllPivotForDestination(request.getPivotDtoList(), TypeSystem.ANIMATION.name());
+
+        request.setPivotGPANEvent(new PivotGPANEvent(pivotListForGFR));
         request.setPivotSFEvent(new PivotSFEvent(pivotListForSF));
         return false;
     }

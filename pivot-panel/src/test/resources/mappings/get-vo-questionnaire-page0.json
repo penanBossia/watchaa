@@ -1,0 +1,182 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "libelleVague": {
+        "matches": ".*"
+      },
+      "typesSysteme": {
+        "matches": "QUESTIONNAIRE"
+      },
+      "withVariableOperationnelleLinks": {
+        "matches": "true"
+      },
+      "page": {
+        "equalTo": "0"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 0,
+          "idVariable": 1000,
+          "libelle": "SEXE",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 1000,
+              "libelleSource": "SEXE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 1001,
+              "libelleVariableCible": "sexe__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 1000,
+              "libelleSource": "SEXE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 1002,
+              "libelleVariableCible": "SEXE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "idVariable": 2000,
+          "libelle": "ANNE",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 2000,
+              "libelleSource": "ANNE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 2001,
+              "libelleVariableCible": "anne__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 2000,
+              "libelleSource": "ANNE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 2002,
+              "libelleVariableCible": "ANNE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "idVariable": 3000,
+          "libelle": "LETTRE_IND",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": "NUMERO_EN_LETTRE",
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": null,
+              "idVariableSource": 3000,
+              "libelleSource": "LETTRE_IND",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 3001,
+              "libelleVariableCible": "lettre_ind__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": null,
+              "idVariableSource": 3000,
+              "libelleSource": "LETTRE_IND",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 3002,
+              "libelleVariableCible": "LETTRE_IND",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 0,
+        "totalPages": 2,
+        "totalElements": 6,
+        "size": 3
+      }
+    }
+  }
+}
