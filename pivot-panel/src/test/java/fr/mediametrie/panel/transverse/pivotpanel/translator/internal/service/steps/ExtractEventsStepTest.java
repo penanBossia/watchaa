@@ -25,7 +25,7 @@ class ExtractEventsStepTest {
         String[] row1 =  {"1SF", "1", "1","1", "1"};
         List<String[]> rows = new ArrayList<>();
         rows.add(row1);
-        final TranslationContext context = TestUtils.buildTranslationContext(headers, rows, Constants.FILE_LABEL_CAWI2);
+        final TranslationContext context = TestUtils.buildTranslationContext(headers, rows, Constants.FILE_LABEL_CAWI);
         final PivotDto pivotDto = new PivotDto();
         pivotDto.setVariables(List.of(new PivotDto.Variable("varGpan1", "1", "FOYER", Constants.TYPE_SYSTEM_GFR),
                 new PivotDto.Variable("varSF1", "1", "table1", Constants.TYPE_SYSTEM_ANIMATION)));

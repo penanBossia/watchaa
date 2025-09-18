@@ -33,7 +33,7 @@
     "jsonBody": {
       "content": [
         {
-          "id": 3,
+          "id": 4000,
           "idVariable": 4000,
           "libelle": "CSP42",
           "description": null,
@@ -55,7 +55,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 4001,
               "idVariableSource": 4000,
               "libelleSource": "CSP42",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -66,7 +66,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 4002,
               "idVariableSource": 4000,
               "libelleSource": "CSP42",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -79,7 +79,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5000,
           "idVariable": 5000,
           "libelle": "NBTV_TOTAL",
           "description": null,
@@ -106,7 +106,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 5001,
               "idVariableSource": 5000,
               "libelleSource": "NBTV_TOTAL",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -117,7 +117,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 5002,
               "idVariableSource": 5000,
               "libelleSource": "NBTV_TOTAL",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -130,7 +130,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6000,
           "idVariable": 6000,
           "libelle": "VILLE",
           "description": null,
@@ -152,7 +152,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 6001,
               "idVariableSource": 6000,
               "libelleSource": "VILLE",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -163,7 +163,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 6002,
               "idVariableSource": 6000,
               "libelleSource": "VILLE",
               "typeSystemeSource": "QUESTIONNAIRE",

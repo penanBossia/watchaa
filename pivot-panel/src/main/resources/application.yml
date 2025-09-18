@@ -39,7 +39,7 @@ pivot:
 
 requester:
   rdm:
-    base-url: https://referentiel-donnees-metier-dev.mediametrie.com/rdm-ws/v1
+    base-url: https://referentiel-donnees-metier-prep.mediametrie.com/rdm-ws/v1
     variable-operationnelle-url: ${requester.rdm.base-url}/variable-operationnelle
     username: user
     password: user

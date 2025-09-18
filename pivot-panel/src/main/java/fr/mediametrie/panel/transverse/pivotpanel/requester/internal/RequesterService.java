@@ -38,10 +38,12 @@ public class RequesterService implements RequesterInterface {
 
         // MAJ des targetEntityType des variables ANIMATION
         // Cette MAJ ne sera plus nécessaire lorsque RDM aura rajouté dans l'objet link le typeEntiteCible
-        List<RDMVariableDto> updateANIMATIONVariables = updateANIMATIONVariablesTargetEntityType(ANIMATIONVariableDtos);
-
+        if ( !ANIMATIONVariableDtos.isEmpty()) {
+            List<RDMVariableDto> updateANIMATIONVariables = updateANIMATIONVariablesTargetEntityType(ANIMATIONVariableDtos);
+            allUpdatedRDMVariables.addAll(updateANIMATIONVariables);
+        }
         allUpdatedRDMVariables.addAll(GFRVariableDtos);
-        allUpdatedRDMVariables.addAll(updateANIMATIONVariables);
+
 
         log.info("Liste des variables mise à jour : {}", allUpdatedRDMVariables);
         return allUpdatedRDMVariables;
@@ -105,7 +107,7 @@ public class RequesterService implements RequesterInterface {
         List<Integer> ids = ANIMATIONVariableDtos.stream().map(RDMVariableDto::getTargetVariableId).toList();
         Map<Integer, RDMVariableDto> variablesWithANIMATIONTargetMap =
                 rdmCaller.callVariableQuestionnaireApi(ids).stream()
-                        .collect(Collectors.toMap(RDMVariableDto::getIdVariable, Function.identity()));
+                        .collect(Collectors.toMap(RDMVariableDto::getId, Function.identity()));
 
         ANIMATIONVariableDtos.forEach(variableDto -> {
             RDMVariableDto variableDtoWithUpdatedTarget = variablesWithANIMATIONTargetMap.get(variableDto.getTargetVariableId());

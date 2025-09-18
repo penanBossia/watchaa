@@ -24,7 +24,7 @@ public class BuildCawiStep implements Handler<TranslationContext> {
     @Override
     public boolean process(TranslationContext request) {
 
-        if (!StringUtils.equals(request.getSource(), FILE_LABEL_CAWI2)) {
+        if (!StringUtils.equals(request.getSource(), FILE_LABEL_CAWI)) {
             return false;
         }
 

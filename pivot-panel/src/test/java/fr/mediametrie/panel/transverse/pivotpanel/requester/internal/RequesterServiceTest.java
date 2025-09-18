@@ -70,32 +70,32 @@ class RequesterServiceTest {
 
     private List<RDMVariableDto> getActualRDMVariables() {
         OperationalLinksDto link11 = OperationalLinksDto.builder()
-                .targetvariableId(11)
+                .targetVariableId(11)
                 .targetVariableLabel("VAR11")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
         OperationalLinksDto link12 = OperationalLinksDto.builder()
-                .targetvariableId(12)
+                .targetVariableId(12)
                 .targetVariableLabel("VAR12")
                 .targetSystem(TYPE_SYSTEM_ANIMATION)
                 .build();
         OperationalLinksDto link21 = OperationalLinksDto.builder()
-                .targetvariableId(21)
+                .targetVariableId(21)
                 .targetVariableLabel("VAR21")
                 .targetSystem(TYPE_SYSTEM_ANIMATION)
                 .build();
         OperationalLinksDto link31 = OperationalLinksDto.builder()
-                .targetvariableId(31)
+                .targetVariableId(31)
                 .targetVariableLabel("VAR31")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
         OperationalLinksDto link41 = OperationalLinksDto.builder()
-                .targetvariableId(41)
+                .targetVariableId(41)
                 .targetVariableLabel("VAR41")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
         OperationalLinksDto link42 = OperationalLinksDto.builder()
-                .targetvariableId(42)
+                .targetVariableId(42)
                 .targetVariableLabel("VAR42")
                 .targetSystem(TYPE_SYSTEM_ANIMATION)
                 .build();
@@ -104,10 +104,10 @@ class RequesterServiceTest {
         RDMVariableDto.RDMVariableDtoBuilder questionnaireVar3 = RDMVariableDto.builder();
         RDMVariableDto.RDMVariableDtoBuilder questionnaireVar4 = RDMVariableDto.builder();
 
-        questionnaireVar1.idVariable(1);
-        questionnaireVar2.idVariable(2);
-        questionnaireVar3.idVariable(3);
-        questionnaireVar4.idVariable(4);
+        questionnaireVar1.id(1).idVariable(1);
+        questionnaireVar2.id(2).idVariable(2);
+        questionnaireVar3.id(3).idVariable(3);
+        questionnaireVar4.id(4).idVariable(4);
         questionnaireVar1.operationalLinks(List.of(link11, link12));
         questionnaireVar2.operationalLinks(List.of(link21));
         questionnaireVar3.operationalLinks(List.of(link31));
@@ -122,9 +122,9 @@ class RequesterServiceTest {
         RDMVariableDto.RDMVariableDtoBuilder questionnaireVar21 = RDMVariableDto.builder();
         RDMVariableDto.RDMVariableDtoBuilder questionnaireVar42 = RDMVariableDto.builder();
 
-        questionnaireVar12.idVariable(12);
-        questionnaireVar21.idVariable(21);
-        questionnaireVar42.idVariable(42);
+        questionnaireVar12.id(12).idVariable(12);
+        questionnaireVar21.id(21).idVariable(21);
+        questionnaireVar42.id(42).idVariable(42);
 
         questionnaireVar12.sourceEntityType("foyer__c");
         questionnaireVar21.sourceEntityType("contact__c");
@@ -164,27 +164,27 @@ class RequesterServiceTest {
 
     private List<RDMVariableDto> getActualANIMATIONVariables() {
         OperationalLinksDto link11 = OperationalLinksDto.builder()
-                .targetvariableId(11)
+                .targetVariableId(11)
                 .targetVariableLabel("VAR11")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
         OperationalLinksDto link12 = OperationalLinksDto.builder()
-                .targetvariableId(12)
+                .targetVariableId(12)
                 .targetVariableLabel("VAR12")
                 .targetSystem(TYPE_SYSTEM_QUESTIONNAIRE)
                 .build();
         OperationalLinksDto link21 = OperationalLinksDto.builder()
-                .targetvariableId(21)
+                .targetVariableId(21)
                 .targetVariableLabel("VAR21")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
         OperationalLinksDto link31 = OperationalLinksDto.builder()
-                .targetvariableId(31)
+                .targetVariableId(31)
                 .targetVariableLabel("VAR31")
                 .targetSystem(TYPE_SYSTEM_QUESTIONNAIRE)
                 .build();
         OperationalLinksDto link41 = OperationalLinksDto.builder()
-                .targetvariableId(41)
+                .targetVariableId(41)
                 .targetVariableLabel("VAR41")
                 .targetSystem(TYPE_SYSTEM_GFR)
                 .build();
@@ -193,10 +193,10 @@ class RequesterServiceTest {
         RDMVariableDto.RDMVariableDtoBuilder varANIMATION3 = RDMVariableDto.builder();
         RDMVariableDto.RDMVariableDtoBuilder varANIMATION4 = RDMVariableDto.builder();
 
-        varANIMATION1.idVariable(1);
-        varANIMATION2.idVariable(2);
-        varANIMATION3.idVariable(3);
-        varANIMATION4.idVariable(4);
+        varANIMATION1.id(1).idVariable(1);
+        varANIMATION2.id(2).idVariable(2);
+        varANIMATION3.id(3).idVariable(3);
+        varANIMATION4.id(4).idVariable(4);
         varANIMATION1.operationalLinks(List.of(link11, link12));
         varANIMATION2.operationalLinks(List.of(link21));
         varANIMATION3.operationalLinks(List.of(link31));

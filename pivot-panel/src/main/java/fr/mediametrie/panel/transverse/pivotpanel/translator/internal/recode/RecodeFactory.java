@@ -9,7 +9,8 @@ public class RecodeFactory {
     private static final Map<RecodeType, Recode> recodes = Map.of(
             RecodeType.DERNIERE_MODALITE_A_ZERO, new LastModalityToZeroRecode(),
             RecodeType.NUMERO_EN_LETTRE, new NumberToLetterRecode(),
-            RecodeType.PANEL, new PanelRecode()
+            RecodeType.PANEL, new PanelRecode(),
+            RecodeType.NO_RECODE, new NoRecode()
     );
 
 

@@ -33,7 +33,7 @@ public class FetchDataDictionaryStepTest {
         context.setVague("2021T1");
 
         List<RDMVariableDto> dataDictionaries = List.of(
-                RDMVariableDto.builder().id("1").targetSystem(Constants.TYPE_SYSTEM_GFR).build()
+                RDMVariableDto.builder().id(1).targetSystem(Constants.TYPE_SYSTEM_GFR).build()
         );
         when(requesterInterface.getDataDictionaryBySource(anyString(), anyString())).thenReturn(dataDictionaries);
 

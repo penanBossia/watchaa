@@ -15,7 +15,7 @@ import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI1;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI;
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.PDR_VARIABLE_PATTERN;
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.REP_VARIABLE_PATTERN;
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.PDR_COLUMN;
@@ -28,7 +28,7 @@ public class BuildCatiSpecificIndividualsStep implements Handler<TranslationCont
     @Override
     public boolean process(TranslationContext request) {
 
-        if (!StringUtils.equals(FILE_LABEL_CATI1, request.getSource())) {
+        if (!StringUtils.equals(FILE_LABEL_CATI, request.getSource())) {
             return false;
         }
 

@@ -32,7 +32,7 @@
     "jsonBody": {
       "content": [
         {
-          "id": 0,
+          "id": 1001,
           "idVariable": 1001,
           "libelle": "sexe__c",
           "description": null,
@@ -54,7 +54,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 1000,
               "idVariableSource": 1001,
               "libelleSource": "sexe__c",
               "typeSystemeSource": "ANIMATION",
@@ -65,7 +65,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 1002,
               "idVariableSource": 1001,
               "libelleSource": "sexe__c",
               "typeSystemeSource": "ANIMATION",
@@ -78,7 +78,7 @@
           ]
         },
         {
-          "id": 1,
+          "id": 2001,
           "idVariable": 2001,
           "libelle": "anne__c",
           "description": null,
@@ -100,7 +100,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 2000,
               "idVariableSource": 2001,
               "libelleSource": "anne__c",
               "typeSystemeSource": "ANIMATION",
@@ -111,7 +111,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 2002,
               "idVariableSource": 2001,
               "libelleSource": "anne__c",
               "typeSystemeSource": "ANIMATION",
@@ -124,7 +124,7 @@
           ]
         },
         {
-          "id": 2,
+          "id": 3001,
           "idVariable": 3001,
           "libelle": "lettre_ind__c",
           "description": null,
@@ -146,7 +146,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 3000,
               "idVariableSource": 3001,
               "libelleSource": "lettre_ind__c",
               "typeSystemeSource": "ANIMATION",
@@ -157,7 +157,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 3002,
               "idVariableSource": 3001,
               "libelleSource": "lettre_ind__c",
               "typeSystemeSource": "ANIMATION",

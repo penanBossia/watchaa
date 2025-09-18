@@ -27,7 +27,7 @@ public class BuildCawiStepTest {
         String[] row1 =  {"1SF", "1", "1","1", "1"};
         List<String[]> rows = new ArrayList<>();
         rows.add(row1);
-        final TranslationContext context = TestUtils.buildTranslationContext(headers, rows, FILE_LABEL_CAWI2);
+        final TranslationContext context = TestUtils.buildTranslationContext(headers, rows, FILE_LABEL_CAWI);
         final PivotDto expected = new PivotDto();
         expected.setVariables(List.of(new PivotDto.Variable("varGFR1", "1", ENTITY_FOYER, TYPE_SYSTEM_GFR),
                 new PivotDto.Variable("varSF1", "1", "table1", TYPE_SYSTEM_ANIMATION)));

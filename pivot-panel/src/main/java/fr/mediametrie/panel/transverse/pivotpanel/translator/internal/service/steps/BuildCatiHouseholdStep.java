@@ -18,7 +18,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.ENTITY_FOYER;
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI1;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI;
 
 @Component
 @Order(30)
@@ -28,7 +28,7 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
     public boolean process(TranslationContext request) {
 
         String source = request.getSource();
-        if (!FILE_LABEL_CATI1.equals(source)) {
+        if (!FILE_LABEL_CATI.equals(source)) {
             return false;
         }
         List<String[]> rows = request.getCsvFileDto().rows();
@@ -51,16 +51,18 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
 
     private Map<String, Map<String, String>> filterEmptyColumns(String[] headers, List<String[]> rows) {
         Map<String, Map<String, String>> columnMap = new HashMap<>();
-        rows.forEach(row -> {
-            final String idFoyer = row[0];
-            Map<String, String> variablesMap = new HashMap<>();
-            for (int i = 0; i < headers.length - 1; i++) {
-                if (Objects.nonNull(row[i])) {
-                    variablesMap.put(headers[i], row[i]);
-                }
-            }
-            columnMap.put(idFoyer, variablesMap);
-        });
+        rows.stream()
+                .filter(row -> Strings.isNotBlank(row[0]))
+                .forEach(row -> {
+                    final String idFoyer = row[0];
+                    Map<String, String> variablesMap = new HashMap<>();
+                    for (int i = 0; i < headers.length - 1; i++) {
+                        if (Objects.nonNull(row[i]) && Strings.isNotBlank(row[i])) {
+                            variablesMap.put(headers[i], row[i]);
+                        }
+                    }
+                    columnMap.put(idFoyer, variablesMap);
+                });
         return columnMap;
     }
 
@@ -75,7 +77,7 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
         return pivotDto;
     }
 
-    private PivotDto fillHouseholdData(PivotDto pivotDto, Map<String, String> foyerData, Map<String, RDMVariableDto> variableMap) {
+    private void fillHouseholdData(PivotDto pivotDto, Map<String, String> foyerData, Map<String, RDMVariableDto> variableMap) {
         for (String columnName : foyerData.keySet()) {
 
             if (Objects.nonNull(variableMap.get(columnName)) && variableMap.get(columnName).getSourceEntityType().equals(ENTITY_FOYER)) {
@@ -92,6 +94,5 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
                 }
             }
         }
-        return pivotDto;
     }
 }

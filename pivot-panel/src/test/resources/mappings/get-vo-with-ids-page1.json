@@ -32,7 +32,7 @@
     "jsonBody": {
       "content": [
         {
-          "id": 3,
+          "id": 4001,
           "idVariable": 4001,
           "libelle": "csp42pdr__c",
           "description": null,
@@ -54,7 +54,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 4000,
               "idVariableSource": 4001,
               "libelleSource": "csp42pdr__c",
               "typeSystemeSource": "ANIMATION",
@@ -65,7 +65,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 4002,
               "idVariableSource": 4001,
               "libelleSource": "csp42pdr__c",
               "typeSystemeSource": "ANIMATION",
@@ -78,7 +78,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5001,
           "idVariable": 5001,
           "libelle": "nbtv_total__c",
           "description": null,
@@ -100,7 +100,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 5000,
               "idVariableSource": 5001,
               "libelleSource": "nbtv_total__c",
               "typeSystemeSource": "ANIMATION",
@@ -111,7 +111,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 5002,
               "idVariableSource": 5001,
               "libelleSource": "nbtv_total__c",
               "typeSystemeSource": "ANIMATION",
@@ -124,7 +124,7 @@
           ]
         },
         {
-          "id": 5,
+          "id": 6001,
           "idVariable": 6001,
           "libelle": "ville__c",
           "description": null,
@@ -146,7 +146,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 6000,
               "idVariableSource": 6001,
               "libelleSource": "ville__c",
               "typeSystemeSource": "ANIMATION",
@@ -157,7 +157,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 6002,
               "idVariableSource": 6001,
               "libelleSource": "ville__c",
               "typeSystemeSource": "ANIMATION",

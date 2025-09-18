@@ -13,7 +13,7 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class RDMVariableDto {
 
-    private String id;
+    private int id;
     private int idVariable;
     @JsonProperty("libelle")
     private String sourceLabel;

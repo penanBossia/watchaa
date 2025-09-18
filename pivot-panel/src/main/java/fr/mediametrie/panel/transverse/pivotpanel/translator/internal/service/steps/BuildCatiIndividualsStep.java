@@ -14,7 +14,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.regex.Matcher;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI1;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI;
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.NUMBERED_VARIABLE_PATTERN;
 
 @Order(40)
@@ -25,7 +25,7 @@ public class BuildCatiIndividualsStep implements Handler<TranslationContext> {
     public boolean process(TranslationContext request) {
 
         String source = request.getSource();
-        if (!FILE_LABEL_CATI1.equals(source)) {
+        if (!FILE_LABEL_CATI.equals(source)) {
             return false;
         }
         Map<String, RDMVariableDto> variableMap = request.getVariableMap();

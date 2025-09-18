@@ -30,7 +30,7 @@
     "jsonBody": {
       "content": [
         {
-          "id": 3,
+          "id": 4001,
           "idVariable": 4001,
           "libelle": "csp42__c",
           "description": null,
@@ -52,7 +52,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 4000,
               "idVariableSource": 4001,
               "libelleSource": "csp42__c",
               "typeSystemeSource": "ANIMATION",
@@ -63,7 +63,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 4002,
               "idVariableSource": 4001,
               "libelleSource": "csp42__c",
               "typeSystemeSource": "ANIMATION",
@@ -76,7 +76,7 @@
           ]
         },
         {
-          "id": 4,
+          "id": 5001,
           "idVariable": 5001,
           "libelle": "nbtv_total__c",
           "description": null,
@@ -103,7 +103,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 5000,
               "idVariableSource": 5001,
               "libelleSource": "nbtv_total__c",
               "typeSystemeSource": "ANIMATION",
@@ -114,7 +114,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 5002,
               "idVariableSource": 5001,
               "libelleSource": "nbtv_total__c",
               "typeSystemeSource": "ANIMATION",

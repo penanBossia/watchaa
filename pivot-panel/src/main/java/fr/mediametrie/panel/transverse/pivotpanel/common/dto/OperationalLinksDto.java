@@ -11,7 +11,7 @@ import lombok.Data;
 public class OperationalLinksDto {
     private int id;
     @JsonProperty("idVariableCible")
-    private int targetvariableId;
+    private int targetVariableId;
     @JsonProperty("libelleVariableCible")
     private String targetVariableLabel;
     @JsonProperty("typeSystemeCible")

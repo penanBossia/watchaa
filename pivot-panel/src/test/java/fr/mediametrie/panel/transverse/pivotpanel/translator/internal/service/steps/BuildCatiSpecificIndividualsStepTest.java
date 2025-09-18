@@ -10,7 +10,6 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -35,7 +34,7 @@ public class BuildCatiSpecificIndividualsStepTest {
                 "varREP", "3",
                 "xarPDR", "5");
         Map<String, Map<String, String>> dataMap = Map.of("1", foyerMap);
-        final TranslationContext context = TestUtils.buildTranslationContext(FILE_LABEL_CATI1, dataMap);
+        final TranslationContext context = TestUtils.buildTranslationContext(FILE_LABEL_CATI, dataMap);
         final PivotDto pivotDto = new PivotDto();
         pivotDto.setIdFoyer("1");
         pivotDto.setIndividus(List.of(new PivotDto.PivotIndividuDto(), new PivotDto.PivotIndividuDto()));

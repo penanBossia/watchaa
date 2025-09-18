@@ -33,7 +33,7 @@
     "jsonBody": {
       "content": [
         {
-          "id": 0,
+          "id": 1000,
           "idVariable": 1000,
           "libelle": "SEXE",
           "description": null,
@@ -55,7 +55,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 1001,
               "idVariableSource": 1000,
               "libelleSource": "SEXE",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -66,7 +66,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 1002,
               "idVariableSource": 1000,
               "libelleSource": "SEXE",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -79,7 +79,7 @@
           ]
         },
         {
-          "id": 1,
+          "id": 2000,
           "idVariable": 2000,
           "libelle": "ANNE",
           "description": null,
@@ -101,7 +101,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 2001,
               "idVariableSource": 2000,
               "libelleSource": "ANNE",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -112,7 +112,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 2002,
               "idVariableSource": 2000,
               "libelleSource": "ANNE",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -125,7 +125,7 @@
           ]
         },
         {
-          "id": 2,
+          "id": 3000,
           "idVariable": 3000,
           "libelle": "LETTRE_IND",
           "description": null,
@@ -147,7 +147,7 @@
           "vagues": null,
           "variableOperationnelleLinks": [
             {
-              "id": null,
+              "id": 3001,
               "idVariableSource": 3000,
               "libelleSource": "LETTRE_IND",
               "typeSystemeSource": "QUESTIONNAIRE",
@@ -158,7 +158,7 @@
               "fin": null
             },
             {
-              "id": null,
+              "id": 3002,
               "idVariableSource": 3000,
               "libelleSource": "LETTRE_IND",
               "typeSystemeSource": "QUESTIONNAIRE",

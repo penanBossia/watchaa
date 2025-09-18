@@ -11,9 +11,9 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-public class DefaultRecodeTest {
+public class NoRecodeTest {
 
-    private final DefaultRecode defaultRecode = new DefaultRecode();
+    private final NoRecode noRecode = new NoRecode();
 
     public static Stream<Arguments> provideRecodeParameters() {
         return Stream.of(
@@ -40,7 +40,7 @@ public class DefaultRecodeTest {
     void recode_shouldReturnInputValue( String inputValue, List<ModalityDto> modalities
     ){
 
-        String result = defaultRecode.recode(inputValue, modalities);
+        String result = noRecode.recode(inputValue, modalities);
         assertEquals(inputValue, result, "The recode method should return the input value unchanged");
 
     }

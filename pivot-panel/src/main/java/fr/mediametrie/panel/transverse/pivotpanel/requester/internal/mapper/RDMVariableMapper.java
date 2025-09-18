@@ -11,7 +11,7 @@ public interface RDMVariableMapper {
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "idVariable", ignore = true)
     @Mapping(target = "operationalLinks", ignore = true)
-    @Mapping(target = "targetVariableId", source = "link.targetvariableId")
+    @Mapping(target = "targetVariableId", source = "link.targetVariableId")
     @Mapping(target = "targetSystem", source = "link.targetSystem")
     @Mapping(target = "targetLabel", source = "link.targetVariableLabel")
     @Mapping(target = "targetEntityType", source = "variableDto.sourceEntityType")

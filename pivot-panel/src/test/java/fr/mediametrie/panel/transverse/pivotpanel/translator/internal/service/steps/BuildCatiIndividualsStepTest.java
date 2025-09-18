@@ -35,7 +35,7 @@ public class BuildCatiIndividualsStepTest {
                 "tar1", "1",
                 "tar2", "2");
         Map<String, Map<String, String>> dataMap = Map.of("1", foyerMap);
-        final TranslationContext context = TestUtils.buildTranslationContext( FILE_LABEL_CATI1, dataMap);
+        final TranslationContext context = TestUtils.buildTranslationContext(FILE_LABEL_CATI, dataMap);
         final PivotDto pivotDto = new PivotDto();
         pivotDto.setIdFoyer("1");
         pivotDto.setIndividus(List.of(new PivotDto.PivotIndividuDto(), new PivotDto.PivotIndividuDto()));
@@ -53,11 +53,11 @@ public class BuildCatiIndividualsStepTest {
         final boolean alt = buildCatiIndividualsStep.process(context);
 
         PivotDto actual = context.getPivotDtoList().getFirst();
-
+        Assertions.assertFalse(alt);
         assertThat(actual.getVariables().containsAll(expected.getVariables())).isTrue();
         assertThat(actual.getIndividus().getFirst().getVariables().containsAll(expected.getIndividus().getFirst().getVariables())).isTrue();
         Assertions.assertEquals(actual.getIndividus().getFirst().getVariables().size(), expected.getIndividus().getFirst().getVariables().size());
-        Assertions.assertEquals(actual.getIndividus().size(),2);
+        Assertions.assertEquals(2, actual.getIndividus().size());
         assertThat(actual.getIndividus().getLast().getVariables().containsAll(expected.getIndividus().getLast().getVariables())).isTrue();
         Assertions.assertEquals(actual.getIndividus().getLast().getVariables().size(), expected.getIndividus().getLast().getVariables().size());
 
