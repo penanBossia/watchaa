@@ -56,7 +56,7 @@ public class BuildCatiHouseholdStep implements Handler<TranslationContext> {
                 .forEach(row -> {
                     final String idFoyer = row[0];
                     Map<String, String> variablesMap = new HashMap<>();
-                    for (int i = 0; i < headers.length - 1; i++) {
+                    for (int i = 0; i < headers.length; i++) {
                         if (Objects.nonNull(row[i]) && Strings.isNotBlank(row[i])) {
                             variablesMap.put(headers[i], row[i]);
                         }

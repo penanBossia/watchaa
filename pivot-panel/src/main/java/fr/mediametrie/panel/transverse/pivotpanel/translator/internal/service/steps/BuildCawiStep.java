@@ -51,7 +51,7 @@ public class BuildCawiStep implements Handler<TranslationContext> {
     }
 
     private void fillData(String[] row, String[] headers, PivotDto pivotDto, Map<String, RDMVariableDto> variableMap) {
-        for (int i = 0; i < headers.length; i++) {
+        for (int i = 0; i < headers.length && i < row.length; i++) {
             String columName = headers[i];
             if (Objects.nonNull(variableMap.get(columName)) && List.of(ENTITY_FOYER, ENTITY_INDIVIDU)
                     .contains(variableMap.get(columName).getSourceEntityType())) {

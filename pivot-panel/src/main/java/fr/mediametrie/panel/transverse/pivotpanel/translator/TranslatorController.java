@@ -13,7 +13,6 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -22,7 +21,7 @@ import java.util.List;
 
 
 import static fr.mediametrie.panel.transverse.pivotpanel.common.ModuleConstants.*;
-import static org.springframework.http.MediaType.APPLICATION_JSON;
+import static org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 @RequiredArgsConstructor
@@ -62,6 +61,19 @@ public class TranslatorController {
             @ApiResponse(responseCode = "200", description = MESSAGE_200),
             @ApiResponse(responseCode = "400", description = MESSAGE_400)
     })
+
+    @PostMapping(value = TRANSLATOR_FILES_TRANSFORM_URI, consumes = MULTIPART_FORM_DATA_VALUE, produces = APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> transformFile(@RequestParam("file") MultipartFile file, @RequestParam("source") String source) {
+
+        ResponseDto dto = translatorService.translate(file, source);
+        return ResponseEntity.ok().body(dto);
+    }
+
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = MESSAGE_200),
+            @ApiResponse(responseCode = "400", description = MESSAGE_400)
+    })
+
     @PostMapping(value = TRANSLATOR_ANIMATION_PIVOT, consumes = APPLICATION_JSON_VALUE)
     public ResponseEntity<?> processIncomingPivotsFromSF(@RequestBody List<PivotDto> pivotDtoList) {
 

@@ -1,5 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.common.dto;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,6 +15,7 @@ import java.util.List;
 public class ResponseDto {
 
     private List<ControlDto> controlDtoList;
+    @JsonIgnore
     private List<PivotDto> pivotDtoList;
     private PivotGPANEvent pivotGPANEvent;
     private PivotSFEvent pivotSFEvent;

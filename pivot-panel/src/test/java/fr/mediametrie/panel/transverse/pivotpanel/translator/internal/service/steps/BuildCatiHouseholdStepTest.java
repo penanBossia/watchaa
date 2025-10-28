@@ -23,7 +23,7 @@ public class BuildCatiHouseholdStepTest {
     @Test
     void shoudlBuildCatiHouseholdStep() {
         String[] headers = {"IDPANELISTE","NPF", "test", "toto", "tata", "titi"};
-        String[] row1 =  {"1", "2", "1","1", "1"};
+        String[] row1 =  {"1", "2", "1","1", "1", "1"};
         List<String[]> rows = new ArrayList<>();
         rows.add(row1);
         final TranslationContext context = TestUtils.buildTranslationContext(headers, rows, FILE_LABEL_CATI);
