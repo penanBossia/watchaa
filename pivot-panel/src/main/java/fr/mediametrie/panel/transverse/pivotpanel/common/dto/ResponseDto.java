@@ -17,6 +17,6 @@ public class ResponseDto {
     private List<ControlDto> controlDtoList;
     @JsonIgnore
     private List<PivotDto> pivotDtoList;
-    private PivotGPANEvent pivotGPANEvent;
-    private PivotSFEvent pivotSFEvent;
+    private PivotGFREvent pivotGFREvent;
+    private PivotANIMATIONEvent pivotANIMATIONEvent;
 }

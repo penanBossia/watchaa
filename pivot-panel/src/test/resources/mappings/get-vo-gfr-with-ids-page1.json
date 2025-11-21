@@ -1,0 +1,97 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "ids": {
+        "equalTo": "1002",
+        "equalTo": "2002",
+        "equalTo": "3002",
+        "equalTo": "4002",
+        "equalTo": "5002",
+        "equalTo": "6002",
+        "equalTo": "7002",
+        "equalTo": "8002",
+        "equalTo": "9002"
+      },
+      "page": {
+        "equalTo": "1"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 4002,
+          "idVariable": 4002,
+          "libelle": "CSP42",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "individu",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "GFR",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        },
+        {
+          "id": 5002,
+          "idVariable": 5002,
+          "libelle": "NB_TV_TOTAL",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "equipement",
+          "typeRecodage": "DERNIERE_MODALITE_A_ZERO",
+          "recodageNull": null,
+          "typeSysteme": "GFR",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        },
+        {
+          "id": 6002,
+          "idVariable": 6002,
+          "libelle": "VILLE",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "foyer",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "GFR",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        }
+      ],
+      "page": {
+        "number": 1,
+        "totalPages": 3,
+        "totalElements": 9,
+        "size": 3
+      }
+    }
+  }
+}

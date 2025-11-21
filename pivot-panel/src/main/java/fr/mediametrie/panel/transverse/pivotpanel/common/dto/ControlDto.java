@@ -6,15 +6,19 @@ import lombok.Data;
 
 @Data
 public class ControlDto {
-    @CsvBindByName(column = "CONTROLE_TYPE")
+    @CsvBindByName(column = "CONTROL_TYPE")
     @CsvBindByPosition(position = 0)
-    private TypeControl type;
+    private ControlType type;
+
+    @CsvBindByName(column = "CONTROL_LEVEL")
+    @CsvBindByPosition(position = 1)
+    private ControlLevel level;
 
     @CsvBindByName(column = "VARIABLE")
-    @CsvBindByPosition(position = 1)
+    @CsvBindByPosition(position = 2)
     private String variable;
 
     @CsvBindByName(column = "MESSAGE")
-    @CsvBindByPosition(position = 2)
+    @CsvBindByPosition(position = 3)
     private String message;
 }

@@ -2,9 +2,9 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service;
 
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Chainable;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ResponseDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeSystem;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.TranslatorInterface;
-import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ResponseDto;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.SystemTranslationContext;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import lombok.RequiredArgsConstructor;
@@ -18,7 +18,6 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TranslationService implements TranslatorInterface {
-
     /**
      * First step of the translation process
      */
@@ -27,15 +26,15 @@ public class TranslationService implements TranslatorInterface {
 
     @Override
     @Transactional
-    public ResponseDto translate(MultipartFile file, String source) {
+    public ResponseDto formTranslate(MultipartFile file, String source) {
 
         TranslationContext context = initContext(file, source);
         translationChain.process(context);
 
         return ResponseDto.builder()
                 .pivotDtoList(context.getPivotDtoList())
-                .pivotGPANEvent(context.getPivotGPANEvent())
-                .pivotSFEvent(context.getPivotSFEvent())
+                .pivotGFREvent(context.getPivotGFREvent())
+                .pivotANIMATIONEvent(context.getPivotANIMATIONEvent())
                 .controlDtoList(context.getControlDtoList())
                 .build();
     }
@@ -49,7 +48,8 @@ public class TranslationService implements TranslatorInterface {
 
     /**
      * Initialize the context
-     * @param file CSV file from Voxco
+     *
+     * @param file   CSV file from Voxco
      * @param source Source of the file (CATI, CAWI, ...)
      * @return TranslationContext
      */
@@ -64,13 +64,14 @@ public class TranslationService implements TranslatorInterface {
 
     /**
      * Initialize the system translation context
+     *
      * @param sourcePivots pivots list from the source system
-     * @param source system source type (ANIMATION, GFR, ...)
-     * @param target system target type (ANIMATION, GFR, ...)
+     * @param source       system source type (ANIMATION, GFR, ...)
+     * @param target       system target type (ANIMATION, GFR, ...)
      * @return TranslationContext
      */
     private SystemTranslationContext initSystemTranslationContext(List<PivotDto> sourcePivots,
-                                                            TypeSystem source, TypeSystem target) {
+                                                                  TypeSystem source, TypeSystem target) {
         SystemTranslationContext context = new SystemTranslationContext();
         context.setSourcePivots(sourcePivots);
         context.setSourceSystem(source);

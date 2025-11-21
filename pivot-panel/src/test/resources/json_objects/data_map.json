@@ -1,0 +1,22 @@
+{
+  "9054511": {
+    "SEXE1": "1",
+    "SEXE2": "2",
+    "NPF": "2",
+    "ANNE1": "1990",
+    "ANNE2": "1995",
+    "IDPANELISTE": "9054511",
+    "NBTV_TOTAL": "2",
+    "VILLE": "THIES",
+    "PDR": "2"
+  },
+  "5385243": {
+    "SEXE1": "1",
+    "NPF": "1",
+    "ANNE1": "1980",
+    "IDPANELISTE": "5385243",
+    "NBTV_TOTAL": "1",
+    "VILLE": "AMIENS",
+    "PDR": "1"
+  }
+}

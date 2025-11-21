@@ -1,0 +1,154 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "libelleVague": {
+        "matches": ".*"
+      },
+      "typesSysteme": {
+        "matches": "QUESTIONNAIRE"
+      },
+      "withVariableOperationnelleLinks": {
+        "matches": "true"
+      },
+      "page": {
+        "equalTo": "2"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 7000,
+          "idVariable": 7000,
+          "libelle": "NJPRESEN_IND",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 7001,
+              "idVariableSource": 7000,
+              "libelleSource": "NJPRESEN_IND",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 7001,
+              "libelleVariableCible": "njpresen_ind__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 8000,
+          "idVariable": 8000,
+          "libelle": "AGE_FIN_ETUDE",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": "PAS_DE_RECODAGE",
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": 1,
+              "libelle": null,
+              "numero": 1
+            },
+            {
+              "id": 2,
+              "libelle": null,
+              "numero": 2
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 8001,
+              "idVariableSource": 8000,
+              "libelleSource": "AGE_FIN_ETUDE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 8001,
+              "libelleVariableCible": "age_fin_etude__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 9000,
+          "idVariable": 9000,
+          "libelle": "ECOLE",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "FOYER",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 9001,
+              "idVariableSource": 9000,
+              "libelleSource": "ECOLE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 9001,
+              "libelleVariableCible": "ecole__c",
+              "typeSystemeCible": "ANIMATION",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 2,
+        "totalPages": 4,
+        "totalElements": 12,
+        "size": 3
+      }
+    }
+  }
+}

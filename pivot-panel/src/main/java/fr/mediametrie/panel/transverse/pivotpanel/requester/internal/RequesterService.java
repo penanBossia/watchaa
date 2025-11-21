@@ -27,7 +27,7 @@ public class RequesterService implements RequesterInterface {
 
         // 1. Recupération des variables questionnaire
         List<RDMVariableDto> variableQuestionnaireDtos = rdmCaller.callVariableQuestionnaireApi(source, vague);
-        log.info("Liste des variables questionnaire de RDM : {}", variableQuestionnaireDtos);
+        log.debug("Liste des variables questionnaire de RDM : {}", variableQuestionnaireDtos);
 
         List<RDMVariableDto> allUpdatedRDMVariables = new ArrayList<>(); // Liste des variables GFR et ANIMATION mise à jour
         List<RDMVariableDto> GFRVariableDtos = new ArrayList<>(); // Liste des variables GFR MAJ
@@ -39,22 +39,24 @@ public class RequesterService implements RequesterInterface {
         // MAJ des targetEntityType des variables ANIMATION
         // Cette MAJ ne sera plus nécessaire lorsque RDM aura rajouté dans l'objet link le typeEntiteCible
         if ( !ANIMATIONVariableDtos.isEmpty()) {
-            List<RDMVariableDto> updateANIMATIONVariables = updateANIMATIONVariablesTargetEntityType(ANIMATIONVariableDtos);
-            allUpdatedRDMVariables.addAll(updateANIMATIONVariables);
+            updateVariablesWithTargetEntityType(ANIMATIONVariableDtos);
+            allUpdatedRDMVariables.addAll(ANIMATIONVariableDtos);
         }
         allUpdatedRDMVariables.addAll(GFRVariableDtos);
-
-
-        log.info("Liste des variables mise à jour : {}", allUpdatedRDMVariables);
+        log.debug("Liste des variables mise à jour : {}", allUpdatedRDMVariables);
         return allUpdatedRDMVariables;
     }
 
     @Override
     public List<RDMVariableDto> getFilteredDataDictionaryForSystems(String sourceSystem, String targetSystem) {
         List<RDMVariableDto> sourceVariables = rdmCaller.callVariableForSystem(sourceSystem);
-        log.info("Liste des variables du system {} : {}", sourceSystem, sourceVariables);
+        log.debug("Liste des variables du system {} : {}", sourceSystem, sourceVariables);
         // Extraction des variables source qui ont des liens avec le targetSystem
-        return extractSourceVariablesLinkToTargetSystem(sourceVariables, targetSystem);
+        List<RDMVariableDto> updatedVariables = getVariablesUpdatedWithTargetSystemLink(sourceVariables, targetSystem);
+        if (!updatedVariables.isEmpty()) {
+            updateVariablesWithTargetEntityType(updatedVariables);
+        }
+        return updatedVariables;
     }
 
 
@@ -78,22 +80,20 @@ public class RequesterService implements RequesterInterface {
                     GFRVariableDtos.add(GFRVariableDto);
                 });
             }
-
         }
     }
 
-    private List<RDMVariableDto> extractSourceVariablesLinkToTargetSystem(List<RDMVariableDto> sourceVariables,
-                                                                          String targetSystem) {
-        List<RDMVariableDto> linkedVariables = new ArrayList<>();
-        for (RDMVariableDto sourceVariable : sourceVariables) {
+    private List<RDMVariableDto> getVariablesUpdatedWithTargetSystemLink(List<RDMVariableDto> variablesToUpdate,
+                                                                         String targetSystem) {
+        List<RDMVariableDto> updatedVariableWithLinkList = new ArrayList<>();
+        for (RDMVariableDto sourceVariable : variablesToUpdate) {
             Optional<OperationalLinksDto> oTargetLink = getOperationalLink(sourceVariable, targetSystem);
             oTargetLink.ifPresent(link -> {
-                RDMVariableDto linkedVariable =
-                        rdmVariableMapper.mapToLinkedVariable(sourceVariable, link);
-                linkedVariables.add(linkedVariable);
+                RDMVariableDto updatedVariableWithLink = rdmVariableMapper.mapToLinkedVariable(sourceVariable, link);
+                updatedVariableWithLinkList.add(updatedVariableWithLink);
             });
         }
-        return linkedVariables;
+        return updatedVariableWithLinkList;
     }
 
     private Optional<OperationalLinksDto> getOperationalLink(RDMVariableDto variableDto, String targetSystem) {
@@ -102,20 +102,17 @@ public class RequesterService implements RequesterInterface {
                 .findFirst();
     }
 
-    private List<RDMVariableDto> updateANIMATIONVariablesTargetEntityType(List<RDMVariableDto> ANIMATIONVariableDtos) {
-        List<RDMVariableDto> updatedANIMATIONVariableDtos = new ArrayList<>();
-        List<Integer> ids = ANIMATIONVariableDtos.stream().map(RDMVariableDto::getTargetVariableId).toList();
-        Map<Integer, RDMVariableDto> variablesWithANIMATIONTargetMap =
+    private void updateVariablesWithTargetEntityType(List<RDMVariableDto> variablesToUpdate) {
+        List<Integer> ids = variablesToUpdate.stream().map(RDMVariableDto::getTargetVariableId).toList();
+        Map<Integer, RDMVariableDto> variablesWithEntityTypeMap =
                 rdmCaller.callVariableQuestionnaireApi(ids).stream()
                         .collect(Collectors.toMap(RDMVariableDto::getId, Function.identity()));
 
-        ANIMATIONVariableDtos.forEach(variableDto -> {
-            RDMVariableDto variableDtoWithUpdatedTarget = variablesWithANIMATIONTargetMap.get(variableDto.getTargetVariableId());
+        variablesToUpdate.forEach(variableDto -> {
+            RDMVariableDto variableDtoWithUpdatedTarget = variablesWithEntityTypeMap.get(variableDto.getTargetVariableId());
             if (Objects.nonNull(variableDtoWithUpdatedTarget)) {
                 variableDto.setTargetEntityType(variableDtoWithUpdatedTarget.getSourceEntityType());
-                updatedANIMATIONVariableDtos.add(variableDto);
             }
         });
-        return updatedANIMATIONVariableDtos;
     }
 }

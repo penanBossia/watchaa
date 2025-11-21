@@ -1,0 +1,184 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "ids": {
+        "equalTo": "1001",
+        "equalTo": "2001",
+        "equalTo": "3001",
+        "equalTo": "7001",
+        "equalTo": "8001",
+        "equalTo": "9001",
+        "equalTo": "7001",
+        "equalTo": "8001",
+        "equalTo": "9001"
+      },
+      "page": {
+        "equalTo": "2"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 7001,
+          "idVariable": 7001,
+          "libelle": "njpresen_ind__c",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "contact__c",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 7000,
+              "idVariableSource": 7001,
+              "libelleSource": "njpresen_ind__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 7000,
+              "libelleVariableCible": "NJPRESEN_IND",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": 7002,
+              "idVariableSource": 7001,
+              "libelleSource": "njpresen_ind__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 7002,
+              "libelleVariableCible": "NJPRESEN_IND",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 8001,
+          "idVariable": 8001,
+          "libelle": "age_fin_etude__c",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "foyer__c",
+          "typeRecodage": "DERNIERE_MODALITE_A_ZERO",
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 8000,
+              "idVariableSource": 8001,
+              "libelleSource": "age_fin_etude__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 8000,
+              "libelleVariableCible": "AGE_FIN_ETUDE",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": 8002,
+              "idVariableSource": 8001,
+              "libelleSource": "age_fin_etude__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 8002,
+              "libelleVariableCible": "AGE_FIN_ETUDE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 9001,
+          "idVariable": 9001,
+          "libelle": "ecole__c",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "foyer__c",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 9000,
+              "idVariableSource": 9001,
+              "libelleSource": "ecole__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 9000,
+              "libelleVariableCible": "ECOLE",
+              "typeSystemeCible": "QUESTIONNAIRE",
+              "debut": null,
+              "fin": null
+            },
+            {
+              "id": 9002,
+              "idVariableSource": 9001,
+              "libelleSource": "ecole__c",
+              "typeSystemeSource": "ANIMATION",
+              "idVariableCible": 9002,
+              "libelleVariableCible": "ECOLE",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 2,
+        "totalPages": 3,
+        "totalElements": 9,
+        "size": 3
+      }
+    }
+  }
+}

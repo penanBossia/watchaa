@@ -1,0 +1,75 @@
+[
+  {
+    "idFoyer": "1",
+    "idFoyerSF": null,
+    "objects": [
+      {
+        "id": null,
+        "table": "FOYER",
+        "variables": [
+          {
+            "field": "varGFR1",
+            "value": "test_value",
+            "destination": "GFR"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "table": "table1",
+        "variables": [
+          {
+            "field": "varSF1",
+            "value": "tata_value",
+            "destination": "ANIMATION"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "table": "table2",
+        "variables": [
+          {
+            "field": "varSF2",
+            "value": "titi_pdr_value",
+            "destination": "ANIMATION"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "table": "table2",
+        "variables": [
+          {
+            "field": "varSF2",
+            "value": "titi_rep_value",
+            "destination": "ANIMATION"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "table": "INDIVIDU",
+        "variables": [
+          {
+            "field": "varGFR2",
+            "value": "toto1_value",
+            "destination": "GFR"
+          }
+        ]
+      },
+      {
+        "id": null,
+        "table": "INDIVIDU",
+        "variables": [
+          {
+            "field": "varGFR2",
+            "value": "toto2_value",
+            "destination": "GFR"
+          }
+        ]
+      }
+    ]
+  }
+]
+	

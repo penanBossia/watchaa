@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface TranslatorInterface {
 
-    ResponseDto translate(MultipartFile file, String source);
+    ResponseDto formTranslate(MultipartFile file, String source);
 
     List<PivotDto> systemTranslate(List<PivotDto> sourcePivots, TypeSystem sourceSystem, TypeSystem targetSystem);
 }

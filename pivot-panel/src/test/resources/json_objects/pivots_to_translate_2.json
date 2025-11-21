@@ -1,0 +1,42 @@
+[
+  {
+    "idFoyer": "1",
+    "idFoyerSF": "idFoyerSF",
+    "objects": [
+      {
+        "id": "idTable1",
+        "table": "table1",
+        "variables": [
+          {
+            "field": "varSF1",
+            "value": "tata_value"
+          },
+          {
+            "field": "varSF3",
+            "value": "toto_value"
+          }
+        ]
+      },
+      {
+        "id": "idTable2",
+        "table": "table2",
+        "variables": [
+          {
+            "field": "varSF2",
+            "value": "titi_value"
+          }
+        ]
+      },
+      {
+        "id": "idTable3",
+        "table": "table3",
+        "variables": [
+          {
+            "field": "varSF4",
+            "value": "tutu_value"
+          }
+        ]
+      }
+    ]
+  }
+]

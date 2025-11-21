@@ -5,6 +5,6 @@ batchDeliveryPipeline(
     projectName: "pivot-panel",
     monoRepo: true,
     typeApp: "apiJava",
-    agentLabel: "arm64"
-
+    agentLabel: "arm64",
+    sonarExclusions: '**/dto/*'
 )

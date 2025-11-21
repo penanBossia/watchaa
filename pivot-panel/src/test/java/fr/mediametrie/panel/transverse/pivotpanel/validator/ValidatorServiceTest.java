@@ -11,6 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CATI;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.FILE_LABEL_CAWI;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @ApplicationModuleTest
@@ -21,65 +23,50 @@ public class ValidatorServiceTest {
 
 
     @Test
-    void testValidate_Missing_IDPANELISTE() {
+    void testValidateMissingIDPANELISTE() {
         Set<String> rdmVariables = Set.of("VAR");
         List<String[]> rows = new ArrayList<>();
         rows.add(new String[]{"1", "2"});
         CSVFileDto file = new CSVFileDto(new String[]{"VAR1", "VAR2"}, rows);
 
-        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
+        List<ControlDto> controlDtoList = validatorService.validate(FILE_LABEL_CATI, file, rdmVariables);
 
-        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable IDPANELISTE n'existe pas dans le CSV");
+        assertThat(controlDtoList.stream().map(ControlDto::getMessage)).containsExactly("La variable IDPANELISTE n'existe pas dans le CSV");
     }
 
     @Test
-    void testValidate_AllVariablesExist() {
+    void testValidateMissingIDCONTACT() {
+        Set<String> rdmVariables = Set.of("VAR");
+        List<String[]> rows = new ArrayList<>();
+        rows.add(new String[]{"1", "2"});
+        CSVFileDto file = new CSVFileDto(new String[]{"VAR1", "VAR2"}, rows);
+
+        List<ControlDto> controlDtoList = validatorService.validate(FILE_LABEL_CAWI, file, rdmVariables);
+
+        assertThat(controlDtoList.stream().map(ControlDto::getMessage)).containsExactly("La variable IDCONTACT n'existe pas dans le CSV");
+    }
+
+    @Test
+    void testValidateAllVariablesExist() {
         Set<String> rdmVariables = Set.of("VAR");
         List<String[]> rows = new ArrayList<>();
         rows.add(new String[]{"1", "2", "3"});
         CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE","VAR1", "VAR2"}, rows);
 
-        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
+        List<ControlDto> controlDtoList = validatorService.validate(FILE_LABEL_CATI, file, rdmVariables);
 
-        assertThat(controlDtos).isEmpty();
+        assertThat(controlDtoList).isEmpty();
     }
 
     @Test
-    void testValidate_VariablesMissingInRDM() {
+    void testValidateVariablesMissingInRDM() {
         Set<String> rdmVariables = Set.of("VAR");
         List<String[]> rows = new ArrayList<>();
         rows.add(new String[]{"1", "2", "3"});
         CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE","VAR1", "VAR2", "TAR3"}, rows);
 
-        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
+        List<ControlDto> controlDtoList = validatorService.validate(FILE_LABEL_CATI, file, rdmVariables);
 
-        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable TAR présente dans le CSV, n'existe pas dans RDM");
-    }
-
-    @Test
-    void testValidate_VariablesMissingInCSV() {
-        Set<String> rdmVariables = Set.of("VAR", "TAR");
-        List<String[]> rows = new ArrayList<>();
-        rows.add(new String[]{"1", "2", "3"});
-        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE", "VAR1", "VAR2"}, rows);
-
-        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
-
-        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactly("La variable TAR présente dans RDM, n'existe pas dans le CSV");
-    }
-
-    @Test
-    void testValidate_VariablesMissingInBoth() {
-        Set<String> rdmVariables = Set.of("VAR", "XAR");
-        List<String[]> rows = new ArrayList<>();
-        rows.add(new String[]{"1", "2", "3"});
-        CSVFileDto file = new CSVFileDto(new String[]{"IDPANELISTE", "VAR1", "TAR3"}, rows);
-
-        List<ControlDto> controlDtos = validatorService.validate(file, rdmVariables);
-
-        assertThat(controlDtos.stream().map(ControlDto::getMessage)).containsExactlyInAnyOrder(
-                "La variable TAR présente dans le CSV, n'existe pas dans RDM",
-                "La variable XAR présente dans RDM, n'existe pas dans le CSV"
-        );
+        assertThat(controlDtoList.stream().map(ControlDto::getMessage)).containsExactly("La variable TAR présente dans le CSV, n'existe pas dans RDM");
     }
 }

@@ -1,0 +1,44 @@
+{
+  "source": "CATI",
+  "pivotDtoList": [
+    {
+      "idFoyer": "1",
+      "idFoyerSF": null,
+      "objects": [
+        {
+          "id": null,
+          "table": "FOYER",
+          "variables": [
+            {
+              "field": "varGFR1",
+              "value": "test_value",
+              "destination": "GFR"
+            }
+          ]
+        },
+        {
+          "id": null,
+          "table": "INDIVIDU",
+          "variables": [
+            {
+              "field": "varGFR2",
+              "value": "toto1_value",
+              "destination": "GFR"
+            }
+          ]
+        },
+        {
+          "id": null,
+          "table": "INDIVIDU",
+          "variables": [
+            {
+              "field": "varGFR2",
+              "value": "toto2_value",
+              "destination": "GFR"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

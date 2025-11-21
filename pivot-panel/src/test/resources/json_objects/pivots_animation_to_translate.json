@@ -1,0 +1,105 @@
+[
+  {
+    "idFoyer": "9054511",
+    "idFoyerSF": "9054511_idFoyerSF",
+    "objects": [
+      {
+        "id": "9054511_foyer__c",
+        "table": "foyer__c",
+        "variables": [
+          {
+            "field": "ville__c",
+            "value": "THIES"
+          },
+          {
+            "field": "nbtv_total__c",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "9054511_contact__c_1",
+        "table": "contact__c",
+        "variables": [
+          {
+            "field": "sexe__c",
+            "value": "1"
+          },
+          {
+            "field": "lettre_ind__c",
+            "value": "B",
+            "destination": "ANIMATION"
+          },
+          {
+            "field": "anne__c",
+            "value": "1990"
+          }
+        ]
+      },
+      {
+        "id": "9054511_contact__c_2",
+        "table": "contact__c",
+        "variables": [
+          {
+            "field": "sexe__c",
+            "value": "2"
+          },
+          {
+            "field": "lettre_ind__c",
+            "value": "C"
+          },
+          {
+            "field": "anne__c",
+            "value": "1995"
+          },
+          {
+            "field": "csp42__c",
+            "value": "42"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "idFoyer": "5385243",
+    "idFoyerSF": "5385243_idFoyerSF",
+    "objects": [
+      {
+        "id": "5385243_foyer__c",
+        "table": "foyer__c",
+        "variables": [
+          {
+            "field": "ville__c",
+            "value": "AMIENS"
+          },
+          {
+            "field": "nbtv_total__c",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "5385243_contact__c_1",
+        "table": "contact__c",
+        "variables": [
+          {
+            "field": "sexe__c",
+            "value": "1"
+          },
+          {
+            "field": "lettre_ind__c",
+            "value": "A"
+          },
+          {
+            "field": "anne__c",
+            "value": "1980"
+          },
+          {
+            "field": "csp42__c",
+            "value": "47"
+          }
+        ]
+      }
+    ]
+  }
+]

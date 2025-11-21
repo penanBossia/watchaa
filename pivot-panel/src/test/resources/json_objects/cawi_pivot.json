@@ -1,0 +1,35 @@
+[
+  {
+    "idFoyer": null,
+    "idFoyerSF": null,
+    "objects": [
+      {
+        "id": "idContact",
+        "table": "table3",
+        "variables": [
+          {
+            "field": "varSF3",
+            "value": "tar_value",
+            "destination": "ANIMATION"
+          },
+          {
+            "field": "xarSF4",
+            "value": "xar_value",
+            "destination": "ANIMATION"
+          }
+        ]
+      },
+      {
+        "id": "idContact",
+        "table": "FOYER",
+        "variables": [
+          {
+            "field": "varGFR3",
+            "value": "var_value",
+            "destination": "GFR"
+          }
+        ]
+      }
+    ]
+  }
+]

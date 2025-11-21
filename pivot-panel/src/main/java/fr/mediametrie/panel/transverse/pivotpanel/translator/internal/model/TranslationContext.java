@@ -17,11 +17,10 @@ public class TranslationContext {
     private CSVFileDto csvFileDto;
     private String source;
     private String vague;
-    private Map<String, RDMVariableDto> variableMap;
+    private Map<String, RDMVariableDto> rdmDictionnaryMap;
     private List<ControlDto> controlDtoList = new ArrayList<>();
     private List<PivotDto> pivotDtoList = new ArrayList<>();
-    private PivotGPANEvent pivotGPANEvent;
-    private PivotSFEvent pivotSFEvent;
+    private PivotGFREvent pivotGFREvent;
+    private PivotANIMATIONEvent pivotANIMATIONEvent;
     private Map<String, Map<String,String>> dataMap;
-
 }

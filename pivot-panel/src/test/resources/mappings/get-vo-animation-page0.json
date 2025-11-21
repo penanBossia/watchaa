@@ -63,11 +63,11 @@
               "fin": null
             },
             {
-              "id": 1001,
-              "idVariableSource": 1002,
+              "id": 1002,
+              "idVariableSource": 1001,
               "libelleSource": "SEXE",
               "typeSystemeSource": "ANIMATION",
-              "idVariableCible": 1001,
+              "idVariableCible": 1002,
               "libelleVariableCible": "SEXE",
               "typeSystemeCible": "GFR",
               "debut": null,
@@ -170,8 +170,8 @@
       ],
       "page": {
         "number": 0,
-        "totalPages": 2,
-        "totalElements": 6,
+        "totalPages": 3,
+        "totalElements": 9,
         "size": 3
       }
     }

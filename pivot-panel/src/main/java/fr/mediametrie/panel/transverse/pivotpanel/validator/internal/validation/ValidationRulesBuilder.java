@@ -17,10 +17,12 @@ import java.util.Set;
 @RequiredArgsConstructor
 public class ValidationRulesBuilder {
 
+    public static final String SOURCE = "source";
     public static final String CSV_FILE = "csvFile";
     public static final String RDM_VARIABLES = "rdmVariables";
     public static final String CONTROLES = "controles";
-    public static final String IDPANELISTE = "IDPANELISTE";
+    public static final String ID_PANELISTE = "IDPANELISTE";
+    public static final String ID_CONTACT = "IDCONTACT";
 
     private final List<ValidationRule> validationRules;
     private final Facts facts = new Facts();
@@ -31,7 +33,8 @@ public class ValidationRulesBuilder {
         return new ValidationRulesBuilder(validationRules);
     }
 
-    public ValidationRulesBuilder withFacts(CSVFileDto file, Set<String> rdmVariables, List<ControlDto> controlDtos) {
+    public ValidationRulesBuilder withFacts(String source, CSVFileDto file, Set<String> rdmVariables, List<ControlDto> controlDtos) {
+        facts.put(SOURCE, source);
         facts.put(CSV_FILE, file);
         facts.put(RDM_VARIABLES, rdmVariables);
         facts.put(CONTROLES, controlDtos);

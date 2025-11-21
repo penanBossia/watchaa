@@ -1,0 +1,142 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "libelleVague": {
+        "matches": ".*"
+      },
+      "typesSysteme": {
+        "matches": "QUESTIONNAIRE"
+      },
+      "withVariableOperationnelleLinks": {
+        "matches": "true"
+      },
+      "page": {
+        "equalTo": "3"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 10000,
+          "idVariable": 10000,
+          "libelle": "ACTIVITE_IND",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 10001,
+              "idVariableSource": 10000,
+              "libelleSource": "ACTIVITE_IND",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 10001,
+              "libelleVariableCible": "activiteInd",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 1100,
+          "idVariable": 1100,
+          "libelle": "GRADE",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "INDIVIDU",
+          "typeRecodage": "PAS_DE_RECODAGE",
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 1101,
+              "idVariableSource": 1100,
+              "libelleSource": "GRADE",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 1101,
+              "libelleVariableCible": "grade",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        },
+        {
+          "id": 1200,
+          "idVariable": 1200,
+          "libelle": "SAISPROFCF",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "FOYER",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "QUESTIONNAIRE",
+          "debut": null,
+          "fin": null,
+          "modalites": [
+            {
+              "id": null,
+              "libelle": null,
+              "numero": null
+            }
+          ],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": [
+            {
+              "id": 1201,
+              "idVariableSource": 1200,
+              "libelleSource": "SAISPROFCF",
+              "typeSystemeSource": "QUESTIONNAIRE",
+              "idVariableCible": 1201,
+              "libelleVariableCible": "saisieProFcp",
+              "typeSystemeCible": "GFR",
+              "debut": null,
+              "fin": null
+            }
+          ]
+        }
+      ],
+      "page": {
+        "number": 3,
+        "totalPages": 4,
+        "totalElements": 12,
+        "size": 3
+      }
+    }
+  }
+}

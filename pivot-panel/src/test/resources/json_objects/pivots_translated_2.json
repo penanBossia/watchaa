@@ -1,0 +1,48 @@
+[
+  {
+    "idFoyer": "1",
+    "idFoyerSF": "idFoyerSF",
+    "objects": [
+      {
+        "id": "idTable1",
+        "table": "foyer",
+        "variables": [
+          {
+            "field": "varGPAN1",
+            "value": "tata_value"
+          }
+        ]
+      },
+      {
+        "id": "idTable1",
+        "table": "equipement",
+        "variables": [
+          {
+            "field": "varGPAN3",
+            "value": "toto_value"
+          }
+        ]
+      },
+      {
+        "id": "idTable2",
+        "table": "individu",
+        "variables": [
+          {
+            "field": "varGPAN2",
+            "value": "titi_value"
+          }
+        ]
+      },
+      {
+        "id": "idTable3",
+        "table": "individu",
+        "variables": [
+          {
+            "field": "varGPAN4",
+            "value": "tutu_value"
+          }
+        ]
+      }
+    ]
+  }
+]

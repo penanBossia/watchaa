@@ -1,0 +1,97 @@
+{
+  "request": {
+    "urlPathPattern": "/rdm-ws/v1/variable-operationnelle",
+    "method": "GET",
+    "queryParameters": {
+      "ids": {
+        "equalTo": "1002",
+        "equalTo": "2002",
+        "equalTo": "3002",
+        "equalTo": "7002",
+        "equalTo": "8002",
+        "equalTo": "9002",
+        "equalTo": "7002",
+        "equalTo": "8002",
+        "equalTo": "9002"
+      },
+      "page": {
+        "equalTo": "2"
+      },
+      "size": {
+        "equalTo": "3"
+      }
+    },
+    "headers": {
+      "Accept": {
+        "equalTo": "application/json"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "content": [
+        {
+          "id": 7002,
+          "idVariable": 7002,
+          "libelle": "NJPRESEN_IND",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "individu",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        },
+        {
+          "id": 8002,
+          "idVariable": 8002,
+          "libelle": "AGE_FIN_ETUDE",
+          "description": null,
+          "format": "ENTIER",
+          "typeEntite": "foyer",
+          "typeRecodage": "DERNIERE_MODALITE_A_ZERO",
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        },
+        {
+          "id": 9002,
+          "idVariable": 9002,
+          "libelle": "ECOLE",
+          "description": null,
+          "format": "STRING",
+          "typeEntite": "foyer",
+          "typeRecodage": null,
+          "recodageNull": null,
+          "typeSysteme": "ANIMATION",
+          "debut": null,
+          "fin": null,
+          "modalites": [],
+          "fichiers": null,
+          "vagues": null,
+          "variableOperationnelleLinks": []
+        }
+      ],
+      "page": {
+        "number": 2,
+        "totalPages": 3,
+        "totalElements": 9,
+        "size": 3
+      }
+    }
+  }
+}

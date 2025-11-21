@@ -127,8 +127,8 @@
           ]
         },
         {
-          "id": 5,
-          "idVariable": 6000,
+          "id": 6001,
+          "idVariable": 6001,
           "libelle": "ville__c",
           "description": null,
           "format": "STRING",
@@ -175,8 +175,8 @@
       ],
       "page": {
         "number": 1,
-        "totalPages": 2,
-        "totalElements": 6,
+        "totalPages": 3,
+        "totalElements": 9,
         "size": 3
       }
     }

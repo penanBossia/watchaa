@@ -1,0 +1,116 @@
+[
+  {
+    "idFoyer": "9054511",
+    "idFoyerSF": "9054511_idFoyerSF",
+    "objects": [
+      {
+        "id": "9054511_foyer__c",
+        "table": "foyer",
+        "variables": [
+          {
+            "field": "VILLE",
+            "value": "THIES"
+          }
+        ]
+      },
+      {
+        "id": "9054511_foyer__c",
+        "table": "equipement",
+        "variables": [
+          {
+            "field": "NBTV_TOTAL",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "9054511_contact__c_1",
+        "table": "individu",
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "1"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "B"
+          },
+          {
+            "field": "ANNE",
+            "value": "1990"
+          }
+        ]
+      },
+      {
+        "id": "9054511_contact__c_2",
+        "table": "individu",
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "2"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "C"
+          },
+          {
+            "field": "ANNE",
+            "value": "1995"
+          },
+          {
+            "field": "CSP42",
+            "value": "42"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "idFoyer": "5385243",
+    "idFoyerSF": "5385243_idFoyerSF",
+    "objects": [
+      {
+        "id": "5385243_foyer__c",
+        "table": "foyer",
+        "variables": [
+          {
+            "field": "VILLE",
+            "value": "AMIENS"
+          }
+        ]
+      },
+      {
+        "id": "5385243_foyer__c",
+        "table": "equipement",
+        "variables": [
+          {
+            "field": "NBTV_TOTAL",
+            "value": "1"
+          }
+        ]
+      },
+      {
+        "id": "5385243_contact__c_1",
+        "table": "individu",
+        "variables": [
+          {
+            "field": "SEXE",
+            "value": "1"
+          },
+          {
+            "field": "LETTRE_IND",
+            "value": "A"
+          },
+          {
+            "field": "ANNE",
+            "value": "1980"
+          },
+          {
+            "field": "CSP42",
+            "value": "47"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -20,15 +20,16 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeControl.FILE;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlType.FILE;
+import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlLevel.WARNING;
 import static fr.mediametrie.panel.transverse.pivotpanel.validator.internal.validation.ValidationRulesBuilder.*;
 
 @Slf4j
-@Rule(priority = 10, name = "CSV Column Validation", description = "Vérification des colonnes du CSV")
+@Rule(priority = 20, name = "CSV Column Validation", description = "Vérification des colonnes du CSV")
 @Component
 public class CSVHeadersRule extends ValidationRule {
 
-    private final List<String> exclusions = List.of(IDPANELISTE, "NPF", "PDR", "IND_AIP");
+    private final List<String> exclusions = List.of(ID_PANELISTE, ID_CONTACT, "NPF", "PDR", "IND_AIP");
 
     @Condition
     @Override
@@ -49,16 +50,12 @@ public class CSVHeadersRule extends ValidationRule {
         Set<String> headers = getFilteredCsvFileHeaders(file);
 
         List<String> intersection = CollectionUtils.intersection(headers, rdmVariables).stream().toList();
-
-        Collection<String> notExistsInCSV = CollectionUtils.disjunction(intersection, rdmVariables);
         Collection<String> notExistsInRDM = CollectionUtils.disjunction(intersection, headers);
-
         controlDtos.addAll(notExistsInRDM.stream()
-                .map(var -> createControle(FILE,"La variable " + var + " présente dans le CSV, n'existe pas dans RDM", var))
-                .toList());
-
-        controlDtos.addAll(notExistsInCSV.stream()
-                .map(var -> createControle(FILE,"La variable " + var + " présente dans RDM, n'existe pas dans le CSV", var))
+                .map(csvVar ->
+                        createControl(FILE,
+                        WARNING,
+                        "La variable " + csvVar + " présente dans le CSV, n'existe pas dans RDM", csvVar))
                 .toList());
 
         facts.put(CONTROLES, controlDtos);

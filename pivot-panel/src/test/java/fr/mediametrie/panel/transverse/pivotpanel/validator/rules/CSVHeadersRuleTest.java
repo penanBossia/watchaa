@@ -13,6 +13,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -37,15 +38,19 @@ public class CSVHeadersRuleTest {
     void testThen(Facts facts, String controlMessage) {
         csvHeadersRule.then(facts);
         List<ControlDto> controlDtos = facts.get(CONTROLES);
-        assertThat(controlDtos).hasSize(1);
-        ControlDto controlDto = controlDtos.getFirst();
-        assertThat(controlDto.getMessage()).isEqualTo(controlMessage);
+        if (Objects.nonNull(controlMessage)) {
+            assertThat(controlDtos).hasSize(1);
+            ControlDto controlDto = controlDtos.getFirst();
+            assertThat(controlDto.getMessage()).isEqualTo(controlMessage);
+        } else {
+            assertThat(controlDtos).isEmpty();
+        }
     }
 
     private Stream<Arguments> provideFactsForThen() {
         return Stream.of(
                 Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "PDR"},
-                        Set.of("IDFOYER", "XLR")), "La variable XLR présente dans RDM, n'existe pas dans le CSV"),
+                        Set.of("IDFOYER", "XLR")), null),
                 Arguments.of(createFacts(new String[]{"idPaneliste", "idFoyer", "VAR"},
                         Set.of("IDFOYER")), "La variable VAR présente dans le CSV, n'existe pas dans RDM")
         );

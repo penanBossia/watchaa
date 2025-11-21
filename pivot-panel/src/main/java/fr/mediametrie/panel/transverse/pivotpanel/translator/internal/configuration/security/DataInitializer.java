@@ -20,7 +20,7 @@ public class DataInitializer {
 
     @Bean
     public CommandLineRunner initUsers() {
-        log.info("Initializing users");
+        log.debug("Initializing users");
         return args -> userProperties.getUsers().forEach(userProp -> {
             User user = new User();
             user.setUsername(userProp.getUsername());

@@ -1,0 +1,44 @@
+{
+  "source": "CATI",
+  "pivotDtoList": [
+    {
+      "idFoyer": "1",
+      "idFoyerSF": null,
+      "objects": [
+        {
+          "id": null,
+          "table": "table1",
+          "variables": [
+            {
+              "field": "varSF1",
+              "value": "tata_value",
+              "destination": "ANIMATION"
+            }
+          ]
+        },
+        {
+          "id": null,
+          "table": "table2",
+          "variables": [
+            {
+              "field": "varSF2",
+              "value": "titi_pdr_value",
+              "destination": "ANIMATION"
+            }
+          ]
+        },
+        {
+          "id": null,
+          "table": "table2",
+          "variables": [
+            {
+              "field": "varSF2",
+              "value": "titi_rep_value",
+              "destination": "ANIMATION"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

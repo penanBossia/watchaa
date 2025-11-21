@@ -8,5 +8,5 @@ import java.util.Set;
 
 public interface ValidatorInterface {
 
-    List<ControlDto> validate(CSVFileDto file, Set<String> rdmVariables);
+    List<ControlDto> validate(String source, CSVFileDto file, Set<String> rdmVariables);
 }

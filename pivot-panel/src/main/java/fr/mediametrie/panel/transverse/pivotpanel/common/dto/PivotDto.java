@@ -1,51 +1,52 @@
 package fr.mediametrie.panel.transverse.pivotpanel.common.dto;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Data
+
+@AllArgsConstructor
+@EqualsAndHashCode
+@Getter
 @NoArgsConstructor
+@Setter
+@ToString
 public class PivotDto {
     private String idFoyer;
     private String idFoyerSF;
-    private String idFoyerPanelisteSF;
-    private String typePanel;
-    private List<Variable> variables = new ArrayList<>();
-    private List<PivotIndividuDto> individus = new ArrayList<>();
-    private List<PivotEquipementDto> equipements = new ArrayList<>();
+    private List<PivotObject> objects = new ArrayList<>();
 
 
-
-    @Data
-    @NoArgsConstructor
-    public static class PivotIndividuDto {
-        private String idIndividuSF;
-        private String idIndividuPanelisteSF;
-        private Boolean paneliste;
-        private List<Variable> variables = new ArrayList<>();
-
-    }
-
-    @Data
-    @NoArgsConstructor
-    public static class PivotEquipementDto {
-        private String id;
-        private List<Variable> variables = new ArrayList<>();
-    }
-
-    @Data
     @AllArgsConstructor
     @EqualsAndHashCode
+    @Getter
     @NoArgsConstructor
+    @Setter
+    @ToString
+    public static class PivotObject {
+        private String id;
+        private String table;
+        private List<Variable> variables;
+    }
+
+
+    @AllArgsConstructor
+    @EqualsAndHashCode
+    @Getter
+    @NoArgsConstructor
+    @Setter
+    @ToString
     public static class Variable {
         private String field;
         private String value;
-        private String table;
+        @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
         private String destination;
+
+        public Variable(String field, String value) {
+            this.field = field;
+            this.value = value;
+        }
     }
 }

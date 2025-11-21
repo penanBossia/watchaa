@@ -2,6 +2,7 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import fr.mediametrie.panel.transverse.pivotpanel.TestUtils;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -47,15 +48,19 @@ class TranslatorControllerTest {
     }
 
     public static Stream<Arguments> createTestParamsFileHeadersErrors() {
-        return Stream.of(Arguments.of("EXPORT_CATI1_25V2_CONTROL-IDPANELISTE.csv", """
-                        CONTROLE_TYPE;VARIABLE;MESSAGE
-                        FILE;IDPANELISTE;La variable IDPANELISTE n'existe pas dans le CSV
+        return Stream.of(
+                Arguments.of("EXPORT_CATI1_25V2_CONTROL-IDPANELISTE.csv", "CATI", """
+                        CONTROL_TYPE;CONTROL_LEVEL;VARIABLE;MESSAGE
+                        FILE;ERROR;IDPANELISTE;La variable IDPANELISTE n'existe pas dans le CSV
                         """),
-                Arguments.of("EXPORT_CATI1_25V2_CONTROL-HEADERS.csv", """
-                        CONTROLE_TYPE;VARIABLE;MESSAGE
-                        FILE;ACT;La variable ACT présente dans le CSV, n'existe pas dans RDM
-                        FILE;LIEN;La variable LIEN présente dans le CSV, n'existe pas dans RDM
-                        FILE;LETTRE_IND;La variable LETTRE_IND présente dans RDM, n'existe pas dans le CSV
+                Arguments.of("EXPORT_CAWI_25V2_CONTROL-IDCONTACT.csv", "CAWI", """
+                        CONTROL_TYPE;CONTROL_LEVEL;VARIABLE;MESSAGE
+                        FILE;ERROR;IDCONTACT;La variable IDCONTACT n'existe pas dans le CSV
+                        """),
+                Arguments.of("EXPORT_CATI1_25V2_CONTROL-HEADERS.csv", "CATI", """
+                        CONTROL_TYPE;CONTROL_LEVEL;VARIABLE;MESSAGE
+                        FILE;WARNING;ACT;La variable ACT présente dans le CSV, n'existe pas dans RDM
+                        FILE;WARNING;LIEN;La variable LIEN présente dans le CSV, n'existe pas dans RDM
                         """)
         );
     }
@@ -88,12 +93,12 @@ class TranslatorControllerTest {
     @ParameterizedTest
     @MethodSource("createTestParamsFileHeadersErrors")
     @WithMockUser(username = "test", roles = "ADMIN")
-    void itShouldProcessFileWithHeadersErrors(String filename, String controlsContent) throws Exception {
+    void itShouldProcessFileWithHeadersErrors(String filename, String source, String controlsContent) throws Exception {
 
         mockMvc.perform(MockMvcRequestBuilders
                 .multipart("/api/v1/translator/files/process")
                 .file(createMultipartFile(filename, "text/csv"))
-                .contentType("multipart/form-data").param("source", "CATI"))
+                .contentType("multipart/form-data").param("source", source))
                 .andExpect(status().isPartialContent())
                 .andExpect(header().string("Content-Type", "text/csv;charset=UTF-8"))
                 .andExpect(header().string("Content-Disposition", "attachment; filename=\"controls.csv\""))
@@ -102,24 +107,39 @@ class TranslatorControllerTest {
 
     @Test
     @WithMockUser(username = "test", roles = "ADMIN")
-    void itShouldProcessOkFile() throws Exception {
+    void itShouldProcessOkCATIFile() throws Exception {
 
         mockMvc.perform(MockMvcRequestBuilders
                 .multipart("/api/v1/translator/files/process")
                 .file(createMultipartFile("EXPORT_CATI1_25V2_OK.csv", "text/csv"))
-                .contentType("multipart/form-data").param("source", "CATI1"))
+                .contentType("multipart/form-data").param("source", "CATI"))
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Type", "text/csv;charset=UTF-8"))
                 .andExpect(header().string("Content-Disposition", "attachment; filename=\"controls.csv\""))
                 .andExpect(content().string("La prise en charge du fichier est terminée, aucun contrôle n'a été détecté."));
     }
 
+    @Test
+    @WithMockUser(username = "test", roles = "ADMIN")
+    void itShouldProcessOkCAWIFile() throws Exception {
+
+        mockMvc.perform(MockMvcRequestBuilders
+                .multipart("/api/v1/translator/files/process")
+                .file(createMultipartFile("EXPORT_CAWI_25V2_20251002.csv", "text/csv"))
+                .contentType("multipart/form-data").param("source", "CAWI"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", "text/csv;charset=UTF-8"))
+                .andExpect(header().string("Content-Disposition", "attachment; filename=\"controls.csv\""))
+                .andExpect(content().string("La prise en charge du fichier est terminée, aucun contrôle n'a été détecté."));
+    }
 
     @Test
     @WithMockUser(username = "test", roles = "ADMIN")
-    void processFile() throws Exception {
-        List<PivotDto> pivotDtos = readPivotsFromFile("files/SF_PIVOTS_FOR_TRANSLATION.json");
-        List<PivotDto> expected = readPivotsFromFile("files/GFR_TRANSLATED_PIVOTS.json");
+    void processAnimationPivots() throws Exception {
+        List<PivotDto> pivotDtos =
+                TestUtils.readObjectFromFile("json_objects/pivots_animation_to_translate.json", new TypeReference<>() {});
+        List<PivotDto> expected =
+                TestUtils.readObjectFromFile("json_objects/pivots_animation_translated_gfr.json", new TypeReference<>() {});
         ResultActions resultActions = mockMvc.perform(MockMvcRequestBuilders
                 .post("/api/v1/translator/pivot-animation")
                 .contentType("application/json")
@@ -127,7 +147,6 @@ class TranslatorControllerTest {
                 .andExpect(status().isOk());
 
         String responseBody = resultActions.andReturn().getResponse().getContentAsString();
-        System.out.println(responseBody);
         List<PivotDto> actual = new ObjectMapper().readValue(responseBody, new TypeReference<>() {});
         assertEquals(expected, actual);
     }
@@ -140,17 +159,6 @@ class TranslatorControllerTest {
         ClassPathResource resource = new ClassPathResource("files/" + originalFilename);
         try (InputStream inputStream = resource.getInputStream()) {
             return new MockMultipartFile("file", originalFilename, contentType, inputStream.readAllBytes());
-        }
-    }
-
-    private List<PivotDto> readPivotsFromFile(String resourcePath) throws Exception {
-        try (InputStream inputStream = Thread.currentThread()
-                .getContextClassLoader()
-                .getResourceAsStream(resourcePath)) {
-            if (inputStream == null) {
-                throw new IllegalArgumentException("Resource not found: " + resourcePath);
-            }
-            return new ObjectMapper().readValue(inputStream, new TypeReference<>() {});
         }
     }
 }
