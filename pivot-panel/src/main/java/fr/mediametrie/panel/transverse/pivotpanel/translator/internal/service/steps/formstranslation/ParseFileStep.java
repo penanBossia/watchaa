@@ -53,8 +53,14 @@ public class ParseFileStep implements Handler<TranslationContext> {
                 throw new IllegalArgumentException("Le fichier est vide ou ne contient pas de données");
             }
 
+            // Suppresion des espaces superflus dans les en-têtes
+            String[] headers = rows.getFirst();
+            for (int i = 0; i < headers.length; i++) {
+                headers[i] = headers[i].replace("\uFEFF", "").trim();
+            }
+
             context.setVague(context.getFile().getOriginalFilename().split("_")[2]);
-            context.setCsvFileDto(new CSVFileDto(rows.getFirst(), rows.subList(1, rows.size())));
+            context.setCsvFileDto(new CSVFileDto(headers, rows.subList(1, rows.size())));
 
             return false;
 
