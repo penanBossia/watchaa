@@ -14,14 +14,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 @RestControllerAdvice
 public class AdviceController {
 
-    @ExceptionHandler(IllegalArgumentException.class)
-    @ResponseStatus(code = HttpStatus.BAD_REQUEST)
-    public ErrorDto handleException(Exception exception) {
-        log.error("An error has occurred", exception);
-        return new ErrorDto(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
-    }
-
-    @ExceptionHandler(value = {MissingRequestValueException.class, MissingServletRequestPartException.class, MultipartException.class})
+    @ExceptionHandler(value = {IllegalArgumentException.class, MissingRequestValueException.class, MissingServletRequestPartException.class, MultipartException.class})
     @ResponseStatus(code = HttpStatus.BAD_REQUEST)
     public ErrorDto handleMissingRequestValueException(Exception exception) {
         log.error("An error has occurred", exception);

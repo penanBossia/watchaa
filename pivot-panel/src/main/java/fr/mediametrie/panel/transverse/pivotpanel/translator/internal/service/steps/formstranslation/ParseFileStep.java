@@ -7,6 +7,7 @@ import com.opencsv.CSVReaderBuilder;
 import com.opencsv.exceptions.CsvException;
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.CSVFileDto;
+import fr.mediametrie.panel.transverse.pivotpanel.exception.CsvReadingException;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import org.apache.commons.collections.CollectionUtils;
 import org.springframework.core.annotation.Order;
@@ -59,13 +60,18 @@ public class ParseFileStep implements Handler<TranslationContext> {
                 headers[i] = headers[i].replace("\uFEFF", "").trim();
             }
 
-            context.setVague(context.getFile().getOriginalFilename().split("_")[2]);
+            String originalFilename = Objects.requireNonNull(
+                    context.getFile().getOriginalFilename(),
+                    "Le nom du fichier ne peut pas être vide"
+            );
+
+            context.setVague(originalFilename.split("_")[2]);
             context.setCsvFileDto(new CSVFileDto(headers, rows.subList(1, rows.size())));
 
             return false;
 
         } catch (CsvException | IOException e) {
-            throw new RuntimeException("Erreur de lecture du fichier CSV", e);
+            throw new CsvReadingException("Erreur de lecture du fichier CSV", e);
         }
     }
 }

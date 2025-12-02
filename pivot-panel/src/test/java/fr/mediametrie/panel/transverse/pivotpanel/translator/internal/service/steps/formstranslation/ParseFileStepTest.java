@@ -53,6 +53,6 @@ public class ParseFileStepTest {
 
     @Test
     public void testProcessWithEmptyContextAndNullFile() {
-        assertThrows(RuntimeException.class, () -> parseFileStep.process(new TranslationContext()));
-    }
+        TranslationContext context = new TranslationContext();
+        assertThrows(RuntimeException.class, () -> parseFileStep.process(context));    }
 }

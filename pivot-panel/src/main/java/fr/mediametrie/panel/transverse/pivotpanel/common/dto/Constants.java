@@ -1,8 +1,12 @@
 package fr.mediametrie.panel.transverse.pivotpanel.common.dto;
 
+import lombok.experimental.UtilityClass;
+
 import java.util.regex.Pattern;
 
+@UtilityClass
 public class Constants {
+
     public static final Pattern NUMBERED_VARIABLE_PATTERN = Pattern.compile("(.+)(\\d)$");
     public static final Pattern PDR_VARIABLE_PATTERN = Pattern.compile("(.+)PDR$");
     public static final  Pattern REP_VARIABLE_PATTERN = Pattern.compile("(.+)REP$");

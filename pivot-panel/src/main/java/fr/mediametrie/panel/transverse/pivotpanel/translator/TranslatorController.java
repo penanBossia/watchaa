@@ -1,12 +1,12 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator;
 
+import com.opencsv.exceptions.CsvException;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ResponseDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeSystem;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.TranslatorInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.ControleCsvWritter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
@@ -31,13 +31,11 @@ public class TranslatorController {
     private final TranslatorInterface translatorService;
     private final ControleCsvWritter controleCsvWritter;
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = MESSAGE_200),
-            @ApiResponse(responseCode = "400", description = MESSAGE_400)
-    })
     @PostMapping(value = TRANSLATOR_PROCESS_FILES_URI, consumes = "multipart/form-data", produces = "text/csv")
+    @ApiResponse(responseCode = "200", description = MESSAGE_200)
+    @ApiResponse(responseCode = "400", description = MESSAGE_400)
     public void processFile(@RequestParam("file") MultipartFile file, @RequestParam("source") String source,
-                            HttpServletResponse response) throws IOException {
+                            HttpServletResponse response) throws IOException, CsvException {
 
         ResponseDto dto = translatorService.formTranslate(file, source);
         response.setContentType("text/csv;charset=UTF-8");
@@ -56,23 +54,19 @@ public class TranslatorController {
         controleCsvWritter.writeControlesCsv(response.getWriter(), dto.getControlDtoList());
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = MESSAGE_200),
-            @ApiResponse(responseCode = "400", description = MESSAGE_400)
-    })
     @PostMapping(value = TRANSLATOR_FILES_TRANSFORM_URI, consumes = MULTIPART_FORM_DATA_VALUE, produces = APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> transformFile(@RequestParam("file") MultipartFile file, @RequestParam("source") String source) {
+    @ApiResponse(responseCode = "200", description = MESSAGE_200)
+    @ApiResponse(responseCode = "400", description = MESSAGE_400)
+    public ResponseEntity<ResponseDto> transformFile(@RequestParam("file") MultipartFile file, @RequestParam("source") String source) {
 
         ResponseDto dto = translatorService.formTranslate(file, source);
         return ResponseEntity.ok().body(dto);
     }
 
-    @ApiResponses({
-            @ApiResponse(responseCode = "200", description = MESSAGE_200),
-            @ApiResponse(responseCode = "400", description = MESSAGE_400)
-    })
     @PostMapping(value = TRANSLATOR_ANIMATION_PIVOT, consumes = APPLICATION_JSON_VALUE)
-    public ResponseEntity<?> processIncomingPivotsFromSF(@RequestBody List<PivotDto> pivotDtoList) {
+    @ApiResponse(responseCode = "200", description = MESSAGE_200)
+    @ApiResponse(responseCode = "400", description = MESSAGE_400)
+    public ResponseEntity<List<PivotDto>> processIncomingPivotsFromSF(@RequestBody List<PivotDto> pivotDtoList) {
 
         List<PivotDto> response =  translatorService.systemTranslate(pivotDtoList, TypeSystem.ANIMATION, TypeSystem.GFR);
         return ResponseEntity.ok().body(response);

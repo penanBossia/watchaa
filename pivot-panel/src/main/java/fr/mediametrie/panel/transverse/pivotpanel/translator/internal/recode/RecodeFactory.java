@@ -1,9 +1,11 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.recode;
 
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RecodeType;
+import lombok.experimental.UtilityClass;
 
 import java.util.Map;
 
+@UtilityClass
 public class RecodeFactory {
 
     private static final Map<RecodeType, Recode> recodes = Map.of(

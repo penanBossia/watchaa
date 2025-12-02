@@ -1,3 +1,2 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {"requester", "validator", "common::common-dto",
-        "common::common-chain", "common::common-port"})
+@org.springframework.modulith.ApplicationModule(allowedDependencies = {"requester", "validator", "common::common-dto", "common::common-chain", "common::common-port", "exception"})
 package fr.mediametrie.panel.transverse.pivotpanel.translator;

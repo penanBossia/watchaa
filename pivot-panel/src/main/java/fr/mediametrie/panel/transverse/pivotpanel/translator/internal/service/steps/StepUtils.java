@@ -5,6 +5,7 @@ import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RecodeType;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.recode.Recode;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.recode.RecodeFactory;
+import lombok.experimental.UtilityClass;
 
 import java.util.Map;
 import java.util.Objects;
@@ -12,6 +13,7 @@ import java.util.regex.Matcher;
 
 import static fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants.*;
 
+@UtilityClass
 public class StepUtils {
 
     /**

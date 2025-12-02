@@ -3,6 +3,7 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service;
 import com.opencsv.bean.StatefulBeanToCsv;
 import com.opencsv.bean.StatefulBeanToCsvBuilder;
 import com.opencsv.exceptions.CsvDataTypeMismatchException;
+import com.opencsv.exceptions.CsvException;
 import com.opencsv.exceptions.CsvRequiredFieldEmptyException;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.configuration.CustomColumnPositionStrategy;
@@ -22,7 +23,7 @@ public class ControleCsvWritter {
      * @param writer Writer
      * @param controlDtoList Liste de contrôles
      */
-    public void writeControlesCsv(PrintWriter writer, List<ControlDto> controlDtoList) {
+    public void writeControlesCsv(PrintWriter writer, List<ControlDto> controlDtoList) throws CsvException {
         try {
 
             var mappingStrategy = new CustomColumnPositionStrategy<ControlDto>();
@@ -36,7 +37,7 @@ public class ControleCsvWritter {
 
             beanToCsv.write(controlDtoList);
         } catch (CsvDataTypeMismatchException | CsvRequiredFieldEmptyException e) {
-            throw new RuntimeException("Erreur lors de l'écriture du fichier CSV", e);
+            throw new CsvException("Erreur lors de l'écriture du fichier CSV");
         }
     }
 }
