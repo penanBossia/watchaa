@@ -4,15 +4,7 @@
     "method": "GET",
     "queryParameters": {
       "ids": {
-        "equalTo": "1002",
-        "equalTo": "2002",
-        "equalTo": "3002",
-        "equalTo": "4002",
-        "equalTo": "5002",
-        "equalTo": "6002",
-        "equalTo": "7002",
-        "equalTo": "8002",
-        "equalTo": "9002"
+        "matches": ".*"
       },
       "page": {
         "equalTo": "1"

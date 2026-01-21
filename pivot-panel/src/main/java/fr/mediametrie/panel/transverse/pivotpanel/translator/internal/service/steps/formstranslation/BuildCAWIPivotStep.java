@@ -25,11 +25,10 @@ public class BuildCAWIPivotStep implements Handler<TranslationContext> {
         if (!StringUtils.equals(request.getSource(), FILE_LABEL_CAWI)) {
             return false;
         }
-        Map<String, RDMVariableDto> rdmDictionnaryMap = request.getRdmDictionnaryMap();
         Map<String, Map<String, String>> dataMap = request.getDataMap();
         dataMap.keySet().forEach(idIndividualSF -> {
             Map<String, String> individualData = dataMap.get(idIndividualSF);
-            PivotDto pivotDto = buildCAWIPivot(idIndividualSF, individualData, rdmDictionnaryMap);
+            PivotDto pivotDto = buildCAWIPivot(idIndividualSF, individualData, request);
             request.getPivotDtoList().add(pivotDto);
         });
         return dataMap.isEmpty();
@@ -39,13 +38,13 @@ public class BuildCAWIPivotStep implements Handler<TranslationContext> {
      *
      * @param idIndividualSF l'identifiant du foyer
      * @param dataMap la map contenant les valeurs des variables du CSV pour le foyer
-     * @param rdmDictionnaryMap le dictionnaire RDM
+     * @param context le contexte de traduction contenant le dictionnaire RDM
      * @return le pivot contenant les objets et les variables pour le foyer
      * 1. Les variables sont groupées par table (la table correspondant au typeEntity du RDMVariableDto)
      * 2. Pour les variables non indexées seront dans une map : (table -> PivotObject)
      */
     private PivotDto buildCAWIPivot(String idIndividualSF, Map<String, String> dataMap,
-                                    Map<String, RDMVariableDto> rdmDictionnaryMap) {
+                                    TranslationContext context) {
 
         PivotDto pivotDto = new PivotDto();
         // La map des objets non indexés (en l'occurrence ceux contenant les variables foyer) : table -> (index -> PivotObject)
@@ -54,7 +53,7 @@ public class BuildCAWIPivotStep implements Handler<TranslationContext> {
             String columnName = entry.getKey();
             String value = entry.getValue();
             String variableName = StepUtils.extractRdmVariableName(columnName);
-            RDMVariableDto rdmVariableDto = rdmDictionnaryMap.get(variableName);
+            RDMVariableDto rdmVariableDto = context.findBySourceLabel(variableName);
             if (rdmVariableDto == null) {
                 continue;
             }

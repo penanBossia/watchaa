@@ -3,6 +3,7 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.s
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlLevel;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.ValidatorInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class ControlVariablesStep implements Handler<TranslationContext> {
     @Override
     public boolean process(TranslationContext context) {
         Set<String> rdmVariablesLabels = context.getRdmDictionnaryMap().keySet().stream()
+                .map(DictionaryKey::getSourceLabel)
                 .map(String::toUpperCase)
                 .collect(Collectors.toSet());
         List<ControlDto> controlDtoList =

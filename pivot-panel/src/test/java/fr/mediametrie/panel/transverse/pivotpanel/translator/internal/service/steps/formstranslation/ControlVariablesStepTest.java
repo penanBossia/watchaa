@@ -3,6 +3,8 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.s
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlLevel;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.ControlType;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.ValidatorInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
 import org.junit.jupiter.api.TestInstance;
@@ -13,6 +15,7 @@ import org.mockito.Mockito;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
@@ -34,7 +37,8 @@ class ControlVariablesStepTest {
         controlDto.setType(ControlType.ROW);
         controlDto.setMessage("Missing variable");
         final TranslationContext translationContext = new TranslationContext();
-        translationContext.setRdmDictionnaryMap(new HashMap<>());
+        Map<DictionaryKey, RDMVariableDto> emptyMap = new HashMap<>();
+        translationContext.setRdmDictionnaryMap(emptyMap);
         Mockito.when(validator.validate(Mockito.any(), Mockito.any(), Mockito.any()))
                 .thenReturn(List.of(controlDto));
         // when

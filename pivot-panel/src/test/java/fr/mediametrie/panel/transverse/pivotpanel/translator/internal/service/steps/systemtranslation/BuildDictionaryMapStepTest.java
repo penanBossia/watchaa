@@ -1,5 +1,6 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.systemtranslation;
 
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeSystem;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
@@ -32,14 +33,18 @@ class BuildDictionaryMapStepTest {
         RDMVariableDto var1 = RDMVariableDto.builder()
                 .targetLabel("TARGET_VAR1")
                 .sourceLabel("SOURCE_VAR1")
+                .sourceEntityType("FOYER")
                 .build();
         RDMVariableDto var2 = RDMVariableDto.builder()
                 .idVariable(2)
                 .targetVariableId(21)
                 .targetLabel("TARGET_VAR2")
                 .sourceLabel("SOURCE_VAR2")
+                .sourceEntityType("INDIVIDU")
                 .build();
-        Map<String, RDMVariableDto> expectedMap = Map.of("SOURCE_VAR1", var1, "SOURCE_VAR2", var2);
+        DictionaryKey key1 = new DictionaryKey("SOURCE_VAR1", "FOYER", TypeSystem.ANIMATION.name());
+        DictionaryKey key2 = new DictionaryKey("SOURCE_VAR2", "INDIVIDU", TypeSystem.ANIMATION.name());
+        Map<DictionaryKey, RDMVariableDto> expectedMap = Map.of(key1, var1, key2, var2);
 
         // when
         boolean halt = getVariablesFromRDMStep.process(request);
@@ -56,11 +61,13 @@ class BuildDictionaryMapStepTest {
 
         variable1.sourceLabel("SOURCE_VAR1");
         variable1.targetLabel("TARGET_VAR1");
+        variable1.sourceEntityType("FOYER");
 
         variable2.idVariable(2);
         variable2.targetVariableId(21);
         variable2.sourceLabel("SOURCE_VAR2");
         variable2.targetLabel("TARGET_VAR2");
+        variable2.sourceEntityType("INDIVIDU");
 
         return List.of(variable1.build(), variable2.build());
     }

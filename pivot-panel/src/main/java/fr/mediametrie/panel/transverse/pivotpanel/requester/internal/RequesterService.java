@@ -106,7 +106,7 @@ public class RequesterService implements RequesterInterface {
         List<Integer> ids = variablesToUpdate.stream().map(RDMVariableDto::getTargetVariableId).toList();
         Map<Integer, RDMVariableDto> variablesWithEntityTypeMap =
                 rdmCaller.callVariableQuestionnaireApi(ids).stream()
-                        .collect(Collectors.toMap(RDMVariableDto::getId, Function.identity()));
+                        .collect(Collectors.toMap(RDMVariableDto::getId, Function.identity(), (existing, replacement) -> existing));
 
         variablesToUpdate.forEach(variableDto -> {
             RDMVariableDto variableDtoWithUpdatedTarget = variablesWithEntityTypeMap.get(variableDto.getTargetVariableId());

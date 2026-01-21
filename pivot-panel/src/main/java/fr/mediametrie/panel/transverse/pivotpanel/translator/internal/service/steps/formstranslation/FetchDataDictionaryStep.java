@@ -1,6 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.formstranslation;
 
 import fr.mediametrie.panel.transverse.pivotpanel.common.chain.Handler;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
@@ -23,8 +24,12 @@ public class FetchDataDictionaryStep implements Handler<TranslationContext> {
     @Override
     public boolean process(TranslationContext context) {
         List<RDMVariableDto> dataDictionaries = requesterInterface.getDataDictionaryBySource(context.getSource(), context.getVague());
-        Map<String, RDMVariableDto> variableMap = dataDictionaries.stream()
-                .collect(Collectors.toMap(RDMVariableDto::getSourceLabel, Function.identity()));
+        String sourceSystem = context.getSource();
+        Map<DictionaryKey, RDMVariableDto> variableMap = dataDictionaries.stream()
+                .collect(Collectors.toMap(
+                        dto -> new DictionaryKey(dto.getSourceLabel(), dto.getSourceEntityType(), sourceSystem),
+                        Function.identity(),
+                        (existing, replacement) -> existing));
         context.setRdmDictionnaryMap(variableMap);
         return false;
     }

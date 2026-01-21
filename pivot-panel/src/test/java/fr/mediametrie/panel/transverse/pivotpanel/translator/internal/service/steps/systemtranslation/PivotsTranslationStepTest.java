@@ -2,13 +2,16 @@ package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.s
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import fr.mediametrie.panel.transverse.pivotpanel.TestUtils;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.PivotDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.TypeSystem;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.SystemTranslationContext;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
@@ -36,17 +39,26 @@ class PivotsTranslationStepTest {
     @MethodSource("createTestParams")
     void itShouldTranslatePivots(String inputFile, String outputFile) throws Exception {
         // given
-        RDMVariableDto var1 = RDMVariableDto.builder().targetEntityType("foyer").targetLabel("varGPAN1").build();
-        RDMVariableDto var2 = RDMVariableDto.builder().targetEntityType("individu").targetLabel("varGPAN2").build();
-        RDMVariableDto var3 = RDMVariableDto.builder().targetEntityType("equipement").targetLabel("varGPAN3").build();
-        RDMVariableDto var4 = RDMVariableDto.builder().targetEntityType("individu").targetLabel("varGPAN4").build();
-        Map<String, RDMVariableDto> dictionaryMap = Map.of("varSF1", var1, "varSF2", var2, "varSF3", var3, "varSF4", var4);
+        String sourceSystem = TypeSystem.ANIMATION.name();
+        RDMVariableDto var1 = RDMVariableDto.builder().sourceLabel("varSF1").sourceEntityType("table1").targetEntityType("foyer").targetLabel("varGPAN1").build();
+        RDMVariableDto var2 = RDMVariableDto.builder().sourceLabel("varSF2").sourceEntityType("table2").targetEntityType("individu").targetLabel("varGPAN2").build();
+        RDMVariableDto var3 = RDMVariableDto.builder().sourceLabel("varSF3").sourceEntityType("table1").targetEntityType("equipement").targetLabel("varGPAN3").build();
+        RDMVariableDto var4 = RDMVariableDto.builder().sourceLabel("varSF4").sourceEntityType("table3").targetEntityType("individu").targetLabel("varGPAN4").build();
+
+        Map<DictionaryKey, RDMVariableDto> dictionaryMap = new HashMap<>();
+        dictionaryMap.put(new DictionaryKey("varSF1", "table1", sourceSystem), var1);
+        dictionaryMap.put(new DictionaryKey("varSF2", "table2", sourceSystem), var2);
+        dictionaryMap.put(new DictionaryKey("varSF3", "table1", sourceSystem), var3);
+        dictionaryMap.put(new DictionaryKey("varSF4", "table3", sourceSystem), var4);
+
         String inputResourcePath = "json_objects/" + inputFile;
         String outputResourcePath = "json_objects/" + outputFile;
         List<PivotDto> actual =
                 TestUtils.readObjectFromFile(inputResourcePath, new TypeReference<>() {});
 
         SystemTranslationContext context = new SystemTranslationContext();
+        context.setSourceSystem(TypeSystem.ANIMATION);
+        context.setTargetSystem(TypeSystem.GFR);
         context.setDictionnaryMap(dictionaryMap);
         context.setSourcePivots(actual);
         List<PivotDto> expectedPivotsList =

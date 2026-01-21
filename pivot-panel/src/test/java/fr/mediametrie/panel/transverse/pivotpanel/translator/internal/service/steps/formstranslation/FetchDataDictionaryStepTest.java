@@ -1,6 +1,7 @@
 package fr.mediametrie.panel.transverse.pivotpanel.translator.internal.service.steps.formstranslation;
 
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.Constants;
+import fr.mediametrie.panel.transverse.pivotpanel.common.dto.DictionaryKey;
 import fr.mediametrie.panel.transverse.pivotpanel.common.dto.RDMVariableDto;
 import fr.mediametrie.panel.transverse.pivotpanel.common.port.RequesterInterface;
 import fr.mediametrie.panel.transverse.pivotpanel.translator.internal.model.TranslationContext;
@@ -34,7 +35,7 @@ public class FetchDataDictionaryStepTest {
         context.setVague("2021T1");
 
         List<RDMVariableDto> dataDictionaries = List.of(
-                RDMVariableDto.builder().id(1).sourceLabel("VAR").targetSystem(Constants.TYPE_SYSTEM_GFR).build()
+                RDMVariableDto.builder().id(1).sourceLabel("VAR").sourceEntityType("FOYER").targetSystem(Constants.TYPE_SYSTEM_GFR).build()
         );
         when(requesterInterface.getDataDictionaryBySource(anyString(), anyString())).thenReturn(dataDictionaries);
 
@@ -44,7 +45,8 @@ public class FetchDataDictionaryStepTest {
         // then
         assertFalse(result);
         assertEquals(1, context.getRdmDictionnaryMap().size());
-        RDMVariableDto rdmVariableDto = context.getRdmDictionnaryMap().get("VAR");
+        DictionaryKey key = new DictionaryKey("VAR", "FOYER", "CATI");
+        RDMVariableDto rdmVariableDto = context.getRdmDictionnaryMap().get(key);
         assertEquals(1, rdmVariableDto.getId());
         assertEquals(Constants.TYPE_SYSTEM_GFR, rdmVariableDto.getTargetSystem());
     }

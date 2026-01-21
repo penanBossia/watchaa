@@ -26,7 +26,7 @@ public class PivotsTranslationStep implements Handler<SystemTranslationContext> 
                 .filter(pivotDto -> Objects.nonNull(pivotDto.getIdFoyer()))
                 .filter(pivotDto -> Objects.nonNull(pivotDto.getIdFoyerSF()))
                 .filter(pivotDto -> CollectionUtils.isNotEmpty(pivotDto.getObjects()))
-                .map(pivotDto -> this.translatePivot(pivotDto, request.getDictionnaryMap()))
+                .map(pivotDto -> this.translatePivot(pivotDto, request))
                 .toList();
 
         request.setTargetPivots(newPivots);
@@ -36,22 +36,23 @@ public class PivotsTranslationStep implements Handler<SystemTranslationContext> 
     /**
      *
      * @param sourcePivotDto le pivot à transformer
-     * @param dictionnaryMap le dictionnaire RDM
+     * @param context le contexte de traduction contenant le dictionnaire RDM
      * @return le pivot transformé
      * 1. Parcourir les objets du pivot source
      * 2. Pour chaque objet, construire une map de variables par table cible (targetEntityType)
      * 3. Pour chaque table cible, construire un PivotObject
      * 4. Construire le PivotDto final
      */
-    private PivotDto translatePivot(PivotDto sourcePivotDto, Map<String, RDMVariableDto> dictionnaryMap) {
+    private PivotDto translatePivot(PivotDto sourcePivotDto, SystemTranslationContext context) {
 
         List<PivotDto.PivotObject> targetObjectList = new ArrayList<>();
 
         for (PivotDto.PivotObject sourceObject : sourcePivotDto.getObjects()) {
             // Regrouper les variables par table cible en conservant l'ordre d'apparition dans le pivot source
             Map<String, List<PivotDto.Variable>> targetVarsByTargetEntityMap = new LinkedHashMap<>();
+            String sourceEntityType = sourceObject.getTable();
             for (PivotDto.Variable sourceVar : sourceObject.getVariables()) {
-                RDMVariableDto rdmVariableDto = dictionnaryMap.get(sourceVar.getField());
+                RDMVariableDto rdmVariableDto = context.findBySourceLabelAndEntityType(sourceVar.getField(), sourceEntityType);
                 if (rdmVariableDto != null) {
                     // On ajoute la variable transformée dans la table correspondante
                     targetVarsByTargetEntityMap
